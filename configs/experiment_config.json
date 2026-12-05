@@ -31,9 +31,6 @@
       "num_runs": 1,
       "reasoning": {
         "enabled": false
-      },
-      "response_format": {
-        "type": "json_object"
       }
     }
   },
