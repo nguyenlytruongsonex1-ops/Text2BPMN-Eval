@@ -4,118 +4,77 @@
 
 ---
 
-**Tóm tắt—** Khi tự triển khai mô hình ngôn ngữ để xử lý tài liệu nội bộ, tổ chức phải cân nhắc giữa chất lượng đầu ra và chi phí hạ tầng như bộ nhớ GPU và tài nguyên tính toán. Câu hỏi thực tiễn đặt ra là mô hình ngôn ngữ nhỏ đáp ứng tác vụ đến đâu và những trường hợp nào cần được kiểm tra kỹ hơn. Nghiên cứu này khảo sát bài toán chuyển đổi văn bản mô tả quy trình nghiệp vụ sang mô hình BPMN 2.0 (Text-to-BPMN), nơi một sơ đồ có thể hợp lệ về mặt kỹ thuật nhưng vẫn sai lệch về ngữ nghĩa hoặc hành vi thực thi. Để trả lời có hệ thống câu hỏi nghiên cứu trọng tâm (RQ1) trong điều kiện không tinh chỉnh (*fine-tuning*), báo cáo trình bày thiết kế khung đánh giá và giao thức thực nghiệm sử dụng **Qwen3.5-9B** làm đối tượng chính và **Qwen3.5-27B** làm mô hình đối chứng cùng họ. Cả hai mô hình nhận cùng văn bản và cấu hình cố định để sinh **cấu trúc JSON trung gian (IR)** có dẫn chứng nguồn. Kế thừa các nền tảng SEQUAL/SIQ, BEF4LLM, benchmark của Kourani et al. và lý thuyết *Workflow Soundness*, khung đánh giá xét năm chiều chất lượng (Q1–Q5) — lấy **độ đúng ngữ nghĩa (Q3)** và **độ đúng hành vi theo văn bản (Q5)** làm hai kết quả chính — kết hợp bảng phân loại 8 lỗi nghiêm trọng (CE1–CE8). Nhằm hạn chế thiên lệch, hai JSON IR được chấm riêng, ẩn danh thông qua kiểm tra bằng mã, đối chiếu văn bản/chú giải và **mô hình chấm điểm ẩn danh (LLM Judge)** theo rubric; sau khi **cố định điểm**, JSON IR của 27B chỉ được dùng để khoanh vùng các khác biệt cần xác minh lại bằng văn bản nguồn và rubric. Khung được triển khai qua hai giai đoạn tách bạch gồm chạy thử trên 45 văn bản PET có chú giải và thực nghiệm chính thức trên tập dữ liệu độc lập, nhằm cung cấp căn cứ về chất lượng cho việc lựa chọn mô hình triển khai nội bộ.
+**Tóm tắt—** Khi tự triển khai mô hình ngôn ngữ để xử lý tài liệu nội bộ, tổ chức phải cân nhắc giữa chất lượng đầu ra và chi phí hạ tầng như bộ nhớ GPU và tốc độ xử lý. Câu hỏi thực tiễn đặt ra là: *mô hình ngôn ngữ nhỏ đáp ứng tác vụ đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?* Nghiên cứu này xây dựng một khung đánh giá hoàn chỉnh cho bài toán chuyển đổi văn bản mô tả quy trình nghiệp vụ sang sơ đồ chuẩn BPMN 2.0 (Text-to-BPMN) — nơi một sơ đồ có thể hợp lệ hoàn toàn về kỹ thuật nhưng vẫn sai hành vi nghiệp vụ (ví dụ xếp nối tiếp hai bước vốn phải làm song song). Khung đánh giá dùng **Qwen3.5-9B** làm mô hình chính và **Qwen3.5-27B** làm đối chứng cùng họ; cả hai chạy không tinh chỉnh với cùng prompt và cấu hình, sinh **cấu trúc JSON trung gian (IR)** có dẫn chứng từ văn bản nguồn, trong khi việc dịch JSON IR sang BPMN 2.0 XML được tách thành mô-đun mã kiểm chứng độc lập bằng *unit test*. Dựa trên SEQUAL/SIQ, BEF4LLM, benchmark của Kourani et al. và lý thuyết *Workflow Soundness*, khung chấm trực tiếp JSON IR trên 5 chiều (Q1–Q5) với hai kết quả chính là **độ đúng ngữ nghĩa (Q3)** và **độ đúng hành vi theo văn bản (Q5)**, kết hợp bảng 8 lỗi nghiêm trọng (CE1–CE8) và nhãn **chưa đủ căn cứ kết luận (`Uncertain`)**. Để chống thiên lệch, hai bản JSON IR được ẩn danh, chấm độc lập bằng mã, đối chiếu chú giải và **mô hình chấm điểm ẩn danh (LLM Judge)** (`Gemini 3.8 Flash`, *medium reasoning*), rồi **cố định điểm** bằng mã băm SHA-256 trước khi dùng 27B để khoanh vùng khác biệt cần xác minh. Kết quả thực nghiệm trên trọn bộ **45 văn bản PET v1.1** (`90` bản JSON IR) cho thấy 9B xử lý ngang hoặc nhỉnh hơn 27B ở quy trình ít nhánh (`F3 ≤ 1` cổng: 75% vs 69% `Good IR`; `F1 ≤ 80` từ: 77% vs 62%) với chi phí thấp hơn 10.6 lần và độ trễ trung vị nhanh hơn 10.3 lần, nhưng suy giảm mạnh khi số cổng tăng (`F3 ≥ 4`: 0% `Good IR`) và yếu nhất ở cấu trúc song song `AND` (`1.89` vs `3.80`). Toàn bộ mã nguồn, cấu hình và điểm đã cố định được công khai để tái lập hoàn toàn.
 
-**Từ khóa—** Business Process Management, Text-to-BPMN, Small Language Models, Intermediate Representation, Evaluation Framework, Error Taxonomy.
+**Từ khóa—** Quản trị Quy trình Nghiệp vụ (BPM), Text-to-BPMN, Mô hình Ngôn ngữ Nhỏ (SLM), Cấu trúc JSON Trung gian (IR), Khung Đánh giá Chống Thiên lệch, Phân loại Lỗi.
 
 ---
 
 ## I. Giới thiệu
 
-Khi tự triển khai mô hình ngôn ngữ để xử lý tài liệu nội bộ, tổ chức luôn phải cân nhắc sự đánh đổi giữa chất lượng và chi phí. Các mô hình lớn thường đòi hỏi nhiều bộ nhớ GPU, năng lực tính toán và chi phí vận hành cao hơn đáng kể, trong khi các mô hình ngôn ngữ nhỏ (SLM) cho phép triển khai gọn nhẹ và chủ động kiểm soát dữ liệu nội bộ. Tuy nhiên, để đưa ra quyết định triển khai có cơ sở, cần trả lời một câu hỏi trực diện: **mô hình nhỏ đáp ứng tác vụ đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?**
+Khi tự triển khai mô hình ngôn ngữ để xử lý tài liệu nội bộ, mọi tổ chức đều đối mặt với bài toán cân bằng giữa **chất lượng** và **chi phí**. Các mô hình lớn đòi hỏi nhiều bộ nhớ GPU, thời gian phản hồi chậm hơn và chi phí vận hành cao hơn đáng kể, trong khi các **mô hình ngôn ngữ nhỏ (SLM)** có thể chạy gọn nhẹ trên hạ tầng sẵn có và giúp giữ kín dữ liệu nội bộ. Tuy vậy, muốn chọn mô hình một cách có căn cứ, cần trả lời một câu hỏi rất cụ thể: **mô hình nhỏ đáp ứng tác vụ đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?**
 
-Nghiên cứu này khảo sát câu hỏi trên thông qua bài toán **chuyển đổi văn bản mô tả quy trình nghiệp vụ sang mô hình BPMN 2.0 (Text-to-BPMN)** — một tác vụ cốt lõi trong Quản trị Quy trình Nghiệp vụ (BPM) và Hệ thống Thông tin. Để tạo ra một mô hình BPMN có giá trị sử dụng, hệ thống không chỉ cần nhận diện đúng các hoạt động (*activities*) và vai trò (*roles*), mà còn phải suy luận chính xác điều kiện rẽ nhánh, cấu trúc song song, vòng lặp và quan hệ luồng điều khiển. Một thách thức đặc trưng của bài toán là tính hợp lệ kỹ thuật không bảo đảm tính đúng đắn nghiệp vụ. Chẳng hạn, khi văn bản yêu cầu *kiểm tra giấy tờ và kiểm tra lệ phí song song trước khi phê duyệt*, sơ đồ do mô hình sinh ra có thể nhận diện đúng cả hai bước và hợp lệ hoàn toàn về cú pháp đồ thị lẫn BPMN XML, nhưng vẫn **sai hành vi** nếu xếp hai bước này thực hiện nối tiếp.
+Nghiên cứu này khảo sát câu hỏi đó qua bài toán **Text-to-BPMN** — chuyển đổi văn bản mô tả quy trình nghiệp vụ thành mô hình quy trình chuẩn BPMN 2.0 (gồm các hoạt động, vai trò, rẽ nhánh, song song và vòng lặp). Đây là bài toán đòi hỏi suy luận chặt chẽ: một sơ đồ đúng định dạng kỹ thuật vẫn có thể **sai bản chất nghiệp vụ**. Chẳng hạn, văn bản quy định *"kiểm tra giấy tờ và kiểm tra lệ phí **song song** trước khi phê duyệt"*. Nếu mô hình xếp hai bước này chạy **nối tiếp**, sơ đồ vẫn nhận diện đủ tên bước và hợp lệ hoàn toàn về cú pháp đồ thị, nhưng đã **sai hành vi thực thi**.
 
-Các nghiên cứu gần đây cho thấy mô hình ngôn ngữ kết hợp biểu diễn trung gian có thể cải thiện đáng kể khả năng sinh BPMN [2, 3]. Đối với mô hình nhỏ, các kết quả tích cực hiện nay chủ yếu gắn với quá trình tinh chỉnh (*fine-tuning*) trên dữ liệu chuyên biệt [4], vốn không mặc nhiên suy rộng sang bối cảnh tổ chức sử dụng mô hình sẵn có với prompt tổng quát mà không huấn luyện bổ sung. Vì vậy, trước khi kết luận về năng lực của mô hình nhỏ, cần một khung đánh giá minh bạch, kiểm soát được thiên lệch và tách bạch rõ sai sót kỹ thuật với sai sót ngữ nghĩa – hành vi.
+Nhiều nghiên cứu gần đây cho thấy mô hình lớn và mô hình nhỏ sau khi tinh chỉnh (*fine-tuning*) có thể sinh BPMN tốt nhờ dùng định dạng trung gian [2]–[4]. Tuy nhiên, trong thực tế triển khai nội bộ, phần lớn tổ chức bắt đầu bằng mô hình sẵn có với prompt tổng quát mà **không tinh chỉnh** do thiếu dữ liệu gán nhãn và nhân lực huấn luyện. Đáng chú ý, ngay cả khi đánh giá mô hình bằng LLM khác (*LLM-as-a-Judge*), các thiên lệch về quy mô hoặc thứ tự so sánh có thể làm méo kết quả nếu không thiết kế quy trình chống thiên lệch [10].
 
-Báo cáo này tập trung **xây dựng khung đánh giá và giao thức thực nghiệm** nhằm trả lời câu hỏi nghiên cứu chính (**RQ1**): *Những đặc trưng cấu trúc và mức độ phức tạp nào của quy trình nghiệp vụ có liên hệ với năng lực và giới hạn của mô hình ngôn ngữ nhỏ trong Text-to-BPMN khi không tinh chỉnh?* Ba đóng góp trực tiếp của báo cáo gồm:
+Vì vậy, mục tiêu của báo cáo này là **xây dựng và kiểm chứng một khung đánh giá minh bạch, tái lập được cho mô hình ngôn ngữ nhỏ trong Text-to-BPMN**, phục vụ trả lời câu hỏi trọng tâm (**RQ1**): *Những đặc trưng cấu trúc và mức độ phức tạp nào của quy trình gắn với năng lực và giới hạn của mô hình nhỏ không tinh chỉnh?* Ba đóng góp chính của báo cáo gồm:
 
-* **D1 — Quy trình sinh cấu trúc JSON trung gian (IR) có dẫn chứng và đối chứng cùng họ:** Thiết kế pipeline song song trên cặp **Qwen3.5-9B** (đối tượng chính) và **Qwen3.5-27B** (đối chứng cùng họ) trong cấu hình cố định, không tinh chỉnh, nhằm tách suy luận nghiệp vụ khỏi cú pháp XML và kiểm soát biến nhiễu về họ mô hình.
-* **D2 — Khung đánh giá 5 chiều chống thiên lệch và hệ thống 8 lỗi nghiêm trọng:** Kết hợp ba nguồn bằng chứng (kiểm tra bằng mã, đối chiếu văn bản/chú giải, mô hình chấm điểm ẩn danh theo rubric), áp dụng cơ chế chấm riêng – ẩn danh – **cố định điểm** trước khi dùng IR của 27B để khoanh vùng khác biệt cần xác minh, cùng danh mục lỗi `CE1–CE8` và nhãn **chưa đủ căn cứ kết luận (`Uncertain`)**.
-* **D3 — Giao thức thực nghiệm hai giai đoạn tách bạch:** Chuẩn hóa lộ trình chạy thử trên tập PET (45 văn bản có chú giải) để kiểm định độ ổn định của phép đo trước khi áp dụng trên tập dữ liệu chính độc lập, kèm phương pháp phân tích 6 đặc trưng phức tạp (`F1–F6`) làm căn cứ về chất lượng cho việc lựa chọn mô hình triển khai nội bộ.
-
----
-
-## II. Nghiên cứu Liên quan và Cơ sở Lý thuyết
-
-### A. Chuyển đổi Văn bản thành BPMN bằng Mô hình Ngôn ngữ
-Kourani và cộng sự [2] đánh giá 16 mô hình ngôn ngữ lớn trên 20 quy trình nghiệp vụ, đề xuất khung benchmark xem xét đồng thời luồng điều khiển và sự phù hợp hành vi. Hörner và cộng sự [3] khảo sát hướng sinh BPMN 2.0 dựa trên hội thoại và ghi nhận rằng các quy trình có cấu trúc phức tạp vẫn là thách thức đáng kể đối với mô hình ngôn ngữ. Ở nhóm mô hình nhỏ, nghiên cứu *Size matters less* [4] chứng minh rằng SLM được tinh chỉnh chuyên biệt kết hợp biểu diễn trung gian có thể đạt kết quả tốt trong sinh BPMN. Tuy nhiên, khoảng trống còn bỏ ngỏ là cách đánh giá hệ thống năng lực thực chất và điểm yếu của mô hình nhỏ khi triển khai trực tiếp bằng prompt tổng quát mà không tinh chỉnh.
-
-### B. Cơ sở Đánh giá Chất lượng Mô hình Quy trình
-Khung đánh giá trong báo cáo kế thừa có chọn lọc từ bốn nền tảng:
-
-* **SEQUAL / SIQ [7]:** Cung cấp cơ sở lý thuyết tách bạch chất lượng cú pháp (*syntactic*), chất lượng ngữ nghĩa (*semantic*) và **tính dễ đọc – dễ hiểu (*pragmatic*)**, giải thích vì sao một mô hình đúng cú pháp vẫn có thể sai ngữ nghĩa hoặc khó diễn giải.
-* **BEF4LLM [5]:** Đề xuất khung đánh giá năng lực sinh BPMN của LLM theo 4 chiều với 39 chỉ số, bao gồm kiểm tra BPMN XML. Báo cáo kế thừa cấu trúc chiều đo để chọn lọc các phép đo phù hợp cho RQ1, không tuyên bố triển khai toàn bộ 39 chỉ số gốc.
-* **Workflow Soundness [6]:** Cung cấp chuẩn hình thức về khả năng hoàn thành, kết thúc đúng và không tồn tại hoạt động chết (*dead activities*), làm cơ sở phân định rạch ròi giữa **độ đúng hành vi theo văn bản (*Fidelity*)** và **tính đúng đắn hình thức (*Soundness*)**.
-* **Bài toán lựa chọn và phân bổ mô hình [8, 9]:** Các công trình như FrugalGPT và RouteLLM đặt bối cảnh tham khảo về việc cân bằng chất lượng – chi phí khi lựa chọn giữa mô hình nhỏ và mô hình lớn; trong nghiên cứu này, trọng tâm là cung cấp **bằng chứng định lượng về chất lượng** trước khi bàn tới các cơ chế chọn mô hình tự động ở giai đoạn sau.
-
-### C. Khoảng trống và Hệ thống Câu hỏi Phân tích
-Để làm rõ năng lực thực chất và ranh giới rủi ro của mô hình nhỏ không tinh chỉnh, RQ1 được cụ thể hóa thành ba câu hỏi phân tích:
-
-* **RQ1.1 (Năng lực theo cấu trúc):** Mô hình nhỏ (`Qwen3.5-9B`) biểu diễn các cấu trúc tuần tự, rẽ nhánh `XOR`, song song `AND`, vòng lặp và đa vai trò với chất lượng ngữ nghĩa và hành vi như thế nào?
-* **RQ1.2 (Độ phức tạp – Chất lượng):** Chất lượng đầu ra thay đổi ra sao theo độ dài văn bản, số hoạt động, số cổng điều khiển, số vai trò, sự hiện diện vòng lặp và số quan hệ luồng?
-* **RQ1.3 (Đặc trưng lỗi):** Những loại lỗi nghiêm trọng nào thường xuất hiện ở mô hình nhỏ và chúng liên hệ như thế nào với các đặc trưng đầu vào?
+1. **D1 — Thiết kế pipeline JSON IR tách biệt khỏi BPMN XML và đối chứng cùng họ:** Dùng cặp `Qwen3.5-9B` (mô hình chính) và `Qwen3.5-27B` (đối chứng cùng họ) chạy cùng cấu hình không tinh chỉnh để sinh **cấu trúc JSON trung gian (IR)** có dẫn chứng nguồn, đồng thời tách việc dịch `JSON IR → BPMN 2.0 XML` thành mô-đun mã kiểm thử độc lập bằng *unit test*.
+2. **D2 — Khung đánh giá 5 chiều chống thiên lệch và bảng 8 lỗi nghiêm trọng:** Chấm trực tiếp JSON IR theo 5 chiều (trọng tâm **độ đúng ngữ nghĩa Q3** và **độ đúng hành vi theo văn bản Q5**), áp dụng quy trình 3 bước **ẩn danh → cố định điểm (SHA-256) → mở tên khoanh vùng khác biệt**, kèm danh mục `CE1–CE8` và nhãn **chưa đủ căn cứ kết luận (`Uncertain`)**.
+3. **D3 — Kiểm chứng thực nghiệm đầy đủ trên 45 văn bản PET v1.1 và bộ mã tái lập mở:** Cung cấp hồ sơ năng lực, 3 vùng ngưỡng vận hành rõ ràng (`9B` vs `27B`), phân bố lỗi thực tế và bộ mã thuần Python 3.9 giúp bất kỳ người đánh giá nào cũng kiểm tra lại toàn vẹn số liệu bằng một lệnh duy nhất.
 
 ---
 
-## III. Kiến trúc Thực nghiệm và Cấu trúc JSON Trung gian (IR)
+## II. Nghiên cứu Liên quan và Cơ sở Khoa học
 
-### A. Phạm vi và Cấu hình Cố định
-Nghiên cứu sử dụng cặp mô hình cùng họ **Qwen3.5** nhằm kiểm soát biến nhiễu về kiến trúc và dữ liệu huấn luyện trước:
-* **Qwen3.5-9B** là đối tượng nghiên cứu chính, đại diện cho mô hình ngôn ngữ nhỏ phù hợp triển khai nội bộ.
-* **Qwen3.5-27B** là mô hình đối chứng cùng họ ở quy mô lớn hơn. Đầu ra của 27B **không được xem là đáp án chuẩn tuyệt đối**, mà đóng vai trò đối chứng hỗ trợ rà soát khác biệt sau khi điểm đã được cố định.
+### A. Sinh BPMN từ Văn bản bằng Mô hình Ngôn ngữ
+Kourani và cộng sự [2] là một trong những nhóm đầu tiên xây dựng benchmark đánh giá 16 LLM trên 20 quy trình nghiệp vụ, nhấn mạnh yêu cầu xem xét cả luồng điều khiển lẫn hành vi thực thi. Hörner, Möller và Reichert [3] giới thiệu khung *BPMNGen* sinh BPMN 2.0 qua hội thoại và đánh giá cả chất lượng ngữ nghĩa lẫn khả năng dễ hiểu; nghiên cứu chỉ ra rằng LLM xử lý tốt quy trình đơn giản và trung bình nhưng gặp khó khi cấu trúc phức tạp tăng lên. Ở nhóm mô hình nhỏ, Soliman và cộng sự [4] (*Size matters less*) chứng minh rằng mô hình nhỏ được *fine-tune* kết hợp định dạng trung gian (DOT → BPMN XML bằng Python) đạt tốc độ nhanh gấp 6–11 lần và độ chính xác cấu trúc cao. Khoảng trống mà nghiên cứu này giải quyết là: **khi không fine-tune**, mô hình nhỏ phản ứng ra sao trước từng loại cấu trúc và mức độ phức tạp, và cần khung đo nào để đánh giá công bằng?
 
-Cả hai mô hình chạy ở cấu hình hoàn toàn tương đương: sử dụng cùng văn bản đầu vào, cùng prompt BPMN tổng quát, cùng lược đồ JSON IR, **không tinh chỉnh** và không áp dụng vòng lặp tự sửa lỗi. Để bảo đảm tính tái lập, toàn bộ tham số (mã phiên bản mô hình, phiên bản prompt, lược đồ JSON IR, `temperature`, `top-p`, giới hạn token, `seed` và số lần sinh) được cố định và lưu trong *Model Registry* trước khi thực nghiệm chính thức.
+### B. Nền tảng Khoa học cho Khung Đánh giá
+Khung đánh giá của báo cáo kế thừa có chọn lọc 5 nền tảng đã được thẩm định:
+* **SEQUAL / SIQ (Krogstie [7]):** Phân tách rõ ba tầng chất lượng — cú pháp (*syntactic*), ngữ nghĩa (*semantic*) và **tính dễ đọc – dễ hiểu (*pragmatic*)** — làm cơ sở giải thích vì sao một mô hình đúng cú pháp vẫn có thể sai nội dung nghiệp vụ.
+* **BEF4LLM (Lauer et al. [5]):** Đề xuất khung 4 chiều chất lượng (Validity, Syntactic, Pragmatic, Semantic) với 39 chỉ số cho Text-to-BPMN, đồng thời ghi nhận rằng *mô hình lớn hơn không mặc nhiên luôn sinh mô hình BPMN tốt hơn*. Nghiên cứu kế thừa cấu trúc chiều đo của BEF4LLM để chọn lọc các chỉ số trực tiếp trên JSON IR, không tuyên bố cài đặt toàn bộ 39 chỉ số gốc.
+* **Workflow Soundness (van der Aalst et al. [6]):** Định nghĩa chuẩn toán học về tính đúng đắn hình thức của luồng thực thi (khả năng hoàn thành, không *deadlock*, không bước chết). Đây là cơ sở để báo cáo tách rạch ròi giữa **độ đúng hành vi theo văn bản (*Fidelity*)** và **tính đúng đắn hình thức (*Soundness*)**.
+* **Kiểm soát thiên lệch LLM-as-a-Judge (Zheng et al. [10]):** Chỉ ra các dạng thiên lệch hệ thống (thiên lệch vị trí, thiên lệch độ dài, thiên lệch nhận diện mô hình) khi dùng LLM chấm điểm, đặt tiền đề trực tiếp cho cơ chế **ẩn danh, chấm tách rời từng bản và cố định điểm trước khi so sánh**.
+* **Bài toán cân bằng chất lượng – chi phí (FrugalGPT [8], RouteLLM [9]):** Đặt bối cảnh ứng dụng thực tiễn cho việc đo ranh giới năng lực giữa mô hình nhỏ và mô hình lớn, trước khi tổ chức quyết định cách phân bổ mô hình nội bộ.
 
-### B. Kiến trúc Pipeline và Thiết kế JSON IR
-Hình 1 mô tả luồng xử lý và đánh giá độc lập giữa hai mô hình. Mọi kết quả sinh ra — kể cả lỗi cú pháp JSON hoặc thiếu trường — đều được lưu nguyên trạng để phản ánh trung thực năng lực mô hình.
-
-```text
-                Process Text (Văn bản quy trình đầu vào)
-                       ┌──────────────────────┐
-                       ▼                      ▼
-                 Qwen3.5-9B             Qwen3.5-27B
-             (Đối tượng chính)      (Đối chứng cùng họ)
-                       │                      │
-                       ▼                      ▼
-             JSON IR 9B (Lưu trữ)   JSON IR 27B (Lưu trữ)
-                       └──────────┬───────────┘
-                                  ▼
-              [1] Ẩn danh mô hình (Mẫu A / Mẫu B)
-                       ┌──────────┴───────────┐
-                       ▼                      ▼
-            Chấm 5 chiều độc lập (A)  Chấm 5 chiều độc lập (B)
-          [Kiểm tra bằng mã + Văn bản/Chú giải + LLM Judge theo rubric]
-                       └──────────┬───────────┘
-                                  ▼
-              [2] Cố định điểm độc lập (không sửa lại)
-                                  │
-                                  ▼
-       [3] Mở tên & dùng JSON IR 27B khoanh vùng khác biệt
-           ──► Xác minh bằng văn bản nguồn & rubric
-                                  │
-                                  ▼
-                  Tổng hợp kết quả cho RQ1.1 – RQ1.3
-```
-*Hình 1: Kiến trúc thực nghiệm hai nhánh độc lập và quy trình chấm ẩn danh – cố định điểm.*
-
-**Cấu trúc JSON trung gian (IR)** được thiết kế nhằm tách riêng năng lực hiểu logic quy trình của mô hình khỏi cú pháp BPMN XML rườm rà (phần ánh xạ sang BPMN XML do mã nguồn đảm nhận). Lược đồ JSON IR gồm sáu nhóm thành phần cốt lõi: `roles`, `activities`, `gateways` (`XOR`/`AND` kèm điều kiện), `loops` (nút vào, thân vòng lặp và điều kiện thoát), `sequence_flows` và `end_events`. Mỗi thành phần bắt buộc có trường **`evidence`** trích dẫn đoạn văn bản nguồn tương ứng để phục vụ đối chiếu trực tiếp. Phạm vi biểu đạt của IR được giới hạn rõ ràng ở các cấu trúc cốt lõi nhằm tránh quy nhầm giới hạn của lược đồ thành lỗi suy luận của mô hình 9B.
+### C. Ba Câu hỏi Phân tích (RQ1.1 – RQ1.3)
+Từ các nền tảng trên, câu hỏi trung tâm RQ1 được cụ thể hóa thành:
+* **RQ1.1 (Hồ sơ năng lực):** `Qwen3.5-9B` xử lý các cấu trúc *tuần tự, rẽ nhánh XOR, song song AND, vòng lặp và đa vai trò* với chất lượng ngữ nghĩa (`Q3`) và hành vi (`Q5`) đến đâu so với `Qwen3.5-27B`?
+* **RQ1.2 (Ngưỡng độ phức tạp):** Chất lượng của `9B` và `27B` thay đổi thế nào theo 6 đặc trưng đầu vào (`F1–F6`), và đâu là vùng ngưỡng vận hành thực tế?
+* **RQ1.3 (Phân bố lỗi):** Những lỗi nghiêm trọng nào (`CE1–CE8`) xuất hiện phổ biến nhất ở mô hình nhỏ, và mức giảm lỗi ra sao khi nâng lên mô hình 27B?
 
 ---
 
-## IV. Khung Đánh giá và Phân loại Lỗi
+## III. Kiến trúc Khung Đánh giá và Cấu trúc JSON Trung gian (IR)
 
-### A. Ba Nguồn Bằng chứng và 5 Chiều Chất lượng
-Khung đánh giá phân biệt ba nguồn bằng chứng theo mức độ xác định: (1) **bằng chứng kiểm tra bằng mã trực tiếp trên JSON IR** (tính hợp lệ lược đồ, toàn vẹn tham chiếu và thuộc tính đồ thị), (2) **bằng chứng đối chiếu trực tiếp** (văn bản nguồn và chú giải tham chiếu khi có), và (3) **nhận định của mô hình chấm điểm ẩn danh (LLM Judge)** theo rubric cố định cho các tiêu chí ngữ nghĩa và hành vi phức tạp. Việc dịch xác định từ JSON IR sang BPMN 2.0 XML được tách thành một mô-đun mã độc lập và kiểm chứng bằng *unit test*, giúp khung đánh giá tập trung hoàn toàn vào chất lượng JSON IR do mô hình sinh ra. Bảng 1 tóm tắt 5 chiều đánh giá `Q1–Q5`.
+### A. Lựa chọn Cặp Mô hình Cùng họ và Cấu hình Cố định
+Để loại bỏ nhiễu do khác biệt kiến trúc hoặc dữ liệu huấn luyện trước, nghiên cứu chọn cặp mô hình cùng họ **Qwen3.5**: `qwen/qwen3.5-9b` (mô hình nhỏ chính) và `qwen/qwen3.5-27b` (mô hình đối chứng cùng họ). Vai trò của `27B` được giới hạn chặt chẽ: **không coi 27B là đáp án chuẩn tuyệt đối**, mà dùng như mốc đối chứng độc lập và công cụ khoanh vùng khác biệt *sau khi đã cố định điểm*.
 
-**Bảng 1: Tổng hợp 5 chiều đánh giá chất lượng trên JSON IR**
+Cả hai mô hình nhận cùng một prompt tổng quát dạng *zero-shot* (có bổ sung quy tắc liên thông đồ thị rõ ràng), không tinh chỉnh và không có vòng lặp tự sửa. Trong quá trình chạy dò đường (smoke test), nhóm phát hiện hai nguồn nhiễu hạ tầng quan trọng trên OpenRouter: (1) `27B` mặc định bật chế độ suy luận nội bộ (*reasoning*) không giới hạn còn `9B` mặc định tắt; và (2) chế độ ép `response_format: json_object` gây lỗi lặp chuỗi số ở một số nút phục vụ `27B`. Cả hai yếu tố nhiễu đã được chuẩn hóa trước thực nghiệm chính thức bằng cấu hình cố định giống hệt nhau cho 9B và 27B: `temperature = 0.2`, `top_p = 0.9`, `repetition_penalty = 1.05`, `seed = 42`, `max_tokens = 8192`, `reasoning.enabled = false`, và không dùng cờ ép grammar bên ngoài.
 
-| Chiều | Cơ sở kế thừa | Phạm vi đo lường | Vai trò trong khung |
+### B. Cấu trúc JSON Trung gian (IR) và Tách biệt Dịch BPMN XML
+Thay vì yêu cầu mô hình nhỏ xuất trực tiếp tệp BPMN 2.0 XML dài và rườm rà, cả hai mô hình sinh **cấu trúc JSON trung gian (IR)** gồm 6 trường cốt lõi: `roles`, `activities`, `gateways` (`XOR`/`AND`, vai trò `split`/`join`, điều kiện), `loops` (điểm vào, thân vòng lặp, điều kiện thoát), `sequence_flows` và `end_events`. Mỗi phần tử đều bắt buộc kèm trường **`evidence`** trích dẫn nguyên văn từ văn bản nguồn để kiểm chứng nguồn gốc.
+
+Khung đánh giá **chấm trực tiếp trên JSON IR**. Việc dịch xác định từ JSON IR sang BPMN 2.0 XML (`src/ir_to_bpmn.py`) được tách thành mô-đun mã độc lập và kiểm chứng riêng qua bộ *unit test* (`tests/test_pipeline.py`, kiểm tra đầy đủ luồng tuần tự, cổng song song `AND`, cổng `XOR`, biểu thức điều kiện, cạnh ngược vòng lặp và `laneSet` đa vai trò). Cách tách này bảo đảm điểm đánh giá phản ánh đúng năng lực hiểu quy trình của mô hình ngôn ngữ thay vì chấm lại code chuyển đổi XML.
+
+### C. Khung Đánh giá 5 Chiều, 8 Lỗi Nghiêm trọng và Cơ chế Chống Thiên lệch
+Khung kết hợp 3 nguồn bằng chứng có độ tin cậy rõ ràng: (1) kiểm tra tự động bằng mã trực tiếp trên JSON IR (`Q1`, `Q2`, chỉ số cấu trúc `Q4`), (2) đối chiếu văn bản nguồn và chú giải chuẩn của PET, và (3) **mô hình chấm điểm ẩn danh (LLM Judge)** là `google/gemini-3.8-flash` (`reasoning.effort = medium`, `temperature = 0.0`, `seed = 42`, `max_tokens = 24000`) chấm theo thang rubric cố định 1–5.
+
+**Bảng I. Năm chiều đánh giá chất lượng trực tiếp trên JSON IR**
+
+| Chiều | Cơ sở | Nội dung kiểm tra | Vai trò |
 | :--- | :--- | :--- | :--- |
-| **Q1 – Tính hợp lệ kỹ thuật** *(Validity)* | BEF4LLM | Hợp lệ cú pháp JSON IR, đủ trường bắt buộc, toàn vẹn tham chiếu ID. | Điều kiện kỹ thuật tiên quyết |
-| **Q2 – Cú pháp** *(Syntactic)* | SIQ, BEF4LLM | Nút bắt đầu/kết thúc, liên kết luồng, nút cô lập, tính liên thông đồ thị. | Điều kiện kỹ thuật tiên quyết |
-| **Q3 – Ngữ nghĩa** *(Semantic)* | SEQUAL, BEF4LLM | 5 thành phần `S1–S5`: đủ hoạt động, không thêm sai, đúng điều kiện, đúng vai trò, đúng trình tự. | **Biến kết quả chính** |
-| **Q4 – Tính dễ đọc – dễ hiểu** *(Pragmatic)* | SIQ, BEF4LLM | Độ rõ nhãn, quy mô mô hình, mật độ liên kết, độ phức tạp cổng điều khiển. | Phân tích bổ sung *(đại diện cấu trúc)* |
-| **Q5 – Hành vi** *(Behavioral)* | Kourani, Soundness | Thứ tự thực thi, rẽ nhánh `XOR`, song song `AND`, vòng lặp, hành vi kết thúc. | **Biến kết quả chính** |
+| **Q1 – Hợp lệ kỹ thuật** | BEF4LLM | Cú pháp JSON, đủ trường bắt buộc, toàn vẹn tham chiếu ID. | Điều kiện tiên quyết |
+| **Q2 – Cú pháp đồ thị** | SIQ, BEF4LLM | Dò đường tĩnh `START → END`: không nút cô lập, mọi nút đến được từ `START` và đi tới được `END`. | Điều kiện tiên quyết |
+| **Q3 – Ngữ nghĩa** | SEQUAL, BEF4LLM | 5 tiêu chí `S1–S5` (đủ bước, không bịa, đúng điều kiện, đúng vai trò, đúng trình tự), thang 1–5. | **Kết quả chính** |
+| **Q4 – Dễ đọc – dễ hiểu** | SIQ, BEF4LLM | Độ rõ nhãn (1–5) + chỉ số cấu trúc (mật độ, độ dài nhãn, tỷ lệ `evidence`). | Phân tích bổ sung |
+| **Q5 – Hành vi** | Kourani, Soundness | **Độ đúng hành vi theo văn bản (*Fidelity*)**: tuần tự, `XOR`, `AND`, vòng lặp, kết thúc (1–5). | **Kết quả chính** |
 
-Trong đó, **Q3 (Độ đúng ngữ nghĩa)** và **Q5 (Độ đúng hành vi theo văn bản)** là hai biến kết quả chính cho RQ1; `Q1` và `Q2` đóng vai trò điều kiện kỹ thuật tiên quyết; `Q4` được sử dụng như nhóm chỉ số cấu trúc bổ sung (do chưa có người dùng cuối đánh giá trực tiếp). Cụ thể:
-* `Q3` được phân rã thành năm tiêu chí: `S1` (đủ hoạt động bắt buộc), `S2` (không thêm hoặc diễn giải sai hoạt động), `S3` (đúng điều kiện rẽ nhánh), `S4` (đúng vai trò thực hiện) và `S5` (quan hệ trình tự phù hợp văn bản). Khi tập dữ liệu có chú giải tham chiếu tương thích (như PET), khung tính bổ sung `Precision`, `Recall` và `F1` ở cấp hoạt động hoặc quan hệ.
-* Đối với `Q5`, khung phân biệt rõ **độ đúng hành vi theo văn bản (*Behavioral Fidelity*)** — hành vi quy trình khớp với mô tả nghiệp vụ — với **tính đúng đắn hình thức (*Workflow Soundness*)** như không *deadlock* hay không có hoạt động chết. Khi chưa chạy bộ kiểm chứng trạng thái hình thức đầy đủ, báo cáo chỉ ghi nhận kết quả của các phép kiểm tra hành vi đã thực hiện mà không tuyên bố mô hình đạt chuẩn *sound*.
+Bên cạnh điểm số, khung định nghĩa 8 lỗi nghiêm trọng (**Bảng II**) yêu cầu bắt buộc có vị trí phần tử IR và trích dẫn văn bản. Khi văn bản nguồn mơ hồ hoặc thiếu bằng chứng để phân xử, bộ chấm gắn nhãn **chưa đủ căn cứ kết luận (`Uncertain`)** và báo cáo tỷ lệ riêng. Nhãn tổng hợp **`Good IR`** đạt khi vượt qua `Q1`, `Q2`, đạt `Q3 ≥ 4` (có kiểm tra độ nhạy ở mốc 3, 4, 5) và không mắc lỗi `CE1–CE8`.
 
-### B. Hệ thống Phân loại 8 Lỗi Nghiêm trọng (CE1–CE8)
-Phục vụ RQ1.3, khung đề xuất 8 mã lỗi nghiêm trọng (Bảng 2). Mọi lỗi khi gán nhãn đều phải chỉ rõ vị trí trong JSON IR và trích dẫn bằng chứng từ văn bản nguồn. Các trường hợp thiếu bằng chứng hoặc hai mô hình khác nhau trong khi văn bản nguồn không đủ rõ ràng để phân xử được gắn nhãn **chưa đủ căn cứ kết luận (`Uncertain`)** và báo cáo tỷ lệ riêng, không gộp vào nhóm đạt hay nhóm lỗi.
-
-**Bảng 2: Danh mục phân loại 8 lỗi nghiêm trọng**
+**Bảng II. Danh mục 8 lỗi nghiêm trọng (CE1–CE8)**
 
 | Mã | Loại lỗi nghiêm trọng | Chiều liên quan |
 | :-: | :--- | :--- |
@@ -128,87 +87,130 @@ Phục vụ RQ1.3, khung đề xuất 8 mã lỗi nghiêm trọng (Bảng 2). M�
 | **CE7** | Sai hành vi kết thúc quy trình | Hành vi |
 | **CE8** | Sai vai trò làm thay đổi nghiệp vụ | Ngữ nghĩa |
 
-### C. Quy trình Chấm Ẩn danh, Cố định Điểm và Kiểm chứng Phép đo
-Để giảm thiểu thiên lệch xác nhận, **mô hình chấm điểm ẩn danh (LLM Judge)** sử dụng rubric cố định và được tách khỏi mô hình sinh IR khi khả thi. Quy trình gồm 8 bước nghiêm ngặt:
-1. Kiểm tra tự động tính hợp lệ lược đồ, toàn vẹn tham chiếu và cú pháp đồ thị trực tiếp trên **JSON IR** bằng mã (`Q1`, `Q2`).
-2. Ẩn danh hoàn toàn nguồn gốc mô hình sinh (`9B` hay `27B`).
-3. Chấm điểm độc lập từng JSON IR theo văn bản nguồn và chú giải (nếu có).
-4. Đánh giá chi tiết các tiêu chí ngữ nghĩa (`Q3`), tính dễ đọc – dễ hiểu (`Q4`) và hành vi (`Q5`).
-5. Lưu điểm số, mã lỗi `CE1–CE8` (hoặc `Uncertain`) kèm trích dẫn bằng chứng cụ thể.
-6. **Cố định điểm độc lập** trước khi đối chiếu hai mô hình.
-7. So sánh JSON IR của 9B và 27B nhằm **khoanh vùng các khác biệt** để rà soát, giải thích nguyên nhân lỗi bằng văn bản nguồn và rubric; hệ thống **không được phép sửa điểm đã cố định** chỉ vì 9B khác 27B.
-8. Tổng hợp kết quả theo từng chiều riêng rẽ thay vì gộp thành một điểm số đơn nhất.
-
-Ngoài điểm từng chiều, nhãn tổng hợp thứ cấp **`Good IR`** được xác định khi đầu ra vượt qua `Q1` và `Q2`, đạt ngưỡng ngữ nghĩa từ `4/5` trở lên theo rubric 5 mức (từ sai lệch nghiêm trọng ở mức 1 đến đầy đủ không lỗi ở mức 5) và không mắc lỗi `CE1–CE8` đã xác nhận. Nghiên cứu thực hiện phân tích độ nhạy theo ngưỡng để tránh phụ thuộc cứng vào mốc `4/5`.
-
-Về độ tin cậy của phép đo, giai đoạn chạy thử kiểm tra **độ ổn định nội bộ** của mô hình chấm điểm ẩn danh bằng cách chấm lặp trên cùng tập mẫu IR để đo mức độ nhất quán điểm và mã lỗi. Đồng thời, nhóm nghiên cứu thực hiện **kiểm tra chéo thủ công** trên một tập con phân tầng (10–15 quy trình) theo cùng rubric nhằm tạo mức đối chứng tối thiểu khi chưa có hội đồng chuyên gia độc lập.
+Quy trình chống thiên lệch gồm **3 bước thực thi bắt buộc** (không lặp lượt chấm):
+1. **Ẩn danh và chấm 5 chiều độc lập:** Với mỗi văn bản, hai bản JSON IR của `9B` và `27B` được xáo trộn ngẫu nhiên bằng `seed = 42` thành `Mẫu A` và `Mẫu B` (tách biệt bảng ánh xạ). Mô hình chấm điểm chấm riêng từng mẫu — khi chấm A hoàn toàn không thấy B — nhằm tránh thiên lệch quy mô và tạo mốc so sánh công bằng.
+2. **Cố định điểm bằng SHA-256:** Toàn bộ kết quả chấm ẩn danh được đóng băng thành tệp bất biến `locked_blind_scores.jsonl` kèm mã kiểm toàn vẹn `SHA-256`. Mã nguồn từ chối chạy tiếp bước sau nếu tệp điểm bị chỉnh sửa dù chỉ một ký tự.
+3. **Mở tên và khoanh vùng khác biệt:** Sau khi xác minh `SHA-256`, hệ thống mở tên `9B` vs `27B` để khoanh vùng những quy trình có khác biệt điểm, lỗi hoặc cấu trúc cổng, xuất phiếu đối chiếu thủ công để xác minh lại bằng văn bản nguồn và rubric **mà không sửa điểm đã cố định**.
 
 ---
 
-## V. Thiết kế Dữ liệu, Thống kê và Kế hoạch Triển khai
+## IV. Thiết kế Dữ liệu, Phương pháp Thống kê và Tái lập
 
-### A. Tách bạch Giai đoạn Chạy thử (PET) và Tập Chính Độc lập
-Nhằm tránh tinh chỉnh giao thức ngay trên tập dữ liệu dùng để rút ra kết luận, nghiên cứu chia dữ liệu thành hai giai đoạn tách bạch hoàn toàn:
-* **Giai đoạn chạy thử (*Pilot Study*) — Tập PET [1]:** Gồm 45 văn bản mô tả quy trình kèm chú giải thực thể và quan hệ. Giai đoạn này dùng để kiểm thử pipeline sinh JSON IR, bộ chuyển đổi sang BPMN XML, rubric chấm điểm, độ ổn định của LLM Judge và nhận diện sớm các mẫu lỗi. Mọi kết quả trên PET chỉ mang tính thăm dò.
-* **Thực nghiệm chính thức (*Main Study*) — Tập chính độc lập:** Sử dụng bộ quy trình độc lập với PET, tuyển chọn từ các nguồn benchmark công khai (như tập của Kourani et al. [2]) kết hợp bổ sung các mẫu kiểm soát độ phức tạp, phân tầng đều theo cấu trúc (*tuần tự, `XOR`, `AND`, vòng lặp và đa vai trò*).
+Nghiên cứu áp dụng nguyên tắc tách bạch hai giai đoạn dữ liệu: **Giai đoạn chạy thử (*Pilot Study*)** trên tập **PET v1.1** [1] gồm **45 văn bản** mô tả quy trình nghiệp vụ tiếng Anh kèm chú giải thực thể và quan hệ luồng chuẩn; và **Tập chính độc lập (*Main Study*)** dành cho bước kiểm chứng mở rộng ở giai đoạn tiếp theo.
 
-### B. Đặc trưng Độ phức tạp Đầu vào và Phân tích Thống kê
-Để trả lời RQ1.2, 6 đặc trưng đầu vào (Bảng 3) được trích xuất độc lập từ văn bản hoặc chú giải nhằm khảo sát mối liên hệ với `Q3` và `Q5`.
+Sáu đặc trưng độ phức tạp đầu vào (`F1–F6`) được trích trực tiếp từ văn bản và chú giải chuẩn PET (độc lập hoàn toàn với đầu ra của mô hình): độ dài văn bản (`F1`, trung bình `151.4` từ), số hoạt động (`F2`, TB `11.2`), số cổng `XOR`/`AND` (`F3`, TB `2.8`; có `36/45` văn bản chứa `XOR`, `8/45` chứa `AND`), số vai trò riêng biệt (`F4`, TB `4.8`; `44/45` đa vai trò), tín hiệu vòng lặp (`F5`, `13/45` văn bản có chu trình luồng hoặc từ khóa lặp), và số quan hệ luồng (`F6`, TB `15.0`).
 
-**Bảng 3: Sáu đặc trưng độ phức tạp đầu vào khảo sát trong RQ1.2**
-
-| Mã | Đặc trưng | Mã | Đặc trưng |
-| :-: | :--- | :-: | :--- |
-| **F1** | Độ dài văn bản | **F4** | Số vai trò |
-| **F2** | Số hoạt động | **F5** | Sự hiện diện vòng lặp |
-| **F3** | Số cổng `XOR`/`AND` | **F6** | Số quan hệ luồng |
-
-Phân tích thống kê áp dụng hệ số tương quan **Spearman** (hoặc kiểm định phi tham số phù hợp cỡ mẫu), báo cáo kèm cỡ mẫu, kích thước hiệu ứng và khoảng tin cậy khi khả thi. Các đặc trưng `F1–F6` được kiểm tra tương quan chéo/đa cộng tuyến trước khi diễn giải. Nếu sinh lặp nhiều lần trên cùng văn bản, các lần sinh được xử lý như phép đo lặp thay vì mẫu độc lập.
-
-### C. Lộ trình Thực hiện và Tiêu chí Hoàn thành
-Kế hoạch triển khai gồm 8 pha tuần tự (Bảng 4).
-
-**Bảng 4: Lộ trình triển khai theo từng giai đoạn (P1–P8)**
-
-| Pha | Công việc trọng tâm | Đầu ra chính |
-| :-: | :--- | :--- |
-| **P1** | Chốt tổng quan, cấu hình cặp Qwen3.5-9B/27B, prompt và lược đồ JSON IR | Research Protocol |
-| **P2** | Xây dựng bộ kiểm tra tự động bằng mã (Q1, Q2) & ánh xạ BPMN XML | Evaluation Code |
-| **P3** | Chạy thử trên 45 văn bản PET có chú giải | Pilot Findings |
-| **P4** | Đo độ ổn định LLM Judge, kiểm tra chéo thủ công, chốt giao thức | Final Eval Protocol |
-| **P5** | Chuẩn bị và phân tầng tập dữ liệu Main Study độc lập | Main Study Dataset |
-| **P6** | Chạy thực nghiệm chính thức trên 9B và 27B | Experimental Results |
-| **P7** | Phân tích định lượng, độ phức tạp và phân loại lỗi (RQ1.1–RQ1.3) | RQ1 Analysis |
-| **P8** | Tổng hợp kết quả và hoàn thiện báo cáo nghiên cứu | Research Report |
-
-Nghiên cứu đạt tiêu chí hoàn thành khi bàn giao đủ bốn đầu ra: **O1** (hồ sơ năng lực theo cấu trúc của 9B), **O2** (mối liên hệ độ phức tạp – chất lượng), **O3** (bản đồ lỗi thường gặp `CE1–CE8`) và **O4** (căn cứ thực nghiệm về chất lượng cho việc lựa chọn mô hình triển khai nội bộ), đồng thời bảo đảm pipeline tái lập được và tách bạch kết quả chạy thử với tập chính.
+Mối liên hệ giữa `F1–F6` với `Q3` và `Q5` được đo bằng hệ số tương quan hạng **Spearman ($\rho$)** kèm **khoảng tin cậy 95% (Bootstrap 500 lần)** và kiểm tra **đa cộng tuyến** giữa các biến `F1–F6`. Toàn bộ bộ mã nguồn cài đặt bằng thuần Python 3.9+ (không đòi hỏi thư viện ngoài), lưu đầy đủ dấu vân tay `SHA-256` của tập dữ liệu, cấu hình và điểm đã cố định, cho phép người đánh giá xác minh lại toàn bộ kết quả ngoại tuyến bằng một lệnh duy nhất (`python3 -m src.verify_reproducibility`).
 
 ---
 
-## VI. Giới hạn và Hướng Phát triển
+## V. Kết quả Thực nghiệm trên Tập Pilot PET (N = 45)
 
-> **Lưu ý diễn giải:** Mọi kết luận rút ra từ khung đánh giá mang tính quan sát thực nghiệm trên cặp mô hình và tập dữ liệu cụ thể; nghiên cứu không khẳng định quan hệ nhân quả và không mặc nhiên suy rộng cho mọi mô hình ngôn ngữ nhỏ.
+Thực nghiệm hoàn tất trên toàn bộ **45 văn bản PET v1.1** (`90/90` lượt sinh JSON IR và `90/90` lượt chấm ẩn danh thành công, không phát sinh lỗi parse). Mã băm cố định điểm đã xác minh là `3cfd499aaa7a4b5d...4c087c01`. Tổng chi phí toàn thực nghiệm là **\$1.051**, trong đó chi phí sinh của `9B` (**\$0.0180**, độ trễ trung vị `2.66s`) thấp hơn **10.6 lần** và nhanh hơn **10.3 lần** so với `27B` (**\$0.1911**, độ trễ trung vị `27.42s`).
 
-Bốn giới hạn chính đã được nhận diện để kiểm soát trong quá trình thực nghiệm: (1) giả định `27B` tốt hơn `9B` không đúng tuyệt đối trên mọi quy trình — đó là lý do `27B` chỉ dùng để khoanh vùng khác biệt sau khi cố định điểm; (2) mô hình chấm điểm ẩn danh có thể còn sai lệch hệ thống khi chưa có đánh giá độc lập từ chuyên gia BPMN; (3) kiểm tra cấu trúc đồ thị bằng mã chưa chứng minh đầy đủ **tính đúng đắn hình thức (*Soundness*)**; và (4) các đặc trưng phức tạp `F1–F6` thường tương quan mạnh với nhau trong dữ liệu thực tế.
+### A. Hồ sơ Năng lực 5 Chiều và Theo Cấu trúc BPMN (RQ1.1)
 
-Trong các giai đoạn tiếp theo, nghiên cứu hướng tới: bổ sung thẩm định bởi chuyên gia BPMN (*Human Validation*) để hiệu chuẩn độ lệch của mô hình chấm điểm, tích hợp bộ kiểm chứng hình thức cho hành vi thực thi, mở rộng khảo sát sang các họ mô hình ngôn ngữ nhỏ khác, và tận dụng bằng chứng chất lượng thu được làm nền tảng cho các chiến lược lựa chọn hoặc phân bổ mô hình theo mức độ rủi ro ở bước sau.
+**Bảng III. Tổng hợp 5 chiều chất lượng, độ nhạy Good IR và Uncertain (N = 45)**
+
+| Mô hình | Q1 (%) | Q2 (%) | **Q3 (Mean)** | Q4 (Dễ đọc) | **Q5 (Mean)** | Good IR (≥3 / ≥4 / ≥5) | Uncertain |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| **Qwen3.5-9B** | 75.6% (34/45) | 57.8% (26/45) | **3.09** | 3.42 | **2.93** | 33.3% / **33.3%** / 17.8% | 11.1% (5/45) |
+| **Qwen3.5-27B** | 100.0% (45/45) | 84.4% (38/45) | **3.80** | 4.20 | **3.76** | 48.9% / **48.9%** / 31.1% | 42.2% (19/45) |
+
+Phân rã 5 thành phần ngữ nghĩa (`S1–S5`) và 5 cấu trúc BPMN cho thấy một bức tranh phân hóa rất rõ:
+* **Điểm mạnh của 9B:** Nhận diện hoạt động (`S1 = 4.18` vs `4.38`), hạn chế bịa hoạt động (`S2 = 4.04` vs `4.51`), gán vai trò (`S4 = 4.00` vs `4.47`), xử lý *đa vai trò* (`3.89` vs `4.35`) và *tuần tự* (`3.64` vs `4.22`).
+* **Điểm yếu của 9B:** Suy luận điều kiện rẽ nhánh (`S3 = 3.42` vs `4.27`), sắp xếp luồng trình tự (`S5 = 3.18` vs `3.84`), rẽ nhánh *XOR* (`2.79` vs `3.76`), *vòng lặp* (`2.57` vs `4.08`), và **yếu nhất là cấu trúc song song `AND` (`1.89` vs `3.80`, chênh lệch `-1.91` điểm)**.
+* **Độ nhạy ngưỡng `Good IR`:** Tỷ lệ đạt giữ ổn định ở mốc `≥3` và `≥4` (`33.3%` cho 9B; `48.9%` cho 27B) vì hầu hết mẫu điểm 3 đã mang ít nhất một lỗi nghiêm trọng `CE1–CE8`.
+
+### B. Ngưỡng Độ phức tạp của 9B và 27B (RQ1.2)
+
+**Bảng IV. Tương quan Spearman ($\rho$ và 95% CI) giữa F1–F6 với Q3 và Q5 (N = 45)**
+
+| Đặc trưng | 9B · Q3 ($\rho$, 95% CI) | 9B · Q5 ($\rho$, 95% CI) | 27B · Q3 ($\rho$, 95% CI) | 27B · Q5 ($\rho$, 95% CI) |
+| :--- | :---: | :---: | :---: | :---: |
+| **F1** (Số từ) | `-0.599` `[-0.74, -0.36]` | **`-0.625`** `[-0.77, -0.41]` | `-0.430` `[-0.64, -0.18]` | `-0.335` `[-0.58, -0.05]` |
+| **F2** (Số hoạt động) | `-0.542` `[-0.72, -0.30]` | `-0.570` `[-0.75, -0.34]` | `-0.354` `[-0.60, -0.06]` | `-0.317` `[-0.57, -0.06]` |
+| **F3** (Số cổng XOR/AND) | **`-0.690`** `[-0.80, -0.50]` | **`-0.688`** `[-0.83, -0.48]` | `-0.405` `[-0.63, -0.14]` | `-0.288` `[-0.54, -0.03]` |
+| **F4** (Số vai trò) | `-0.152` `[-0.42, 0.17]` | `-0.296` `[-0.53, -0.00]` | `-0.030` `[-0.32, 0.27]` | `-0.086` `[-0.36, 0.22]` |
+| **F5** (Tín hiệu lặp) | `-0.337` `[-0.54, -0.10]` | `-0.226` `[-0.46, 0.00]` | `-0.171` `[-0.43, 0.12]` | `+0.004` `[-0.31, 0.30]` |
+| **F6** (Số luồng) | **`-0.675`** `[-0.80, -0.47]` | **`-0.687`** `[-0.81, -0.50]` | `-0.434` `[-0.67, -0.20]` | `-0.323` `[-0.56, -0.07]` |
+
+Số cổng điều khiển (**F3**) và số quan hệ luồng (**F6**) là hai yếu tố liên hệ mạnh nhất với sự suy giảm chất lượng của `9B`, trong khi số vai trò (**F4**) hầu như không gây sụt giảm. Lưu ý kiểm tra đa cộng tuyến cho thấy `F1–F2` ($\rho = 0.93$), `F1–F6` ($\rho = 0.89$) và `F3–F6` ($\rho = 0.87$) tương quan rất mạnh với nhau, nên cần hiểu đây là cụm độ phức tạp cấu trúc tổng hợp chứ không tách rời nhân quả từng biến đơn lẻ.
+
+**Bảng V. Phân tầng ngưỡng vận hành thực tế giữa 9B và 27B (N = 45)**
+
+| Trục phân tầng | Nhóm độ phức tạp | N | 9B (Q3 / Q5 / Good IR) | 27B (Q3 / Q5 / Good IR) |
+| :--- | :--- | :-: | :---: | :---: |
+| **F3 · Số cổng** | Ít cổng (`F3 ≤ 1`) | 16 | 4.12 / 4.38 / **75%** (12/16) | 4.19 / 4.06 / **69%** (11/16) |
+| | Trung bình (`2–3 cổng`) | 15 | 2.93 / 2.47 / **20%** (3/15) | 3.73 / 3.67 / **40%** (6/15) |
+| | Nhiều cổng (`F3 ≥ 4`) | 14 | 2.07 / 1.79 / **0%** (0/14) | 3.43 / 3.50 / **36%** (5/14) |
+| **F1 · Độ dài** | Ngắn (`≤ 80 từ`) | 13 | 4.08 / 4.23 / **77%** (10/13) | 4.08 / 3.85 / **62%** (8/13) |
+| | Trung bình (`81–160 từ`) | 22 | 2.86 / 2.73 / **23%** (5/22) | 3.91 / 4.09 / **59%** (13/22) |
+| | Dài (`> 160 từ`) | 10 | 2.30 / 1.70 / **0%** (0/10) | 3.20 / 2.90 / **10%** (1/10) |
+
+Bảng V định hình rõ **3 vùng vận hành thực tiễn** cho triển khai nội bộ:
+1. **Vùng 1 (`F3 ≤ 1` cổng hoặc `F1 ≤ 80` từ):** `9B` đạt **75%–77% `Good IR`** (`Q3 > 4.0`, `Q5 > 4.2`), tương đương thậm chí nhỉnh hơn `27B` (`62%–69%`) với chi phí thấp hơn 10.6 lần.
+2. **Vùng 2 (`2–3` cổng hoặc `81–160` từ):** `9B` tụt mạnh xuống `20%–23%`, trong khi `27B` đạt `40%–59%` — đây là vùng nâng cấp lên mô hình lớn đem lại lợi ích rõ rệt nhất.
+3. **Vùng 3 (`F3 ≥ 4` cổng hoặc `F1 > 160` từ):** `9B` đạt **0% `Good IR`**, và ngay cả `27B` cũng chỉ còn `10%–36%` — bắt buộc phải có con người kiểm tra hoặc chia nhỏ văn bản.
+
+### C. Phân bố Lỗi Nghiêm trọng và Phân tích Ca thực tế (RQ1.3)
+
+**Bảng VI. Phân bố 8 nhóm lỗi nghiêm trọng CE1–CE8 (N = 45)**
+
+| Mã lỗi | Mô tả ngắn | 9B · Lượt (Số VB) | 27B · Lượt (Số VB) | Mức giảm |
+| :-: | :--- | :---: | :---: | :-: |
+| **CE1** | Thiếu hoạt động bắt buộc | 10 (10/45) | 5 (5/45) | -50% |
+| **CE2** | Sai thứ tự hoạt động | 8 (8/45) | 6 (6/45) | -25% |
+| **CE3** | Sai cấu trúc rẽ nhánh `XOR` | **19 (17/45)** | **12 (11/45)** | -37% |
+| **CE4** | Sai cấu trúc song song `AND` | **13 (13/45)** | 5 (5/45) | -62% |
+| **CE5** | Thiếu điều kiện quan trọng | 0 (0/45) | 1 (1/45) | — |
+| **CE6** | Sai vòng lặp / thoát lặp | **9 (9/45)** | 1 (1/45) | **-89%** |
+| **CE7** | Sai hành vi kết thúc | **8 (7/45)** | 1 (1/45) | **-88%** |
+| **CE8** | Sai vai trò đổi nghiệp vụ | 3 (3/45) | 1 (1/45) | -67% |
+| **Tổng** | **Tổng lượt lỗi toàn tập** | **70 lượt** | **32 lượt** | **-54%** |
+
+Đối chiếu 2×2 sau khi mở tên cho thấy: `13/45` văn bản cả hai cùng đạt `Good IR`, `9/45` chỉ `27B` đạt, **`2/45` chỉ `9B` đạt** (`doc-10.7`, `doc-10.8`), và `21/45` cả hai chưa đạt. Bốn ca thực tế tiêu biểu minh họa rõ kết quả:
+* **`doc-10.1` (29 từ, 4 hoạt động, 1 cổng):** Quy trình ngắn, cả `9B` và `27B` đều đạt `Q1=Đ, Q2=Đ, Q3=5, Q5=5, CE=[]`.
+* **`doc-1.1` (159 từ, 11 hoạt động, 5 cổng):** `9B` nhầm cổng `XOR` thành `AND` (`CE3`) và thiếu `AND-join` đồng bộ trước bước lắp ráp (`CE4`) nên chỉ đạt `Q3=2, Q5=2`, còn `27B` đạt trọn `Q1=Đ, Q2=Đ, Q3=4, Q5=5`.
+* **`doc-10.8` (77 từ, 8 hoạt động, 1 cổng):** `9B` đạt hoàn hảo `Q3=5, Q5=5`, trong khi `27B` bỏ cô lập hoạt động `A3` trên nhánh rẽ (`Q2=L, CE3, Q5=2`) — khẳng định trực tiếp rằng không được coi mô hình lớn hơn là đáp án chuẩn tuyệt đối [5].
+* **`doc-1.4` (220 từ, 11 hoạt động, 1 cổng):** `27B` vượt qua toàn bộ kiểm tra kỹ thuật `Q1, Q2` nhưng vẫn xếp sai thứ tự nghiệp vụ (`CE2`, `Q3=2, Q5=2`) — minh chứng điển hình cho hiện tượng *đúng kỹ thuật nhưng sai hành vi*.
+
+---
+
+## VI. Giả định, Giới hạn và Hướng Phát triển
+
+### A. Giả định Thiết kế
+Nghiên cứu đặt ra ba giả định tường minh: (**A1**) đánh giá năng lực gốc của `Qwen3.5-9B` ở cấu hình không tinh chỉnh, một lượt sinh, không tự sửa; (**A2**) dùng `Qwen3.5-27B` làm mốc đối chứng cùng họ để kiểm soát biến nhiễu kiến trúc nhưng không xem là đáp án chuẩn tuyệt đối; và (**A3**) chấm trực tiếp JSON IR và kiểm thử độc lập bộ dịch BPMN XML để tách sai sót mô hình khỏi cú pháp XML.
+
+### B. Các Giới hạn đã Nhận diện
+1. **Phạm vi dữ liệu hiện tại:** Toàn bộ số liệu định lượng trong báo cáo thuộc giai đoạn *Pilot Study* trên 45 văn bản PET (tiếng Anh, thiên về một số miền quy trình quen thuộc), chưa đủ để suy rộng cho mọi mô hình nhỏ hoặc tài liệu tiếng Việt nội bộ.
+2. **Thẩm định con người và độ ổn định phép đo:** Điểm `Q3–Q5` và lỗi `CE1–CE8` hiện do mô hình chấm điểm ẩn danh (`Gemini 3.8 Flash`, *medium reasoning*) thực hiện. Dù đã áp dụng chấm ẩn danh, cố định điểm SHA-256 và xuất sẵn phiếu kiểm tra chéo thủ công (12 quy trình phân tầng), cần bổ sung đánh giá độc lập từ chuyên gia BPMN và chạy lặp đo độ ổn định nội bộ của Judge để hiệu chuẩn sai lệch hệ thống.
+3. **Phân biệt hành vi và tính đúng đắn hình thức:** Phép kiểm tra `Q2` mới dừng ở dò đường đồ thị tĩnh (`START → END`), chưa chạy bộ kiểm chứng trạng thái Petri-net để chứng minh đầy đủ *Workflow Soundness* [6].
+4. **Đa cộng tuyến giữa đặc trưng đầu vào:** `F1`, `F2`, `F3`, `F6` tương quan mạnh (`0.61–0.93`), do đó mọi tương quan Spearman chỉ mang tính quan sát thực nghiệm, không khẳng định quan hệ nhân quả đơn biến.
+
+### C. Hướng Phát triển (Future Work)
+1. **Triển khai Tập chính độc lập (*Main Study*):** Thu thập và phân tầng tập văn bản độc lập với PET (từ benchmark công khai như Kourani et al. [2] và tài liệu quy trình tiếng Việt nội bộ) để kiểm chứng lại 3 vùng ngưỡng vừa phát hiện.
+2. **Thẩm định chuyên gia & hiệu chuẩn Judge:** Hoàn tất kiểm tra chéo thủ công bởi chuyên gia BPMN (đo hệ số đồng thuận Cohen's $\kappa$ / Krippendorff's $\alpha$) và chạy chế độ `--stability-check` đo độ ổn định nội bộ của mô hình chấm điểm.
+3. **Kiểm chứng hình thức & mở rộng họ mô hình:** Tích hợp bộ kiểm tra *Workflow Soundness* trên BPMN XML xuất từ JSON IR, đồng thời mở rộng so sánh sang các họ mô hình nhỏ khác (như Llama, Gemma, Phi).
+4. **Ứng dụng lựa chọn mô hình nội bộ:** Tận dụng 3 vùng ngưỡng `F3 / F1 / F2` đã đo đạc để thiết kế quy tắc lọc đầu vào đơn giản, minh bạch (dùng `9B` cho quy trình ít nhánh, chuyển lên `27B` hoặc rà soát thủ công khi mật độ cổng cao).
 
 ---
 
 ## VII. Kết luận
 
-Báo cáo đã xây dựng khung đánh giá và giao thức thực nghiệm cho mô hình ngôn ngữ nhỏ trong bài toán Text-to-BPMN, xuất phát từ nhu cầu cân bằng chất lượng và chi phí khi tự triển khai mô hình xử lý tài liệu nội bộ. Điểm cốt lõi của khung nằm ở việc kết hợp cấu trúc JSON trung gian (IR) có dẫn chứng nguồn, đối chứng cùng họ không tinh chỉnh (`Qwen3.5-9B` và `Qwen3.5-27B`), hệ thống đánh giá 5 chiều trọng tâm ngữ nghĩa – hành vi, cùng quy trình chấm ẩn danh và **cố định điểm** trước khi dùng 27B khoanh vùng khác biệt cần xác minh. Giao thức này tạo nền tảng minh bạch, có thể tái lập để triển khai chạy thử trên tập PET và thực nghiệm chính thức trên dữ liệu độc lập, cung cấp căn cứ rõ ràng về chất lượng cho quyết định lựa chọn mô hình triển khai nội bộ.
+Báo cáo đã xây dựng và kiểm chứng thực nghiệm một **khung đánh giá hoàn chỉnh cho mô hình ngôn ngữ nhỏ trong bài toán Text-to-BPMN**, xuất phát từ bài toán cân bằng chất lượng và chi phí khi tự triển khai mô hình xử lý tài liệu nội bộ. Bằng việc kết hợp cấu trúc JSON trung gian có dẫn chứng nguồn, tách biệt bộ dịch BPMN XML bằng *unit test*, đánh giá 5 chiều trọng tâm ngữ nghĩa – hành vi và áp dụng cơ chế chống thiên lệch **ẩn danh → cố định điểm SHA-256 → khoanh vùng khác biệt**, khung đã cho thấy năng lực phân tách rõ ràng trên trọn bộ 45 văn bản PET v1.1. Kết quả cung cấp căn cứ định lượng cụ thể: `Qwen3.5-9B` đáp ứng tốt và tiết kiệm gấp ~10 lần ở các quy trình ngắn, ít rẽ nhánh (`F3 ≤ 1` cổng hoặc `F1 ≤ 80` từ), nhưng suy giảm mạnh khi nhiều cổng điều khiển hoặc xuất hiện cấu trúc song song `AND` — đây là cơ sở rõ ràng để tổ chức lựa chọn mô hình và bố trí kiểm tra phù hợp khi triển khai thực tế.
 
 ---
 
 ## Tài liệu Tham khảo
 
-[1] P. Bellan et al., “PET: An Annotated Dataset for Process Extraction from Natural Language Text,” 2022. https://arxiv.org/abs/2203.04860  
+[1] P. Bellan, H. van der Aa, M. Dragoni, C. Ghidini, and S. P. Ponzetto, “PET: An Annotated Dataset for Process Extraction from Natural Language Text,” *arXiv preprint arXiv:2203.04860*, 2022. https://arxiv.org/abs/2203.04860  
 [2] H. Kourani, A. Berti, D. Schuster, and W. M. P. van der Aalst, “Evaluating large language models on business process modeling: framework, benchmark, and self-improvement analysis,” *Software and Systems Modeling*, 2025. https://doi.org/10.1007/s10270-025-01318-w  
-[3] Hörner et al., “Automatically Generating BPMN 2.0 Process Models from Natural Language Process Descriptions,” *Business & Information Systems Engineering*, 2026. https://doi.org/10.1007/s12599-025-00983-x  
-[4] “Size matters less: how fine-tuned small LLMs excel in BPMN generation,” 2025. https://doi.org/10.1186/s43067-025-00288-9  
-[5] Lauer et al., “Assessing the Business Process Modeling Competences of Large Language Models,” 2026. https://arxiv.org/abs/2601.21787  
-[6] W. M. P. van der Aalst et al., “Soundness of Workflow Nets: Classification, Decidability, and Analysis,” *Formal Aspects of Computing*, 2011. https://doi.org/10.1007/s00165-010-0161-4  
+[3] L. F. Hörner, M. Möller, and M. Reichert, “Automatically Generating BPMN 2.0 Process Models from Natural Language Process Descriptions: Challenges, Framework, Quality Assessment,” *Business & Information Systems Engineering*, vol. 68, no. 1, pp. 59–83, 2026. https://doi.org/10.1007/s12599-025-00983-x  
+[4] G. Soliman, N. A. Wars, and H. Hesham, “Size matters less: how fine-tuned small LLMs excel in BPMN generation,” *Journal of Electrical Systems and Information Technology*, 2025. https://doi.org/10.1186/s43067-025-00288-9  
+[5] C. Lauer, P. Pfeiffer, A. Rombach, and N. Mehdiyev, “Assessing the Business Process Modeling Competences of Large Language Models,” *Information Systems*, vol. 142, 102761, 2026 (arXiv:2601.21787). https://arxiv.org/abs/2601.21787  
+[6] W. M. P. van der Aalst et al., “Soundness of Workflow Nets: Classification, Decidability, and Analysis,” *Formal Aspects of Computing*, vol. 23, pp. 333–363, 2011. https://doi.org/10.1007/s00165-010-0161-4  
 [7] J. Krogstie, *Quality in Business Process Modeling*. Springer, 2016.  
-[8] L. Chen et al., “FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance,” *TMLR*, 2024. https://mlanthology.org/tmlr/2024/chen2024tmlr-frugalgpt/  
-[9] I. Ong et al., “RouteLLM: Learning to Route LLMs from Preference Data,” *ICLR*, 2025.
+[8] L. Chen, M. Zaharia, and J. Zou, “FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance,” *Transactions on Machine Learning Research (TMLR)*, 2024.  
+[9] I. Ong et al., “RouteLLM: Learning to Route LLMs from Preference Data,” *ICLR*, 2025.  
+[10] L. Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,” *Advances in Neural Information Processing Systems (NeurIPS)*, 2023.

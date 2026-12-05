@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trang lồng Giới thiệu — Xây dựng Khung Đánh giá Mô hình Ngôn ngữ Nhỏ trong Text-to-BPMN</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm 11mm 15mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #0F172A;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 273mm;
+  }
+
+  /* Top ~60%: Simple, spacious intro */
+  .top-section {
+    flex: 0 0 auto;
+  }
+  .kicker {
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #2563EB;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 16pt;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 5px 0;
+  }
+  .subtitle {
+    font-size: 10.2pt;
+    font-weight: 500;
+    color: #1E3A5F;
+    margin: 0 0 11px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1E3A5F;
+  }
+  .intro-body p {
+    font-size: 9.5pt;
+    line-height: 1.48;
+    color: #1E293B;
+    margin: 0 0 8.5px 0;
+    text-align: justify;
+  }
+  .intro-body code {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 8.5pt;
+    background: #F1F5F9;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+  }
+  .question-highlight {
+    color: #1D4ED8;
+    font-weight: 700;
+  }
+
+  /* Bottom ~40%: Architecture & Anti-bias */
+  .bottom-section {
+    margin-top: 4px;
+    padding-top: 9px;
+    border-top: 1.5px solid #CBD5E1;
+  }
+  .sec-heading {
+    font-size: 10.4pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    border-left: 4px solid #2563EB;
+    padding-left: 8px;
+    margin: 0 0 7px 0;
+  }
+  .diagram-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 7px 8px 5px 8px;
+    margin-bottom: 7px;
+  }
+  .notes-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 4px;
+  }
+  .note-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-top: 2.5px solid #1E3A5F;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 7.9pt;
+    line-height: 1.35;
+    color: #334155;
+  }
+  .note-title {
+    display: block;
+    color: #0F172A;
+    font-size: 8.2pt;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .note-box code {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 7.4pt;
+    background: #E2E8F0;
+    padding: 0.5px 2.5px;
+    border-radius: 2px;
+  }
+  .footer {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.3pt;
+    color: #64748B;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-section">
+    <div class="kicker">Tài liệu Giới thiệu Nghiên cứu · Trang lồng A4</div>
+    <h1>Xây dựng Khung Đánh giá cho Mô hình Ngôn ngữ Nhỏ trong Chuyển đổi Văn bản thành BPMN</h1>
+    <div class="subtitle">Mô hình nhỏ đáp ứng tác vụ đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?</div>
+
+    <div class="intro-body">
+      <p>Khi tự triển khai mô hình ngôn ngữ để xử lý tài liệu nội bộ, tổ chức phải cân nhắc giữa chất lượng và chi phí. Mô hình lớn thường cần nhiều bộ nhớ GPU và tài nguyên tính toán hơn. <span class="question-highlight">Mô hình nhỏ đáp ứng tác vụ đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?</span></p>
+
+      <p>Đề tài khảo sát câu hỏi này qua bài toán chuyển đổi văn bản thành mô hình quy trình chuẩn BPMN 2.0 (<strong>Text-to-BPMN</strong>). Chẳng hạn, văn bản yêu cầu kiểm tra giấy tờ và lệ phí <em>song song</em> trước khi phê duyệt. Sơ đồ sinh ra có thể nhận diện đúng hai bước và hợp lệ hoàn toàn về kỹ thuật nhưng vẫn <strong>sai hành vi</strong> nếu xếp chúng chạy nối tiếp.</p>
+
+      <p>Khung đánh giá dùng <strong>Qwen3.5-9B</strong> làm đối tượng chính và <strong>Qwen3.5-27B</strong> làm đối chứng cùng họ. Cả hai chạy không tinh chỉnh, dùng cùng văn bản và cấu hình, rồi sinh <strong>cấu trúc JSON trung gian (IR)</strong> có dẫn chứng nguồn (phần dịch từ JSON IR sang BPMN 2.0 XML được tách thành mô-đun mã kiểm thử độc lập). Khung xét năm chiều gồm tính hợp lệ kỹ thuật, cú pháp đồ thị, ngữ nghĩa, tính dễ đọc – dễ hiểu (<em>Pragmatic</em>) và hành vi. Hai kết quả chính là <strong>độ đúng ngữ nghĩa</strong> và <strong>độ đúng hành vi theo văn bản</strong>, được chấm bằng mã, đối chiếu văn bản hoặc chú giải, và <strong>mô hình chấm điểm ẩn danh (LLM Judge)</strong> theo rubric.</p>
+
+      <p>Để chống thiên lệch, hai bản JSON IR được che tên mô hình và <strong>chấm 5 chiều độc lập</strong> trong một lượt duy nhất, sau đó <strong>cố định điểm</strong> bằng mã kiểm toàn vẹn SHA-256. Chỉ sau khi cố định điểm, JSON IR của 27B mới được đối chiếu với 9B để <strong>khoanh vùng khác biệt cần xác minh</strong> bằng văn bản nguồn và rubric.</p>
+
+      <p>Khung đã được chạy thử hoàn chỉnh trên <strong>45 văn bản PET v1.1 có chú giải</strong> trước khi mở rộng sang tập chính độc lập. Kết quả cho thấy 9B xử lý tuần tự, <code>XOR</code>, <code>AND</code>, vòng lặp và đa vai trò đến đâu, chất lượng thay đổi thế nào theo độ phức tạp và lỗi nào thường gặp — cung cấp <strong>căn cứ rõ ràng về chất lượng để lựa chọn mô hình triển khai nội bộ</strong>.</p>
+    </div>
+  </div>
+
+  <div class="bottom-section">
+    <div class="sec-heading">Khung Đánh giá &amp; Cơ chế Chống Thiên lệch</div>
+    <div class="diagram-card">
+      
+<svg width="100%" viewBox="0 0 640 262" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Input -->
+  <rect x="155" y="6" width="330" height="34" rx="6" fill="#F1F5F9" stroke="#1E3A5F" stroke-width="1.3"/>
+  <text x="320" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Văn bản quy trình đầu vào (Process Text)</text>
+  <text x="320" y="33" text-anchor="middle" font-size="8.4" fill="#475569">Cùng prompt tổng quát · Cùng cấu hình cố định · Không tinh chỉnh</text>
+
+  <!-- Split arrows -->
+  <path d="M 240 40 L 240 54 L 165 54 L 165 65" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 400 40 L 400 54 L 475 54 L 475 65" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- 9B & 27B -->
+  <rect x="45" y="67" width="240" height="38" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="165" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1D4ED8">Qwen3.5-9B (Mô hình nhỏ chính)</text>
+  <text x="165" y="97" text-anchor="middle" font-size="8.3" fill="#334155">Sinh JSON IR (9B) kèm dẫn chứng nguồn</text>
+
+  <rect x="355" y="67" width="240" height="38" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="475" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">Qwen3.5-27B (Đối chứng cùng họ)</text>
+  <text x="475" y="97" text-anchor="middle" font-size="8.3" fill="#334155">Sinh JSON IR (27B) kèm dẫn chứng nguồn</text>
+
+  <!-- Converge to Step 1 -->
+  <path d="M 165 105 L 165 117 L 270 117 L 270 125" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+  <path d="M 475 105 L 475 117 L 370 117 L 370 125" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Step 1: Blind 5-dim -->
+  <rect x="30" y="127" width="580" height="44" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+  <rect x="30" y="127" width="128" height="44" rx="5" fill="#1E3A5F"/>
+  <text x="94" y="146" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF">BƯỚC 1 · ẨN DANH</text>
+  <text x="94" y="160" text-anchor="middle" font-size="8" fill="#CBD5E1">Che tên → Mẫu A / B</text>
+  <text x="380" y="144" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0F172A">Chấm 5 chiều độc lập cho từng JSON IR (1 lượt chấm duy nhất)</text>
+  <text x="380" y="159" text-anchor="middle" font-size="8.2" fill="#475569">Mã (Q1, Q2, Q4) + Văn bản/Chú giải + LLM Judge theo rubric → Trọng tâm Ngữ nghĩa (Q3) &amp; Hành vi (Q5)</text>
+
+  <line x1="320" y1="171" x2="320" y2="184" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Lock SHA-256 -->
+  <rect x="95" y="186" width="450" height="28" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="320" y="203.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">BƯỚC 2 · CỐ ĐỊNH ĐIỂM (Đóng băng điểm &amp; lỗi bằng SHA-256 — không sửa lại)</text>
+
+  <line x1="320" y1="214" x2="320" y2="226" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Unblind Diff -->
+  <rect x="55" y="228" width="530" height="30" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+  <text x="320" y="246.5" text-anchor="middle" font-size="9.2" fill="#0F172A"><tspan font-weight="700">BƯỚC 3 · MỞ TÊN &amp; KHOANH VÙNG KHÁC BIỆT:</tspan> Dùng 27B chỉ chỗ khác → xác minh lại bằng văn bản &amp; rubric</text>
+</svg>
+
+    </div>
+    <div class="notes-row">
+      <div class="note-box">
+        <span class="note-title">Vùng 9B đáp ứng tốt (N = 45 PET)</span>
+        Khi ít cổng (<code>F3 ≤ 1</code>) hoặc văn bản ngắn (<code>≤ 80 từ</code>), 9B đạt <b>75%–77% Good IR</b>, ngang/nhỉnh hơn 27B với chi phí thấp hơn <b>10.6×</b>.
+      </div>
+      <div class="note-box">
+        <span class="note-title">Trường hợp cần kiểm tra kỹ</span>
+        Khi có từ 4 cổng trở lên (<code>F3 ≥ 4</code>), 9B đạt <b>0% Good IR</b>; yếu nhất ở cấu trúc <b>song song AND</b> (1.89 vs 3.80) và rẽ nhánh XOR.
+      </div>
+      <div class="note-box">
+        <span class="note-title">Vai trò thực sự của 27B</span>
+        Không coi 27B là đáp án chuẩn tuyệt đối (có 2/45 ca chỉ 9B đạt chuẩn); 27B chỉ giúp khoanh vùng khác biệt <em>sau khi cố định điểm</em>.
+      </div>
+    </div>
+    <div class="footer">
+      <span>Khung Đánh giá Text-to-BPMN · Qwen3.5-9B vs Qwen3.5-27B · Chấm ẩn danh: Gemini 3.8 Flash (medium)</span>
+      <span>SHA-256 cố định điểm: 3cfd499aaa7a...</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

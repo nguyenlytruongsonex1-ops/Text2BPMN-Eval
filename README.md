@@ -1,101 +1,104 @@
 # Xây dựng Khung Đánh giá cho Mô hình Ngôn ngữ Nhỏ trong Chuyển đổi Văn bản thành BPMN
 
-Repository lưu trữ **báo cáo nghiên cứu, giao thức thực nghiệm và mã nguồn tái lập hoàn chỉnh** cho khung đánh giá độ đúng ngữ nghĩa và hành vi của mô hình ngôn ngữ nhỏ (**Qwen3.5-9B**) đối chứng cùng họ (**Qwen3.5-27B**) trong bài toán **Text-to-BPMN**.
+Repository lưu trữ **báo cáo định dạng IEEE, trang lồng giới thiệu A4, kết quả thực nghiệm đầy đủ trên 45 văn bản PET v1.1 và mã nguồn tái lập hoàn chỉnh** (thuần Python 3.9+, không cần cài đặt thư viện ngoài).
 
 ---
 
-## 1. Cấu trúc Thư mục (Dành cho Reviewer)
+## 1. Kiểm tra Tái lập Nhanh (1 Lệnh — Không cần API Key)
+
+Bất kỳ người đánh giá (reviewer) nào cũng có thể kiểm chứng ngay toàn bộ unit test, checksum dữ liệu PET, tính toàn vẹn **SHA-256 cố định điểm** và tái tạo toàn bộ bảng thống kê RQ1.1–RQ1.3 ngoại tuyến:
+
+```bash
+python3 -m src.verify_reproducibility
+```
+
+> Yêu cầu duy nhất: **Python 3.9+** (không cần `pip install`).
+
+---
+
+## 2. Sản phẩm Xuất bản Chính (`publications/` & `results/`)
+
+| Tài liệu | Mô tả | Đường dẫn |
+| :--- | :--- | :--- |
+| **Trang lồng giới thiệu (1 trang A4)** | Giới thiệu ngắn gọn (~60%) + Sơ đồ kiến trúc chống thiên lệch (~40%) | `publications/Trang_long_Gioi_thieu_A4.pdf` |
+| **Báo cáo chính định dạng IEEE (2 cột)** | Toàn văn bài báo tích hợp kết quả thực nghiệm `N = 45` PET (≤ 8 trang) | `publications/Bao_cao_IEEE_Text2BPMN.pdf` |
+| **Bảng số liệu thực nghiệm đầy đủ** | 5 trang A4: Hồ sơ năng lực, Ngưỡng 9B/27B, Phân bố lỗi & Phụ lục 45 văn bản | `results/pilot_pet/reports/bang_so_lieu_thuc_nghiem_pilot45.pdf` |
+| **Sổ tay quy ước thuật ngữ** | Tiêu đề chốt, 5 điểm neo tinh thần và 7 quy ước thuật ngữ xuyên suốt | `so_tay_thuat_ngu.md` |
+
+---
+
+## 3. Cấu trúc Thư mục
 
 ```text
 Text2BPMN/
-├── README.md                     # Hướng dẫn cài đặt & tái lập toàn bộ thực nghiệm
+├── README.md                     # Hướng dẫn chạy nhanh & tái lập cho reviewer
 ├── .env.example                  # Mẫu biến môi trường (KHÔNG chứa API key thật)
-├── requirements.txt              # Dùng thuần Python 3.9+ standard library
-├── so_tay_thuat_ngu.md           # Sổ tay thuật ngữ & ràng buộc diễn đạt xuyên suốt
-├── 01_trang_long_gioi_thieu.md   # Trang lồng 1 trang A4 giới thiệu nghiên cứu
-├── 02_bao_cao_ieee_draft.md      # Bản nháp báo cáo chính định dạng IEEE
+├── requirements.txt              # Thuần Python 3.9+ standard library
+├── so_tay_thuat_ngu.md           # Sổ tay thuật ngữ & ràng buộc diễn đạt
+├── 01_trang_long_gioi_thieu.md   # Bản nguồn Markdown trang lồng A4
+├── 02_bao_cao_ieee_draft.md      # Bản nguồn Markdown báo cáo IEEE đầy đủ
+├── publications/                 # PDF xuất bản chính thức (IEEE + Trang lồng A4)
 ├── configs/
 │   ├── experiment_config.json    # Model Registry cố định (model IDs, tham số, ngưỡng)
 │   └── ir_schema.json            # Lược đồ JSON Schema cho Cấu trúc JSON trung gian (IR)
 ├── prompts/
-│   ├── ir_generation_v1.txt      # Prompt BPMN tổng quát (dùng chung cho 9B và 27B)
+│   ├── ir_generation_v1.txt      # Prompt zero-shot có ràng buộc đồ thị (dùng chung 9B & 27B)
 │   └── llm_judge_rubric_v1.txt   # Rubric 1–5 cố định cho mô hình chấm điểm ẩn danh
 ├── data/
-│   ├── pilot_pet/                # 45 văn bản PET có chú giải (giai đoạn chạy thử)
-│   └── main_study/               # Tập chính độc lập (phân tầng cấu trúc)
+│   ├── pilot_pet/                # 45 văn bản PET v1.1 (raw + processed JSONL + manifest SHA-256)
+│   └── main_study/               # Khung sẵn cho tập chính độc lập
 ├── src/
-│   ├── config_loader.py          # Đọc cấu hình & sinh dấu vân tay SHA-256 giao thức
-│   ├── openrouter_client.py      # Client gọi OpenRouter (ghi đầy đủ usage, latency, reasoning)
-│   ├── prepare_pet.py            # Tải 45 văn bản PET từ HuggingFace & trích đặc trưng F1–F6
-│   ├── ir_to_bpmn.py             # Ánh xạ xác định JSON IR -> BPMN 2.0 XML
-│   ├── ir_validator.py           # Kiểm tra tự động bằng mã: Q1, Q2 và Q4 proxies
-│   ├── run_generation.py         # Sinh JSON IR độc lập cho Qwen3.5-9B và Qwen3.5-27B
-│   ├── run_blind_judge.py        # 3 bước chống thiên lệch: Ẩn danh -> Cố định điểm (SHA-256) -> Khoanh vùng khác biệt
-│   └── analyze_results.py        # Thống kê RQ1.1–RQ1.3 (Spearman, đa cộng tuyến, CE1–CE8, Good IR)
-├── results/
-│   ├── pilot_pet/                # generations/, blind_eval/, diff_audit/, reports/
-│   └── main_study/               # Tách bạch hoàn toàn với giai đoạn chạy thử
-└── tests/
-    └── test_pipeline.py          # Unit tests kiểm chứng Q1, Q2, BPMN XML và Spearman
+│   ├── verify_reproducibility.py # Kiểm tra 1 lệnh ngoại tuyến cho reviewer
+│   ├── prepare_pet.py            # Chuẩn hóa 45 văn bản PET v1.1 & trích đặc trưng F1–F6
+│   ├── ir_validator.py           # Kiểm tra bằng mã trực tiếp trên JSON IR (Q1, Q2, Q4)
+│   ├── ir_to_bpmn.py             # Mô-đun dịch xác định JSON IR -> BPMN 2.0 XML (kiểm thử độc lập)
+│   ├── openrouter_client.py      # Client gọi OpenRouter lưu đầy đủ raw, usage, cost, latency
+│   ├── run_generation.py         # Sinh JSON IR độc lập cho Qwen3.5-9B & Qwen3.5-27B (--workers)
+│   ├── run_blind_judge.py        # 3 bước: score (ẩn danh) -> lock (cố định SHA-256) -> diff (khoanh vùng)
+│   ├── analyze_results.py        # Tính RQ1.1–RQ1.3 (Spearman, 95% CI, đa cộng tuyến, CE1–CE8)
+│   ├── export_results_pdf.py     # Xuất PDF bảng số liệu thực nghiệm 5 trang A4
+│   └── build_publications.py     # Xuất PDF Trang lồng A4 + Báo cáo chuẩn IEEE 2 cột
+├── results/pilot_pet/            # Kết quả đầy đủ N=45 (generations, blind_eval, diff_audit, reports)
+└── tests/test_pipeline.py        # 7 unit tests (Q1/Q2 JSON IR, dịch BPMN XML, Spearman)
 ```
 
 ---
 
-## 2. Cấu hình Mô hình Cố định (`configs/experiment_config.json`)
+## 4. Cấu hình Mô hình Cố định (`configs/experiment_config.json`)
 
 | Vai trò | Model ID (OpenRouter) | Tham số cố định |
 | :--- | :--- | :--- |
-| **Mô hình nhỏ (chính)** | `qwen/qwen3.5-9b` | `temperature=0.2`, `top_p=0.9`, `repetition_penalty=1.05`, `seed=42`, `reasoning=false`, `max_tokens=8192`, không tinh chỉnh |
+| **Mô hình nhỏ (chính)** | `qwen/qwen3.5-9b` | `temperature=0.2`, `top_p=0.9`, `repetition_penalty=1.05`, `seed=42`, `reasoning=false`, `max_tokens=8192` |
 | **Đối chứng cùng họ** | `qwen/qwen3.5-27b` | Giống hệt `qwen/qwen3.5-9b` |
 | **Mô hình chấm điểm ẩn danh** | `google/gemini-3.8-flash` | `reasoning.effort="medium"`, `temperature=0.0`, `seed=42`, `max_tokens=24000` |
 
-> **Tách biệt mối quan tâm:** Khung đánh giá chấm trực tiếp trên **cấu trúc JSON trung gian (IR)** (`Q1–Q5`). Bộ chuyển đổi xác định `JSON IR → BPMN 2.0 XML` ([src/ir_to_bpmn.py](src/ir_to_bpmn.py)) là mô-đun mã độc lập được kiểm chứng riêng bằng `unittest` ([tests/test_pipeline.py](tests/test_pipeline.py)).
+> **Tách biệt mối quan tâm:** Khung đánh giá chấm trực tiếp trên **cấu trúc JSON trung gian (IR)** (`Q1–Q5`). Bộ dịch xác định `JSON IR → BPMN 2.0 XML` ([src/ir_to_bpmn.py](src/ir_to_bpmn.py)) được kiểm chứng độc lập bằng `unittest` ([tests/test_pipeline.py](tests/test_pipeline.py)).
 
 ---
 
-## 3. Hướng dẫn Tái lập Thực nghiệm (Từng bước)
+## 5. Hướng dẫn Chạy lại Toàn bộ Thực nghiệm từ Đầu (Có API Key)
 
-### Bước 0: Cài đặt môi trường & kiểm thử đơn vị
 ```bash
+# 1) Cấu hình OpenRouter API key (file .env nằm trong .gitignore)
 cp .env.example .env
-# Điền OPENROUTER_API_KEY của bạn vào .env (file này đã nằm trong .gitignore)
+# Mở .env và điền OPENROUTER_API_KEY=...
 
-python3 -m unittest discover -s tests -v
-```
+# 2) Chuẩn hóa 45 văn bản PET v1.1 (dùng dữ liệu raw có sẵn hoặc tải từ GitHub)
+python3 -m src.prepare_pet
 
-### Bước 1: Tải và chuẩn hóa 45 văn bản PET có chú giải (Pilot Study)
-```bash
-PYTHONPATH=. python3 src/prepare_pet.py
-```
-Đầu ra: `data/pilot_pet/pet_45_processed.jsonl` và `data/pilot_pet/manifest.json` (kèm checksum SHA-256 và thống kê đặc trưng `F1–F6`).
+# 3) Sinh cấu trúc JSON trung gian (IR) cho cả 9B và 27B (hỗ trợ --limit 3 để chạy thử)
+python3 -m src.run_generation --dataset pilot_pet --workers 6
 
-### Bước 2: Sinh cấu trúc JSON trung gian (IR) độc lập cho 9B và 27B
-```bash
-# Chạy thử nhanh trên 3 văn bản đầu tiên để kiểm tra kết nối:
-PYTHONPATH=. python3 src/run_generation.py --dataset pilot_pet --limit 3
-
-# Chạy đầy đủ trên cả 45 văn bản PET (hỗ trợ tự động tiếp tục nếu ngắt quãng):
-PYTHONPATH=. python3 src/run_generation.py --dataset pilot_pet
-```
-Mọi đầu ra nguyên trạng (kể cả lỗi cú pháp nếu có), file `.bpmn` và kết quả kiểm tra mã `Q1`, `Q2`, `Q4` được lưu tại `results/pilot_pet/generations/`.
-
-### Bước 3: Giao thức Chấm Ẩn danh → Cố định Điểm → Khoanh vùng Khác biệt
-```bash
-# [3.1] Ẩn danh thành Mẫu A / Mẫu B và chấm 5 chiều độc lập:
-PYTHONPATH=. python3 src/run_blind_judge.py --dataset pilot_pet --stage score
+# 4) Chấm 5 chiều ẩn danh -> Cố định điểm SHA-256 -> Mở tên khoanh vùng khác biệt
+python3 -m src.run_blind_judge --dataset pilot_pet --stage score --workers 6
+python3 -m src.run_blind_judge --dataset pilot_pet --stage lock
+python3 -m src.run_blind_judge --dataset pilot_pet --stage diff
 
 # (Tùy chọn) Kiểm tra độ ổn định nội bộ của mô hình chấm điểm ẩn danh:
-PYTHONPATH=. python3 src/run_blind_judge.py --dataset pilot_pet --stage score --stability-check
+python3 -m src.run_blind_judge --dataset pilot_pet --stage score --stability-check --workers 4
 
-# [3.2] Cố định điểm (đóng băng kết quả & sinh mã kiểm toàn vẹn SHA-256):
-PYTHONPATH=. python3 src/run_blind_judge.py --dataset pilot_pet --stage lock
-
-# [3.3] Xác minh SHA-256 -> Mở tên 9B vs 27B -> Khoanh vùng khác biệt & xuất phiếu kiểm tra chéo thủ công:
-PYTHONPATH=. python3 src/run_blind_judge.py --dataset pilot_pet --stage diff
+# 5) Tổng hợp bảng kết quả & xuất các file PDF (cần Google Chrome cho bước in PDF)
+python3 -m src.analyze_results --dataset pilot_pet
+python3 -m src.export_results_pdf
+python3 -m src.build_publications
 ```
-
-### Bước 4: Tổng hợp số liệu cho Báo cáo (RQ1.1 – RQ1.3)
-```bash
-PYTHONPATH=. python3 src/analyze_results.py --dataset pilot_pet
-```
-Xuất ra `results/pilot_pet/reports/rq1_summary.md`, `rq1_summary.json` và `evaluation_scores_table.csv` để đối chiếu và đưa vào mục Thực nghiệm của báo cáo IEEE.
