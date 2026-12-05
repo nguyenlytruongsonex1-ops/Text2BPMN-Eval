@@ -1,0 +1,313 @@
+{
+  "process_id": "doc-10.4",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:57.262546+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469341-uIE2VbTpTQStZO4oEXPK",
+  "latency_ms": 16044.9,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 935,
+    "completion_tokens": 2084,
+    "total_tokens": 3019,
+    "cost": 0.0006145,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0006145,
+      "upstream_inference_prompt_cost": 9.35e-05,
+      "upstream_inference_completions_cost": 0.000521
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.4\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"MPON\",\n      \"evidence\": \"The MPON notifies the MPOO about equipment change intentions.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"MPOO\",\n      \"evidence\": \"The MPOO announces self dismounting to the MPON\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"GO\",\n      \"evidence\": \"The MPON sents the values of the final reading to the GO.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"MSP\",\n      \"evidence\": \"The GO shall notify the MSP about the device changes\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Notify equipment change intentions\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON notifies the MPOO about equipment change intentions.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Announce self dismounting\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The MPOO announces self dismounting to the MPON\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Notify no self-dismounting\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"or the MPOO shall notify the MPON about no self-dismounting of the MPOO.\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Perform final reading\",\n      \"role_id\": \"null\",\n      \"evidence\": \"The MPON or the MPOO perform the final reading.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Dismount old equipment\",\n      \"role_id\": \"null\",\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Mount new device\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON mounts the new device.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Read meter count\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON reads the meter count from the installed meter.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Send final reading values\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON sents the values of the final reading to the GO.\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Tell GO about device changes\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON tells the GO about the device changes, the master data and the meter count at installation.\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Notify MSP about device changes\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"self dismounting status\",\n      \"evidence\": \"The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO perform the final reading.\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"actor performing dismount\",\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The MPON notifies the MPOO about equipment change intentions.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A2\",\n      \"condition\": \"self dismounting\",\n      \"evidence\": \"The MPOO announces self dismounting to the MPON\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"no self-dismounting\",\n      \"evidence\": \"or the MPOO shall notify the MPON about no self-dismounting of the MPOO.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO perform the final reading.\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO perform the final reading.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO perform the final reading.\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A5\",\n      \"condition\": \"MPON\",\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A5\",\n      \"condition\": \"MPOO\",\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"The MPON or the MPOO dismount the old equipment.\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"The MPON mounts the new device.\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"The MPON reads the meter count from the installed meter.\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"The MPON sents the values of the final reading to the GO.\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"The MPON tells the GO about the device changes, the master data and the meter count at installation.\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation.\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.4",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MPON",
+        "evidence": "The MPON notifies the MPOO about equipment change intentions."
+      },
+      {
+        "id": "R2",
+        "name": "MPOO",
+        "evidence": "The MPOO announces self dismounting to the MPON"
+      },
+      {
+        "id": "R3",
+        "name": "GO",
+        "evidence": "The MPON sents the values of the final reading to the GO."
+      },
+      {
+        "id": "R4",
+        "name": "MSP",
+        "evidence": "The GO shall notify the MSP about the device changes"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Notify equipment change intentions",
+        "role_id": "R1",
+        "evidence": "The MPON notifies the MPOO about equipment change intentions."
+      },
+      {
+        "id": "A2",
+        "name": "Announce self dismounting",
+        "role_id": "R2",
+        "evidence": "The MPOO announces self dismounting to the MPON"
+      },
+      {
+        "id": "A3",
+        "name": "Notify no self-dismounting",
+        "role_id": "R2",
+        "evidence": "or the MPOO shall notify the MPON about no self-dismounting of the MPOO."
+      },
+      {
+        "id": "A4",
+        "name": "Perform final reading",
+        "role_id": "null",
+        "evidence": "The MPON or the MPOO perform the final reading."
+      },
+      {
+        "id": "A5",
+        "name": "Dismount old equipment",
+        "role_id": "null",
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "id": "A6",
+        "name": "Mount new device",
+        "role_id": "R1",
+        "evidence": "The MPON mounts the new device."
+      },
+      {
+        "id": "A7",
+        "name": "Read meter count",
+        "role_id": "R1",
+        "evidence": "The MPON reads the meter count from the installed meter."
+      },
+      {
+        "id": "A8",
+        "name": "Send final reading values",
+        "role_id": "R1",
+        "evidence": "The MPON sents the values of the final reading to the GO."
+      },
+      {
+        "id": "A9",
+        "name": "Tell GO about device changes",
+        "role_id": "R1",
+        "evidence": "The MPON tells the GO about the device changes, the master data and the meter count at installation."
+      },
+      {
+        "id": "A10",
+        "name": "Notify MSP about device changes",
+        "role_id": "R3",
+        "evidence": "The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "self dismounting status",
+        "evidence": "The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO."
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The MPON or the MPOO perform the final reading."
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "actor performing dismount",
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MPON notifies the MPOO about equipment change intentions."
+      },
+      {
+        "from": "A1",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO."
+      },
+      {
+        "from": "G1",
+        "to": "A2",
+        "condition": "self dismounting",
+        "evidence": "The MPOO announces self dismounting to the MPON"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "no self-dismounting",
+        "evidence": "or the MPOO shall notify the MPON about no self-dismounting of the MPOO."
+      },
+      {
+        "from": "A2",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The MPON or the MPOO perform the final reading."
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The MPON or the MPOO perform the final reading."
+      },
+      {
+        "from": "G2",
+        "to": "A4",
+        "condition": null,
+        "evidence": "The MPON or the MPOO perform the final reading."
+      },
+      {
+        "from": "A4",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "from": "G3",
+        "to": "A5",
+        "condition": "MPON",
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "from": "G3",
+        "to": "A5",
+        "condition": "MPOO",
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "from": "A5",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The MPON or the MPOO dismount the old equipment."
+      },
+      {
+        "from": "G4",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The MPON mounts the new device."
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "The MPON reads the meter count from the installed meter."
+      },
+      {
+        "from": "A7",
+        "to": "A8",
+        "condition": null,
+        "evidence": "The MPON sents the values of the final reading to the GO."
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "The MPON tells the GO about the device changes, the master data and the meter count at installation."
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation."
+      },
+      {
+        "from": "A10",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": false,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": false,
+    "errors": [
+      "Activity A4 references unknown role_id null",
+      "Activity A5 references unknown role_id null"
+    ]
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 4,
+    "num_activities": 10,
+    "num_gateways": 4,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 17,
+    "num_end_events": 1,
+    "graph_density": 0.0708,
+    "avg_gateway_degree": 2.75,
+    "avg_activity_label_words": 3.6,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

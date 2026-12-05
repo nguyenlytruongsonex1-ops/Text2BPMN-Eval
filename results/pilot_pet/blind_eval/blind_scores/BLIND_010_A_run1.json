@@ -1,0 +1,134 @@
+{
+  "blind_sample_id": "BLIND_010_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:22:43.378040+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11773.2,
+  "usage": {
+    "prompt_tokens": 4303,
+    "completion_tokens": 1443,
+    "total_tokens": 5746,
+    "cost": 0.0086385,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0086385,
+      "upstream_inference_prompt_cost": 0.00322725,
+      "upstream_inference_completions_cost": 0.00541125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 831,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_010_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "The candidate captures all main process steps and decision paths accurately. It consolidates the four repetitive 'examines the bill' steps into a single merged task (A5) after an XOR join, which is a sound modeling simplification. The only minor semantic limitation is assigning A5, A6, and A7 solely to 'GO' (R3) when the source text specifies disjunctive performers ('the MPON or the GO')."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Excellent pragmatic quality. Factoring out identical examination tasks into a single activity after an XOR join significantly reduces diagram clutter and improves readability. Labels and condition texts are clear and concise."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution behavior is fully faithful to the text: one of four bill sending cases is chosen at G1, followed by bill examination at A5, followed by an XOR choice between invoice confirmation and invoice rejection to reach the end event."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": [
+      {
+        "ir_location": "A5, A6, A7",
+        "text_evidence": "the MPON or the GO examines the bill. The GO or the MPON confirms... or the GO or the MPON rejects...",
+        "reason": "The source text specifies alternative actors ('GO or MPON'), but the single-role reference schema requires choosing a single role ID, resulting in the selection of R3 (GO)."
+      }
+    ]
+  },
+  "judge_reasoning": "**Analyzing Billing Processes**\n\nI'm currently examining the billing procedures for temporary metering point operations. My focus is on understanding the flow of bills from the MPOO and MSPO to the GO for review.\n\n**Refining Billing Logic**\n\nI'm drilling down into the bill examination and confirmation steps. Specifically, I'm clarifying the pathways for bills from MPOO and MSPO, and how the GO and MPON handle both examination and the subsequent confirmation or rejection of invoices.\n\n**Clarifying Role Assignments**\n\nI'm revisiting the actor assignments for bill examination and confirmation. I need to confirm if the current representation, which sometimes defaults to \"GO\" when the text indicates \"GO or MPON,\" constitutes a critical role assignment error or a necessary simplification. The core business logic of the sequential process remains intact.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_010_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"The candidate captures all main process steps and decision paths accurately. It consolidates the four repetitive 'examines the bill' steps into a single merged task (A5) after an XOR join, which is a sound modeling simplification. The only minor semantic limitation is assigning A5, A6, and A7 solely to 'GO' (R3) when the source text specifies disjunctive performers ('the MPON or the GO').\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Excellent pragmatic quality. Factoring out identical examination tasks into a single activity after an XOR join significantly reduces diagram clutter and improves readability. Labels and condition texts are clear and concise.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution behavior is fully faithful to the text: one of four bill sending cases is chosen at G1, followed by bill examination at A5, followed by an XOR choice between invoice confirmation and invoice rejection to reach the end event.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"A5, A6, A7\",\n      \"text_evidence\": \"the MPON or the GO examines the bill. The GO or the MPON confirms... or the GO or the MPON rejects...\",\n      \"reason\": \"The source text specifies alternative actors ('GO or MPON'), but the single-role reference schema requires choosing a single role ID, resulting in the selection of R3 (GO).\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 7,
+      "num_gateways": 3,
+      "num_xor_gateways": 3,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 15,
+      "num_end_events": 1,
+      "graph_density": 0.1136,
+      "avg_gateway_degree": 4.33,
+      "avg_activity_label_words": 5.0,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

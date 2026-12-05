@@ -1,0 +1,194 @@
+{
+  "process_id": "doc-10.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:20:11.872773+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796465984-j32E0NJCUSfjgpVTFDFp",
+  "latency_ms": 27493.0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 818,
+    "completion_tokens": 988,
+    "total_tokens": 1806,
+    "cost": 0.00417222,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00417222,
+      "upstream_inference_prompt_cost": 0.00031902,
+      "upstream_inference_completions_cost": 0.0038532
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"MPON\",\n      \"evidence\": \"The MPON sents the dismissal to the MPOO.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"MPOO\",\n      \"evidence\": \"The MPOO reviews the dismissal.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Send dismissal\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPON sents the dismissal to the MPOO.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Review dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The MPOO reviews the dismissal.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Oppose dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The MPOO opposes the dismissal of MPON\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Confirm dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the MPOO confirmes the dismissal of the MPON\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"opposes or confirms\",\n      \"evidence\": \"The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The MPON sents the dismissal to the MPOO.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The MPON sents the dismissal to the MPOO. The MPOO reviews the dismissal.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO reviews the dismissal. The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"opposes\",\n      \"evidence\": \"The MPOO opposes the dismissal of MPON\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"confirms\",\n      \"evidence\": \"the MPOO confirmes the dismissal of the MPON\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MPON",
+        "evidence": "The MPON sents the dismissal to the MPOO."
+      },
+      {
+        "id": "R2",
+        "name": "MPOO",
+        "evidence": "The MPOO reviews the dismissal."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Send dismissal",
+        "role_id": "R1",
+        "evidence": "The MPON sents the dismissal to the MPOO."
+      },
+      {
+        "id": "A2",
+        "name": "Review dismissal",
+        "role_id": "R2",
+        "evidence": "The MPOO reviews the dismissal."
+      },
+      {
+        "id": "A3",
+        "name": "Oppose dismissal",
+        "role_id": "R2",
+        "evidence": "The MPOO opposes the dismissal of MPON"
+      },
+      {
+        "id": "A4",
+        "name": "Confirm dismissal",
+        "role_id": "R2",
+        "evidence": "the MPOO confirmes the dismissal of the MPON"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "opposes or confirms",
+        "evidence": "The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MPON sents the dismissal to the MPOO."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The MPON sents the dismissal to the MPOO. The MPOO reviews the dismissal."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The MPOO reviews the dismissal. The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "opposes",
+        "evidence": "The MPOO opposes the dismissal of MPON"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "confirms",
+        "evidence": "the MPOO confirmes the dismissal of the MPON"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      },
+      {
+        "from": "G2",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 4,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 8,
+    "num_end_events": 1,
+    "graph_density": 0.1429,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 2.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

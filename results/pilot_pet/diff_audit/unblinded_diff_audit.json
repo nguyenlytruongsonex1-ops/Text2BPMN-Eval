@@ -1,0 +1,4635 @@
+[
+  {
+    "process_id": "doc-1.1",
+    "source_text": "A small company manufactures customized bicycles. Whenever the sales department receives an order, a new process instance is created. A member of the sales department can then reject or accept the order for a customized bike. In the former case, the process instance is finished. In the latter case, the storehouse and the engineering department are informed. The storehouse immediately processes the part list of the order and checks the required quantity of each part. If the part is available in-house, it is reserved. If it is not available, it is back-ordered. This procedure is repeated for each item on the part list. In the meantime, the engineering department prepares everything for the assembling of the ordered bicycle. If the storehouse has successfully reserved or back-ordered every item of the part list and the preparation activity has finished, the engineering department assembles the bicycle. Afterwards, the sales department ships the bicycle to the customer and finishes the process instance.",
+    "complexity_features": {
+      "F1_text_length_words": 159,
+      "F1_text_length_chars": 1014,
+      "F2_num_activities": 11,
+      "F3_num_gateways_xor_and": 5,
+      "F3_num_xor": 4,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 19
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Gateway G3 represents mutually exclusive choices based on part availability, but it is defined as an AND split gateway.",
+          "ir_location": "G3",
+          "text_evidence": "If the part is available in-house, it is reserved. If it is not available, it is back-ordered."
+        },
+        {
+          "code": "CE4",
+          "explanation": "Both the storehouse list processing and the engineering preparation must complete before assembly, requiring an AND join (synchronization), but G2 is defined as an XOR join.",
+          "ir_location": "G2",
+          "text_evidence": "If the storehouse has successfully reserved or back-ordered every item of the part list and the preparation activity has finished, the engineering department assembles the bicycle."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "G2",
+          "reason": "Text leaves ambiguous whether informing the departments is a distinct notification task by the sales department or an implicit control-flow handover represented by the parallel fork.",
+          "text_evidence": "In the latter case, the storehouse and the engineering department are informed."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Sales Department",
+        "Storehouse",
+        "Engineering Department"
+      ],
+      "roles_27b": [
+        "Sales Department",
+        "Storehouse",
+        "Engineering Department"
+      ],
+      "activities_9b": [
+        "Receive Order",
+        "Reject or Accept Order",
+        "Inform Storehouse and Engineering",
+        "Process Part List",
+        "Check Part Availability",
+        "Reserve Part",
+        "Back-order Part",
+        "Prepare Assembly",
+        "Assemble Bicycle",
+        "Ship Bicycle"
+      ],
+      "activities_27b": [
+        "Receive Order",
+        "Decide Order Acceptance",
+        "Process Part List Item",
+        "Check Part Availability",
+        "Reserve Part",
+        "Back-order Part",
+        "Prepare Assembly",
+        "Assemble Bicycle",
+        "Ship Bicycle"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-1.2",
+    "source_text": "A customer brings in a defective computer and the CRS checks the defect and hands out a repair cost calculation back. If the customer decides that the costs are acceptable, the process continues, otherwise she takes her computer home unrepaired. The ongoing repair consists of two activities, which are executed, in an arbitrary order. The first activity is to check and repair the hardware, whereas the second activity checks and configures the software. After each of these activities, the proper system functionality is tested. If an error is detected another arbitrary repair activity is executed, otherwise the repair is finished.",
+    "complexity_features": {
+      "F1_text_length_words": 100,
+      "F1_text_length_chars": 635,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 5,
+      "F3_num_xor": 4,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 15
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "Activity A2 ('Accept costs or take home') is defined as an entity but completely omitted from sequence flows (isolated node), causing the 'take home' action to never actually execute before END_1.",
+          "ir_location": "A2",
+          "text_evidence": "otherwise she takes her computer home unrepaired"
+        },
+        {
+          "code": "CE4",
+          "explanation": "Both parallel branches A3 and A4 converge directly into a single task A5 with implicit XOR join behavior, violating the requirement that system functionality is tested after each activity and creating structural race/multiple activation issues.",
+          "ir_location": "A5",
+          "text_evidence": "After each of these activities, the proper system functionality is tested."
+        },
+        {
+          "code": "CE6",
+          "explanation": "The loop returns from repair activity A6 via G5 directly to G4 ('error detected?'), bypassing re-testing (A5), so the error condition can never be re-evaluated against a test.",
+          "ir_location": "sequence_flows[14]",
+          "text_evidence": "If an error is detected another arbitrary repair activity is executed, otherwise the repair is finished."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The initial customer activity 'bring in defective computer' is completely omitted from the activities list and sequence flow.",
+          "ir_location": "MISSING",
+          "text_evidence": "A customer brings in a defective computer"
+        },
+        {
+          "code": "CE4",
+          "explanation": "Joining hardware and software activities into an AND-join prior to a single testing activity fails to model testing after each activity.",
+          "ir_location": "G3",
+          "text_evidence": "After each of these activities, the proper system functionality is tested."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "explanation": "Standard BPMN 2.0 does not have a native interleaved/arbitrary-order operator, making an AND parallel split an acceptable pragmatic representation.",
+          "ir_location": "G2",
+          "text_evidence": "The ongoing repair consists of two activities, which are executed, in an arbitrary order."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Customer",
+        "CRS"
+      ],
+      "roles_27b": [
+        "Customer",
+        "CRS"
+      ],
+      "activities_9b": [
+        "Check defect and calculate repair cost",
+        "Accept costs or take home",
+        "Check and repair hardware",
+        "Check and configure software",
+        "Test system functionality",
+        "Execute arbitrary repair activity",
+        "Finish repair"
+      ],
+      "activities_27b": [
+        "Check defect",
+        "Hand out repair cost calculation",
+        "Decide if costs are acceptable",
+        "Take computer home unrepaired",
+        "Check and repair hardware",
+        "Check and configure software",
+        "Test system functionality",
+        "Execute arbitrary repair activity"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-1.3",
+    "source_text": "The Evanstonian is an upscale independent hotel. When a guest calls room service at The Evanstonian, the room-service manager takes down the order. She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier (i.e., the wine waiter) to fetch wine from the cellar and to prepare any other alcoholic beverages. Eighty percent of room-service orders include wine or some other alcoholic beverage. Finally, she assigns the order to the waiter. While the kitchen and the sommelier are doing their tasks, the waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware). The waiter is also responsible for nonalcoholic drinks. Once the food, wine, and cart are ready, the waiter delivers it to the guest ’ s room. After returning to the room-service station, the waiter debits the guest ’ s account. The waiter may wait to do the billing if he has another order to prepare or deliver.",
+    "complexity_features": {
+      "F1_text_length_words": 164,
+      "F1_text_length_chars": 957,
+      "F2_num_activities": 11,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 1,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 8,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 14
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "Concurrent tasks (food preparation, beverage fetching, cart preparation) were modeled as mutually exclusive alternatives via an XOR split G1 (and omitting cart preparation entirely), rather than an AND parallel structure.",
+          "ir_location": "G1",
+          "text_evidence": "She then submits an order ticket to the kitchen to begin preparing the food. She also gives an order to the sommelier... While the kitchen and the sommelier are doing their tasks, the waiter readies a cart"
+        },
+        {
+          "code": "CE1",
+          "explanation": "Activity A7 is isolated and completely disconnected from the sequence flow, effectively omitting cart preparation from the executable process.",
+          "ir_location": "A7",
+          "text_evidence": "While the kitchen and the sommelier are doing their tasks, the waiter readies a cart (i.e., puts a tablecloth on the cart and gathers silverware)."
+        },
+        {
+          "code": "CE6",
+          "explanation": "Modeling waiting to bill as a self-loop on 'debit guest account' (A9 -> A9) causes the debit action to be executed repeatedly instead of delaying execution until ready.",
+          "ir_location": "sequence_flows[10]",
+          "text_evidence": "The waiter may wait to do the billing if he has another order to prepare or deliver."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Routing 'has another order' directly to G5 and ending the process results in the guest account never being debited on that path, misrepresenting a delay/wait condition as an omission of billing.",
+          "ir_location": "G4",
+          "text_evidence": "The waiter may wait to do the billing if he has another order to prepare or deliver."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "A4",
+          "reason": "The text states an 80% probability for wine orders, but does not explicitly specify an alternate path for the remaining 20% or whether sommelier preparation is strictly conditional.",
+          "text_evidence": "Eighty percent of room-service orders include wine or some other alcoholic beverage."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": -3,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "AND:split",
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "room-service manager",
+        "kitchen",
+        "sommelier",
+        "waiter"
+      ],
+      "roles_27b": [
+        "Room-service manager",
+        "Kitchen",
+        "Sommelier",
+        "Waiter"
+      ],
+      "activities_9b": [
+        "take down order",
+        "submit order ticket to kitchen",
+        "prepare food",
+        "give order to sommelier",
+        "fetch wine and prepare alcoholic beverages",
+        "assign order to waiter",
+        "ready cart",
+        "deliver to guest room",
+        "debit guest account"
+      ],
+      "activities_27b": [
+        "Take down order",
+        "Submit order ticket to kitchen",
+        "Prepare food",
+        "Fetch wine and prepare beverages",
+        "Ready cart and gather silverware",
+        "Prepare nonalcoholic drinks",
+        "Deliver order to guest",
+        "Debit guest account"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-1.4",
+    "source_text": "Whenever a company makes the decision to go public, its first task is to select the underwriters. Underwriters act as financial midwives to a new issue. Usually they play a triple role: First they provide the company with procedural and financial advice, then they buy the issue, and finally they resell it to the public. Established underwriters are careful of their reputation and will not handle a new issue unless they believe the facts have been presented fairly. Thus, in addition to handling the sale of a company ’ s issue, the underwriters in effect give their seal of approval to it. They prepare a registration statement for the approval of the Securities and Exchange Commission (SEC). In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws of each state that regulate sales of securities within the state. While the registration statement is awaiting approval, underwriters begin to firm up the issue price. They arrange a road show to talk to potential investors. Immediately after they receive clearance from the SEC, underwriters fix the issue price. After that they enter into a firm commitment to buy the stock and then offer it to the public, when they haven ’ t still found any reason not to do it.",
+    "complexity_features": {
+      "F1_text_length_words": 220,
+      "F1_text_length_chars": 1290,
+      "F2_num_activities": 11,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 0,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 12
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "G2 is modeled as an AND-join receiving flows from A2, A3, and A4, but A3 and A4 have no incoming flows from START or any previous node, deadlocking the join.",
+          "ir_location": "G2",
+          "text_evidence": "Usually they play a triple role: First they provide the company with procedural and financial advice, then they buy the issue, and finally they resell it to the public."
+        },
+        {
+          "code": "CE2",
+          "explanation": "Activity A6 has no incoming sequence flow, leaving it unreachable from START and deadlocking AND-join G5.",
+          "ir_location": "A6",
+          "text_evidence": "In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws of each state"
+        },
+        {
+          "code": "CE3",
+          "explanation": "G3 creates an XOR split where not receiving clearance immediately leads to process termination (END_2), distorting the temporal concurrence/wait into an abnormal process termination.",
+          "ir_location": "G3",
+          "text_evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price. They arrange a road show to talk to potential investors. Immediately after they receive clearance from the SEC, underwriters fix the issue price."
+        },
+        {
+          "code": "CE7",
+          "explanation": "Activity A11 has no outgoing sequence flow to any end event, leaving the normal successful execution path incomplete.",
+          "ir_location": "A11",
+          "text_evidence": "and then offer it to the public, when they haven ’ t still found any reason not to do it."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 2,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "Activity A3 ('Buy the issue') is placed in the sequence prior to preparing the SEC registration statement (A5), directly contradicting the text where entering a commitment to buy stock only occurs after SEC clearance and price fixing.",
+          "ir_location": "A3",
+          "text_evidence": "After that they enter into a firm commitment to buy the stock and then offer it to the public"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 1,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 1,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Underwriters",
+        "Securities and Exchange Commission (SEC)"
+      ],
+      "roles_27b": [
+        "Underwriters"
+      ],
+      "activities_9b": [
+        "Select underwriters",
+        "Provide procedural and financial advice",
+        "Buy the issue",
+        "Resell to public",
+        "Prepare registration statement",
+        "Check compliance with blue-sky laws",
+        "Firm up issue price",
+        "Arrange road show",
+        "Fix issue price",
+        "Enter firm commitment",
+        "Offer stock to public"
+      ],
+      "activities_27b": [
+        "Select underwriters",
+        "Provide procedural and financial advice",
+        "Buy the issue",
+        "Resell to the public",
+        "Prepare registration statement",
+        "Check compliance with blue-sky laws",
+        "Firm up issue price",
+        "Arrange road show",
+        "Fix issue price",
+        "Enter firm commitment to buy stock",
+        "Offer stock to public"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.1",
+    "source_text": "The MPON sents the dismissal to the MPOO. The MPOO reviews the dismissal. The MPOO opposes the dismissal of MPON or the MPOO confirmes the dismissal of the MPON.",
+    "complexity_features": {
+      "F1_text_length_words": 29,
+      "F1_text_length_chars": 161,
+      "F2_num_activities": 4,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 4
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "MPON",
+        "MPOO"
+      ],
+      "roles_27b": [
+        "MPON",
+        "MPOO"
+      ],
+      "activities_9b": [
+        "Send dismissal",
+        "Review dismissal",
+        "Oppose dismissal",
+        "Confirm dismissal"
+      ],
+      "activities_27b": [
+        "Send dismissal",
+        "Review dismissal",
+        "Oppose dismissal",
+        "Confirm dismissal"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.10",
+    "source_text": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault. The MPO shall examine the failure. The MPO rejects the failure of the fault detector or the MPO confirms the failure of the fault detector. If the MPO confirms the failure of the fault detector, he informes the GO and the MSP. The MPO fixes the fault at the measuring device. The MPO shares the results of the repairs carried out with the fault detector. The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference.",
+    "complexity_features": {
+      "F1_text_length_words": 107,
+      "F1_text_length_chars": 584,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 12
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The candidate completely omits the activity where the MPO has a suspicion of their own fault as an alternative trigger for the examination.",
+          "ir_location": "MISSING",
+          "text_evidence": "or MPO has a suspicion of their own fault"
+        },
+        {
+          "code": "CE3",
+          "explanation": "The initial XOR branching between reporting failure and MPO suspicion was omitted; the process is modeled as strictly starting with 'Report Failure'.",
+          "ir_location": "START",
+          "text_evidence": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 4,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The source text describes two mutually exclusive triggering paths involving two distinct actors (Fault detector reporting vs. MPO suspecting), but the candidate modeled this as a single merged activity assigned solely to the Fault detector instead of an XOR branch.",
+          "ir_location": "A1",
+          "text_evidence": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "G2",
+          "reason": "The text lists two sequential sentences for informing GO and MSP without specifying whether they must execute in strict sequence or can proceed in parallel via an AND split/join.",
+          "text_evidence": "The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -1,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": -2,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "MPO",
+        "Fault Detector"
+      ],
+      "roles_27b": [
+        "MPO",
+        "Fault detector",
+        "GO",
+        "MSP"
+      ],
+      "activities_9b": [
+        "Report Failure",
+        "Examine Failure",
+        "Reject Failure",
+        "Confirm Failure",
+        "Inform GO and MSP",
+        "Fix Fault",
+        "Share Repair Results",
+        "Inform GO Resolution",
+        "Inform MSP Resolution"
+      ],
+      "activities_27b": [
+        "Report failure or suspect fault",
+        "Examine failure",
+        "Reject failure",
+        "Confirm failure",
+        "Inform GO and MSP",
+        "Fix fault at measuring device",
+        "Share repair results with fault detector",
+        "Inform GO about resolution",
+        "Inform MSP about resolution"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.11",
+    "source_text": "The GO requests the measurements to the MSP. The MSP checks the received request. The MSP denies the request of the GO or the MSP performs the measurement. The MSP informs the GO about the failure of the reading or the MSP transmits the measured values to the GO. The GO processes the measured values. The GO sends the changed values to the MSP. The GO transmit the readings to the SP.",
+    "complexity_features": {
+      "F1_text_length_words": 72,
+      "F1_text_length_chars": 385,
+      "F2_num_activities": 9,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 10
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The text specifies sequential execution for processing values, sending changed values, and transmitting readings. G3 introduces an invalid XOR split making A8 and A9 mutually exclusive with hallucinated conditions ('changed' / 'unchanged').",
+          "ir_location": "G3",
+          "text_evidence": "The GO processes the measured values. The GO sends the changed values to the MSP. The GO transmit the readings to the SP."
+        },
+        {
+          "code": "CE7",
+          "explanation": "Activity A5 has no outgoing sequence flow and no connection to an end event, causing the process flow to dead-end without proper termination.",
+          "ir_location": "A5",
+          "text_evidence": "The MSP informs the GO about the failure of the reading"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "XOR join G2 merges 'Deny request' (A3) back with 'Perform measurement' (A4) before feeding into G3, forcing the process into subsequent measurement communication even when the request was denied.",
+          "ir_location": "G2",
+          "text_evidence": "The MSP denies the request of the GO or the MSP performs the measurement."
+        },
+        {
+          "code": "CE3",
+          "explanation": "XOR join G4 merges 'Inform failure' (A5) with 'Transmit measured values' (A6), causing 'Process measured values' (A7) to execute even when reading failed.",
+          "ir_location": "G4",
+          "text_evidence": "The MSP informs the GO about the failure of the reading or the MSP transmits the measured values to the GO. The GO processes the measured values."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": -1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "GO",
+        "MSP"
+      ],
+      "roles_27b": [
+        "GO",
+        "MSP",
+        "SP"
+      ],
+      "activities_9b": [
+        "Request measurements",
+        "Check request",
+        "Deny request",
+        "Perform measurement",
+        "Inform failure",
+        "Transmit values",
+        "Process values",
+        "Send changed values",
+        "Transmit readings"
+      ],
+      "activities_27b": [
+        "Request measurements",
+        "Check request",
+        "Deny request",
+        "Perform measurement",
+        "Inform failure",
+        "Transmit measured values",
+        "Process measured values",
+        "Send changed values",
+        "Transmit readings"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.12",
+    "source_text": "The EC tells the INQ about the change of his master data. The INQ notifies the IP of the change. The IP checks whether the master data can be changed at the desired time. The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ.",
+    "complexity_features": {
+      "F1_text_length_words": 51,
+      "F1_text_length_chars": 253,
+      "F2_num_activities": 5,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 5
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "EC",
+        "INQ",
+        "IP"
+      ],
+      "roles_27b": [
+        "EC",
+        "INQ",
+        "IP"
+      ],
+      "activities_9b": [
+        "Notify Change",
+        "Receive Notification",
+        "Check Feasibility",
+        "Confirm Changes",
+        "Reject Changes"
+      ],
+      "activities_27b": [
+        "Tell INQ about master data change",
+        "Notify IP of change",
+        "Check master data change feasibility",
+        "Confirm changes",
+        "Reject changes"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.13",
+    "source_text": "The INQ transmits the transaction data request to the IP. The IP checks the request of the INQ. The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection.",
+    "complexity_features": {
+      "F1_text_length_words": 39,
+      "F1_text_length_chars": 219,
+      "F2_num_activities": 3,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 2
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "INQ",
+        "IP"
+      ],
+      "roles_27b": [
+        "INQ",
+        "IP"
+      ],
+      "activities_9b": [
+        "transmit transaction data request",
+        "check request",
+        "transmit data",
+        "reject"
+      ],
+      "activities_27b": [
+        "Transmit transaction data request",
+        "Check request",
+        "Transmit data",
+        "Reject request"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.14",
+    "source_text": "If the MPOO sends the bill for the temporary continuation of the metering point operations to the GO, the GO examines the bill. If the MSPO sends the bill for the temporary continuation of the measurement to the GO, the GO examines the bill. If the MSPO sends the bill for additional readings to the GO, the GO examines the bill. If the MPOO sends the bill for the equipment acquisition to the MPON or the GO, the MPON or the GO examines the bill. The GO or the MPON confirms the invoice with payment advice to the MPOO or the MSPO, or the GO or the MPON rejects the invoice of the MPOO or the MSPO.",
+    "complexity_features": {
+      "F1_text_length_words": 117,
+      "F1_text_length_chars": 599,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 5,
+      "F3_num_xor": 5,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 14
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "START leads unconditionally to A1 ('Send bill... metering'), and G1 is placed after A1. The 4 mutually exclusive bill sending scenarios should be branched from the start before A1.",
+          "ir_location": "G1",
+          "text_evidence": "If the MPOO sends the bill for the temporary continuation of the metering point operations to the GO... If the MSPO sends the bill..."
+        },
+        {
+          "code": "CE2",
+          "explanation": "The examine activities A4, A6, and A8 are completely disconnected/bypassed in the sequence flows, with A3, A5, and A7 connecting directly to G2.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "If the MSPO sends the bill for the temporary continuation of the measurement to the GO, the GO examines the bill."
+        },
+        {
+          "code": "CE4",
+          "explanation": "G2 is modeled as an AND join following an XOR split, causing a permanent deadlock because only one of the incoming branches will ever be activated.",
+          "ir_location": "G2",
+          "text_evidence": "The GO or the MPON confirms the invoice with payment advice to the MPOO or the MSPO, or the GO or the MPON rejects the invoice"
+        },
+        {
+          "code": "CE7",
+          "explanation": "Neither A9 nor A10 connect to END_1, leaving the process unable to terminate.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "The GO or the MPON confirms the invoice with payment advice to the MPOO or the MSPO, or the GO or the MPON rejects the invoice of the MPOO or the MSPO."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A5, A6, A7",
+          "reason": "The source text specifies alternative actors ('GO or MPON'), but the single-role reference schema requires choosing a single role ID, resulting in the selection of R3 (GO).",
+          "text_evidence": "the MPON or the GO examines the bill. The GO or the MPON confirms... or the GO or the MPON rejects..."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 3,
+      "gateway_count_delta_9b_minus_27b": -1,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "MPOO",
+        "GO",
+        "MSPO",
+        "MPON"
+      ],
+      "roles_27b": [
+        "MPOO",
+        "MSPO",
+        "GO",
+        "MPON"
+      ],
+      "activities_9b": [
+        "Send bill (temp continuation metering)",
+        "Examine bill (temp continuation metering)",
+        "Send bill (temp continuation measurement)",
+        "Examine bill (temp continuation measurement)",
+        "Send bill (additional readings)",
+        "Examine bill (additional readings)",
+        "Send bill (equipment acquisition)",
+        "Examine bill (equipment acquisition)",
+        "Confirm invoice with payment advice",
+        "Reject invoice"
+      ],
+      "activities_27b": [
+        "Send bill for temporary continuation of metering point operations",
+        "Send bill for temporary continuation of measurement",
+        "Send bill for additional readings",
+        "Send bill for equipment acquisition",
+        "Examine bill",
+        "Confirm invoice with payment advice",
+        "Reject invoice"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.2",
+    "source_text": "The MPON reports the meter operation to the GO. The GO examines the application of the MPON. The GO rejects the application of the MPON or the GO confirmes the application of the MPON. The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON. The MPON and the MPOO perform the equipment acquisition and / or equipment changes. The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process. The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO. If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON. If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON. The GO confirms the assignment to the MPON. The GO informs the MPOO about the failure of the assignment of the MPON or the GO informs the MPOO about the assignment of the MPON. The GO informs the MSPO about the failure of the assignment of the MPON or the GO informs the MSPO about the assignment of the MPON. The GO informs the SP about the assignment of the MPON.",
+    "complexity_features": {
+      "F1_text_length_words": 242,
+      "F1_text_length_chars": 1317,
+      "F2_num_activities": 18,
+      "F3_num_gateways_xor_and": 5,
+      "F3_num_xor": 5,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 23
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The candidate failed to model the activity and branch for informing the MPON about transaction failure due to the deadline/timeout.",
+          "ir_location": "MISSING",
+          "text_evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO."
+        },
+        {
+          "code": "CE6",
+          "explanation": "A loop construct L1 was fabricated over non-iterative activities, and routed directly as a sequence flow node, distorting the process behavior.",
+          "ir_location": "L1",
+          "text_evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes. The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process."
+        },
+        {
+          "code": "CE2",
+          "explanation": "Activity A7 is completely isolated without any incoming or outgoing sequence flows, failing to execute in the process sequence.",
+          "ir_location": "A7",
+          "text_evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The XOR split G5 places the timeout branch downstream of G6 (which joins A8 and A9), meaning the timeout can only be evaluated after a failure or success message has already been sent by the MPON.",
+          "ir_location": "G5",
+          "text_evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO."
+        },
+        {
+          "code": "CE2",
+          "explanation": "Sequence flow connects A11 ('Confirm failure of assignment') to A13 ('Confirm assignment to MPON'), causing the failure path to proceed directly into confirming the assignment.",
+          "ir_location": "sequence_flows[22]",
+          "text_evidence": "If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON. If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON. The GO confirms the assignment to the MPON."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": -4,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join",
+        "XOR:split",
+        "AND:join",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "MPON",
+        "GO",
+        "MPOO",
+        "MSPO",
+        "SP"
+      ],
+      "roles_27b": [
+        "MPON",
+        "GO",
+        "MPOO",
+        "MSPO",
+        "SP"
+      ],
+      "activities_9b": [
+        "Report meter operation",
+        "Examine application",
+        "Reject application",
+        "Confirm application",
+        "Inform MPOO of confirmation",
+        "Inform MSPO of confirmation",
+        "Perform equipment acquisition or changes",
+        "Inform GO of failure",
+        "Inform GO of success",
+        "Confirm failure of assignment",
+        "Assign MPON",
+        "Confirm assignment",
+        "Inform MPOO of failure",
+        "Inform MPOO of assignment",
+        "Inform MSPO of failure",
+        "Inform MSPO of assignment",
+        "Inform SP of assignment"
+      ],
+      "activities_27b": [
+        "Report meter operation",
+        "Examine application",
+        "Reject application",
+        "Confirm application",
+        "Inform MPOO of registration confirmation",
+        "Inform MSPO of registration confirmation",
+        "Perform equipment acquisition or changes",
+        "Inform GO of process failure",
+        "Inform GO of process success",
+        "Inform MPON of transaction failure by deadline",
+        "Confirm failure of assignment",
+        "Assign MPON",
+        "Confirm assignment to MPON",
+        "Inform MPOO of assignment failure",
+        "Inform MPOO of assignment",
+        "Inform MSPO of assignment failure",
+        "Inform MSPO of assignment",
+        "Inform SP of assignment"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.3",
+    "source_text": "The MPOO deregisters at the GO. The GO verifies the deregistration. The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO. The GO prepares the readmission of the measuring point. Optionally, the GO may oblige the MPOO to continue the operations. If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO. The GO performs the equipment acquisition and / or equipment changes. The GO assigns the GO as MPO. The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO. The GO informs the MSPO about the assignment of the GO. The GO informs the SP about the assignment of the GO.",
+    "complexity_features": {
+      "F1_text_length_words": 130,
+      "F1_text_length_chars": 727,
+      "F2_num_activities": 11,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 14
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The optional action was modeled using an AND gateway (G2) with cyclic connections instead of an XOR bypass/skip construct, creating an unexecutable deadlock.",
+          "ir_location": "G2",
+          "text_evidence": "Optionally, the GO may oblige the MPOO to continue the operations."
+        },
+        {
+          "code": "CE4",
+          "explanation": "AND gateways (G2 and G4) are incorrectly introduced where no parallel concurrency exists in the text.",
+          "ir_location": "G2",
+          "text_evidence": "Optionally, the GO may oblige the MPOO to continue the operations. If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO. The GO performs the equipment acquisition and / or equipment changes."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Activity A3 ('Reject deregistration') is merged back into G2 leading to A5 ('Prepare readmission') and the rest of the takeover process. Rejecting the deregistration should not lead to preparing readmission and taking over the measuring point.",
+          "ir_location": "G2",
+          "text_evidence": "The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO. The GO prepares the readmission of the measuring point."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "G5",
+          "reason": "The text lists three consecutive notification sentences without specifying whether they must strictly occur sequentially or can be carried out concurrently in parallel.",
+          "text_evidence": "The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO. The GO informs the MSPO about the assignment of the GO. The GO informs the SP about the assignment of the GO."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": -2,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join",
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "MPOO",
+        "GO"
+      ],
+      "roles_27b": [
+        "MPOO",
+        "GO",
+        "MSPO",
+        "SP"
+      ],
+      "activities_9b": [
+        "Deregister",
+        "Verify Deregistration",
+        "Reject Deregistration",
+        "Preliminarily Confirm Deregistration",
+        "Prepare Readmission",
+        "Oblige to Continue Operations",
+        "Confirm Continuation",
+        "Perform Equipment Acquisition/Changes",
+        "Assign GO as MPO",
+        "Inform MPOO of Assignment Change",
+        "Inform MSPO of Assignment",
+        "Inform SP of Assignment"
+      ],
+      "activities_27b": [
+        "Deregister MPOO",
+        "Verify deregistration",
+        "Reject deregistration",
+        "Preliminarily confirm deregistration",
+        "Prepare readmission",
+        "Oblige MPOO to continue operations",
+        "Confirm continuation",
+        "Perform equipment acquisition or changes",
+        "Assign GO as MPO",
+        "Inform MPOO of assignment change",
+        "Inform MSPO of assignment",
+        "Inform SP of assignment"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.4",
+    "source_text": "The MPON notifies the MPOO about equipment change intentions. The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO. The MPON or the MPOO perform the final reading. The MPON or the MPOO dismount the old equipment. The MPON mounts the new device. The MPON reads the meter count from the installed meter. The MPON sents the values of the final reading to the GO. The MPON tells the GO about the device changes, the master data and the meter count at installation. The GO shall notify the MSP about the device changes, the master data, the meter count at dismounting, and the meter count at installation.",
+    "complexity_features": {
+      "F1_text_length_words": 118,
+      "F1_text_length_chars": 667,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 11
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The text describes alternative performers for a single activity, but the model created an XOR split (G3) with two outgoing flows ('MPON' and 'MPOO') targeting the identical activity A5, followed by a join gateway G4 with in-degree 1.",
+          "ir_location": "G3",
+          "text_evidence": "The MPON or the MPOO dismount the old equipment."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The text specifies two mutually exclusive alternative actions joined by 'or', but the model collapsed them into a single linear task without an XOR gateway split/join.",
+          "ir_location": "A2",
+          "text_evidence": "The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "A3",
+          "reason": "The text allows either MPON or MPOO to perform the task; leaving role_id as null or modeling as an inclusive performer is ambiguous in standard single-role BPMN attribute assignments.",
+          "text_evidence": "The MPON or the MPOO perform the final reading."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 4,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [],
+      "roles_9b": [
+        "MPON",
+        "MPOO",
+        "GO",
+        "MSP"
+      ],
+      "roles_27b": [
+        "MPON",
+        "MPOO",
+        "GO",
+        "MSP"
+      ],
+      "activities_9b": [
+        "Notify equipment change intentions",
+        "Announce self dismounting",
+        "Notify no self-dismounting",
+        "Perform final reading",
+        "Dismount old equipment",
+        "Mount new device",
+        "Read meter count",
+        "Send final reading values",
+        "Tell GO about device changes",
+        "Notify MSP about device changes"
+      ],
+      "activities_27b": [
+        "Notify equipment change intentions",
+        "Announce self dismounting or notify no self-dismounting",
+        "Perform final reading",
+        "Dismount old equipment",
+        "Mount new device",
+        "Read meter count from installed meter",
+        "Send final reading values to GO",
+        "Tell GO about device changes and data",
+        "Notify MSP about device changes and data"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.5",
+    "source_text": "The MPON requests a device takeover bid of the MPOO. The MPOO sends a tender for the equipment takeover to the MPON. The MPON places an order at the MPOO. The MPOO confirms the order of the MPON and sends the master data.",
+    "complexity_features": {
+      "F1_text_length_words": 43,
+      "F1_text_length_chars": 221,
+      "F2_num_activities": 5,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 4
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "MPON",
+        "MPOO"
+      ],
+      "roles_27b": [
+        "MPON",
+        "MPOO"
+      ],
+      "activities_9b": [
+        "Request device takeover bid",
+        "Send tender for equipment takeover",
+        "Place order",
+        "Confirm order and send master data"
+      ],
+      "activities_27b": [
+        "Request device takeover bid",
+        "Send tender for equipment takeover",
+        "Place order",
+        "Confirm order and send master data"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.6",
+    "source_text": "The MSPN sents a dismissal to the MSPO. The MSPO reviews the dismissal. The MSPO rejects the dismissal of the MSPN or The MSPO confirms the dismissal of the MSPN.",
+    "complexity_features": {
+      "F1_text_length_words": 30,
+      "F1_text_length_chars": 162,
+      "F2_num_activities": 4,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 4
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "MSPN",
+        "MSPO"
+      ],
+      "roles_27b": [
+        "MSPN",
+        "MSPO"
+      ],
+      "activities_9b": [
+        "Send Dismissal",
+        "Review Dismissal",
+        "Reject Dismissal",
+        "Confirm Dismissal"
+      ],
+      "activities_27b": [
+        "Send dismissal",
+        "Review dismissal",
+        "Reject dismissal",
+        "Confirm dismissal"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.7",
+    "source_text": "The MSPN registers the measurement at the GO. The GO examines the application of the MSPN. The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN. The GO assigns the MSPN. The GO informs the MSPO about the assignment of MSPN. The GO informs the MPO about the assignment of the MSPN. The GO informs the SP about the assignment of MSPN.",
+    "complexity_features": {
+      "F1_text_length_words": 69,
+      "F1_text_length_chars": 370,
+      "F2_num_activities": 8,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 8
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "G2",
+          "reason": "The text lists three consecutive notification sentences without explicit sequence markers (e.g., 'then', 'afterwards') or concurrency markers (e.g., 'in parallel', 'simultaneously'). Modeling them as an AND split rather than a sequential chain is a plausible interpretation of independent notifications.",
+          "text_evidence": "The GO informs the MSPO about the assignment of MSPN. The GO informs the MPO about the assignment of the MSPN. The GO informs the SP about the assignment of MSPN."
+        }
+      ]
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The XOR join G2 merges the rejection path (A3) back into the main flow before A5 ('Assign MSPN'), causing the assignment to execute even when the application is rejected instead of terminating or bypassing assignment.",
+          "ir_location": "G2",
+          "text_evidence": "The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN. The GO assigns the MSPN."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "G3",
+          "reason": "The text lists three informing actions consecutively; while modeled as AND parallel (G3/G4), the text does not explicitly specify whether these must be strictly sequential or can occur concurrently.",
+          "text_evidence": "The GO informs the MSPO about the assignment of MSPN. The GO informs the MPO about the assignment of the MSPN. The GO informs the SP about the assignment of MSPN."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "MSPN",
+        "GO",
+        "MSPO",
+        "MPO",
+        "SP"
+      ],
+      "roles_27b": [
+        "MSPN",
+        "GO",
+        "MSPO",
+        "MPO",
+        "SP"
+      ],
+      "activities_9b": [
+        "Register Measurement",
+        "Examine Application",
+        "Reject Application",
+        "Confirm Application",
+        "Assign MSPN",
+        "Inform MSPO",
+        "Inform MPO",
+        "Inform SP"
+      ],
+      "activities_27b": [
+        "Register measurement",
+        "Examine application",
+        "Reject application",
+        "Confirm application",
+        "Assign MSPN",
+        "Inform MSPO",
+        "Inform MPO",
+        "Inform SP"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.8",
+    "source_text": "The MSPO deregisters at the GO. The GO verifies the deregistration. The GO rejects the deregistration of the MSPO or the GO preliminarily confirms the deregistration of the MSPO. The GO assigns himself as MSP. The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO. The GO informs the MPO about the assignment of the GO. The GO informs the SP about the assignment of the GO.",
+    "complexity_features": {
+      "F1_text_length_words": 77,
+      "F1_text_length_chars": 421,
+      "F2_num_activities": 8,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 9
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Activity A3 is defined but completely isolated; the negative branch from gateway G1 bypasses A3 and connects directly to END_1, failing to execute the rejection activity required by the XOR branch.",
+          "ir_location": "A3",
+          "text_evidence": "The GO rejects the deregistration of the MSPO"
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "G2",
+          "reason": "The source text states three consecutive notification sentences without explicit ordering keywords (like 'then' or 'afterwards') or explicit parallelism markers (like 'simultaneously'), making the choice between sequential and AND-parallel execution ambiguous.",
+          "text_evidence": "The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO. The GO informs the MPO about the assignment of the GO. The GO informs the SP about the assignment of the GO."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -1,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 2,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "MSPO",
+        "GO",
+        "MPO",
+        "SP"
+      ],
+      "roles_27b": [
+        "MSPO",
+        "GO"
+      ],
+      "activities_9b": [
+        "Deregister",
+        "Verify Deregistration",
+        "Reject Deregistration",
+        "Preliminarily Confirm Deregistration",
+        "Assign Self as MSP",
+        "Inform MSPO of Assignment Status",
+        "Inform MPO of Assignment",
+        "Inform SP of Assignment"
+      ],
+      "activities_27b": [
+        "Deregister at GO",
+        "Verify deregistration",
+        "Reject deregistration",
+        "Preliminarily confirm deregistration",
+        "Assign self as MSP",
+        "Inform MSPO about assignment change",
+        "Inform MPO about assignment",
+        "Inform SP about assignment"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-10.9",
+    "source_text": "The SP / PU / GO request changes to the MPO or the MPO himself causes a change. The MPO reviews the change request. The MPO rejects the change of the measuring point by the SP / PU / GO or the MPO confirmes the request of the SP / PU / GO. The MPO performs the measuring point change. The MPO reports the implementation to the SP / PU / GO or notifies the SP / PU / GO about the failure of the changes.",
+    "complexity_features": {
+      "F1_text_length_words": 86,
+      "F1_text_length_chars": 402,
+      "F2_num_activities": 8,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 3,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 11
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The initial alternative trigger activity where the MPO causes a change is completely missing from activities and sequence flows.",
+          "ir_location": "MISSING",
+          "text_evidence": "or the MPO himself causes a change"
+        },
+        {
+          "code": "CE3",
+          "explanation": "The final XOR choice between reporting implementation and notifying about failure was not modeled as a decision flow; instead, A6 and A7 are completely unlinked in the sequence flows, and G2 is incorrectly used solely as a join before termination.",
+          "ir_location": "G2",
+          "text_evidence": "The MPO reports the implementation to the SP / PU / GO or notifies the SP / PU / GO about the failure of the changes."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "A4 ('Reject change') connects to G4, joining it with the path coming from A6 ('Perform measuring point change'). This creates an invalid flow where rejecting the change can still lead to reporting successful implementation (A7).",
+          "ir_location": "G4",
+          "text_evidence": "The MPO rejects the change of the measuring point by the SP / PU / GO or the MPO confirmes the request of the SP / PU / GO. The MPO performs the measuring point change."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "SP / PU / GO",
+        "MPO"
+      ],
+      "roles_27b": [
+        "MPO",
+        "SP / PU / GO"
+      ],
+      "activities_9b": [
+        "Request Change",
+        "Review Change Request",
+        "Reject Change",
+        "Confirm Request",
+        "Perform Measuring Point Change",
+        "Report Implementation",
+        "Notify Failure"
+      ],
+      "activities_27b": [
+        "Request change",
+        "Initiate change",
+        "Review change request",
+        "Reject change",
+        "Confirm request",
+        "Perform measuring point change",
+        "Report implementation",
+        "Notify failure"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-2.1",
+    "source_text": "At the beginning the customer perceives that her subscribed service has degraded. A list with all the problem parameters is then sent to the Customer Service department of TELECO. At the customer service an employee enters (based on the received data) a problem report into system T.. Then the problem report is compared to the customer SLA to identify what the extent and the details of the service degradation are. Based on this, the necessary counter measures are determined including their respective priorities. An electronic service then determines the significance of the customer based on information that has been collected during the history of the contractual relationship. In case the customer is premium, the process will link to an extra problem fix process (this process will not be detailed here). In case the customer is of certain significance which would affect the counter measures previously decided upon, the process goes back to re-prioritize these measures otherwise the process continues. Taking together the information (i.e. contract commitment data + prioritized actions) a detailed problem report is created. The detailed problem report is then sent to Service Management. Service Management deals on a first level with violations of quality in services that are provided to customers. After receiving the detailed problem report, Service management investigates whether the problem is analyzable at the level of their department or whether the problem may be located at Resource Provisioning. In case Service Management assesses the problem to be not analyzable by themselves, the detailed problem report is sent out to Resource Provisioning. If Service Management is sure they can analyze it, they perform the analysis and based on the outcome they create a trouble report that indicates the type of problem. After Resource Provisioning receives the detailed problem report, it is checked whether there are any possible problems. If no problems are detected, a notification about the normal service execution is created. If a problem is detected this will be analyzed by Resource Provisioning and a trouble report is created. Either trouble report or the normal execution notification will be included in a status report and sent back to Service Management. Service Management then prepares the final status report based on the received information. Subsequently it has to be determined what counter measures should be taken depending on the information in the final status report. Three alternative process paths may be taken. For the case that no problem was detected at all, the actual service performance is sent back to the Customer Service. For the case that minor corrective actions are required, Service Management will undertake corrective actions by themselves. Subsequently, the problem resolution report is created and then sent out to Customer Service. After sending, this process path of Service Management ends. For the case that automatic resource restoration from Resource Provisioning is required, Service Management must create a request for automatic resource restoration. This message is then sent to Resource Provisioning. Resource Provisioning has been on-hold and waiting for a restoration request but this must happen within 2 days after the status report was sent out, otherwise Resource Provisioning terminates the process. After the restoration request is received, all possible errors are tracked. Based on the tracked errors, all necessary corrective actions are undertaken by Resource Provisioning. Then a trouble-shooting report is created. This report is sent out to Service Management; then the process ends. The trouble-shooting report is received by Service Management and this information goes then into the creation of the problem resolution report just as described for ii). Customer Service either receives the actual service performance (if there was no problem) or the problem resolution report. Then, two concurrent activities are triggered, i.e. i) a report is created for the customer which details the current service performance and the resolution of the problem, and ii) an SLA violation rebate is reported to Billing & Collections who will adjust the billing. The report for the customer is sent out to her. After all three activities are completed the process ends within Customer Service. After the customer then receives the report about service performance and problem resolution from Customer Service, the process flow at the customer also ends.",
+    "complexity_features": {
+      "F1_text_length_words": 696,
+      "F1_text_length_chars": 4530,
+      "F2_num_activities": 42,
+      "F3_num_gateways_xor_and": 11,
+      "F3_num_xor": 10,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 12,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 61
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "No AND gateway is modeled. The two concurrent activities (A21 and A22) are isolated nodes completely disconnected from the sequence flow.",
+          "ir_location": "A21",
+          "text_evidence": "Then, two concurrent activities are triggered, i.e. i) a report is created for the customer which details the current service performance and the resolution of the problem, and ii) an SLA violation rebate is reported to Billing & Collections who will adjust the billing."
+        },
+        {
+          "code": "CE6",
+          "explanation": "Loop L1 specifies entry G3, but G3 is an isolated gateway with zero incoming and outgoing sequence flows, making the loop unexecutable.",
+          "ir_location": "L1",
+          "text_evidence": "In case the customer is of certain significance which would affect the counter measures previously decided upon, the process goes back to re-prioritize these measures otherwise the process continues."
+        },
+        {
+          "code": "CE3",
+          "explanation": "G5 only has one outgoing flow (to A8). The alternate branch sending the report out to Resource Provisioning when not analyzable is entirely omitted from the sequence flow.",
+          "ir_location": "G5",
+          "text_evidence": "In case Service Management assesses the problem to be not analyzable by themselves, the detailed problem report is sent out to Resource Provisioning. If Service Management is sure they can analyze it, they perform the analysis"
+        },
+        {
+          "code": "CE2",
+          "explanation": "Path I (A13: Send actual service performance) joins G10 and is forced into A20 (Create problem resolution report Path III), which directly contradicts the text where no problem was detected and no resolution report is created for that path.",
+          "ir_location": "sequence_flows[30]",
+          "text_evidence": "For the case that no problem was detected at all, the actual service performance is sent back to the Customer Service."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 4,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The activity where Billing & Collections adjusts the billing is omitted from the model, leaving the declared role R5 ('Billing & Collections') with no associated activities.",
+          "ir_location": "MISSING",
+          "text_evidence": "an SLA violation rebate is reported to Billing & Collections who will adjust the billing."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -19,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": -1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Customer Service",
+        "Service Management",
+        "Resource Provisioning",
+        "Billing & Collections"
+      ],
+      "roles_27b": [
+        "Customer",
+        "Customer Service",
+        "Service Management",
+        "Resource Provisioning",
+        "Billing & Collections"
+      ],
+      "activities_9b": [
+        "Enter problem report",
+        "Compare report to SLA",
+        "Determine counter measures",
+        "Determine customer significance",
+        "Re-prioritize measures",
+        "Create detailed problem report",
+        "Investigate analyzability",
+        "Perform analysis",
+        "Check for problems",
+        "Create normal execution notification",
+        "Analyze detected problem",
+        "Prepare final status report",
+        "Send actual service performance",
+        "Undertake corrective actions",
+        "Create problem resolution report (Path II)",
+        "Create restoration request",
+        "Track errors",
+        "Undertake corrective actions (Restoration)",
+        "Create trouble-shooting report",
+        "Create problem resolution report (Path III)",
+        "Create customer report",
+        "Report SLA violation rebate"
+      ],
+      "activities_27b": [
+        "Perceive service degradation",
+        "Send problem parameters",
+        "Enter problem report",
+        "Compare report to SLA",
+        "Determine counter measures",
+        "Determine customer significance",
+        "Link to extra problem fix process",
+        "Re-prioritize measures",
+        "Create detailed problem report",
+        "Send detailed report to Service Management",
+        "Investigate problem location",
+        "Send report to Resource Provisioning",
+        "Perform analysis",
+        "Create trouble report (SM)",
+        "Check for possible problems",
+        "Create normal execution notification",
+        "Analyze problem (RP)",
+        "Create trouble report (RP)",
+        "Include in status report",
+        "Send status report to Service Management",
+        "Prepare final status report",
+        "Determine counter measures",
+        "Send actual service performance",
+        "Undertake corrective actions",
+        "Create problem resolution report",
+        "Send resolution report to Customer Service",
+        "Create restoration request",
+        "Send restoration request",
+        "Wait for restoration request",
+        "Terminate process",
+        "Track errors",
+        "Undertake corrective actions (RP)",
+        "Create trouble-shooting report",
+        "Send trouble-shooting report",
+        "Receive trouble-shooting report",
+        "Create problem resolution report (from TS)",
+        "Receive report or performance",
+        "Create customer report",
+        "Report SLA violation rebate",
+        "Send report to customer",
+        "Receive report from Customer Service"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-2.2",
+    "source_text": "The process is initiated by a switch-over request. In doing so, the customer transmits his data to the customer service department of the company. Customer service is a shared service center between the departments Sales and Distribution. The customer data is received by customer service and based on this data a customer data object is entered into the CRM system. After customer data has been entered it should then be compared with the internal customer data base and checked for completeness and plausibility. In case of any errors these should be corrected on the basis of a simple error list. The comparison of data is done to prevent individual customer data being stored multiple times. In case the customer does not exist in the customer data base, a new customer object is being created which will remain the data object of interest during the rest of the process flow. This object consists of data elements such as the customer's name and address and the assigned power gauge. The generated customer object is then used, in combination with other customer data to prepare the contract documents for the power supplier switch (including data such as bank connection, information on the selected rate, requested date of switch-over). In the following an automated check of the contract documents is carried out within the CIS (customer information system) in order to confirm their successful generation. In case of a negative response, i.e. the contract documents are not (or incorrectly) generated, the causing issues are being analyzed and resolved. Subsequently the contract documents are generated once again. In case of a positive response a confirmation document is sent out to the customer stating that the switch-over to the new supplier can be executed. A request to the grid operator is automatically sent out by the CIS. It puts the question whether the customer may be supplied by the selected supplier in the future. The switch-over request is checked by the grid operator for supplier concurrence, and the grid operator transmits a response comment. In the case of supplier concurrence the grid operator would inform all involved suppliers and demand the resolution of the conflict. The grid operator communicates with the old supplier and carries out the termination of the sales agreement between the customer and the old supplier (i.e. the customer service (of the new supplier) does not have to interact with the old supplier regarding termination). If there are not any objections by the grid operator (i.e. no supplier concurrence), customer service creates a CIS contract. The customer then has the chance to check the contract details and based on this check may decide to either withdraw from the switch contract or confirm it. Depending on the customer's acceptance / rejection the process flow at customer service either ends (in case of withdrawal) or continues (in case of a confirmation). An additional constraint is that the customer can only withdraw from the offered contract within 7 days after the 7th day the contract will be regarded as accepted and the process continues. The confirmation message by the customer is therefore not absolutely necessary (as it will count as accepted after 7 days in any way) but it can speed up the switch process. On the switch-date, but no later than 10 days after power supply has begun, the grid operator transmits the power meter data to the customer service and the old supplier via messages containing a services consumption report. At the same time, the grid operator computes the final billing based on the meter data and sends it to the old supplier. Likewise the old supplier creates and sends the final billing to the customer. For the customer as well as the grid operator the process ends then. After receiving the meter data customer service imports the meter data to systems that require the information. The process of winning a new customer ends here.",
+    "complexity_features": {
+      "F1_text_length_words": 651,
+      "F1_text_length_chars": 3947,
+      "F2_num_activities": 31,
+      "F3_num_gateways_xor_and": 9,
+      "F3_num_xor": 8,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 8,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": true,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 48
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE8",
+          "explanation": "The role for A22 is assigned to R3 (Grid Operator) instead of the Old Supplier, distorting performer responsibility.",
+          "ir_location": "A22",
+          "text_evidence": "Likewise the old supplier creates and sends the final billing to the customer."
+        },
+        {
+          "code": "CE7",
+          "explanation": "A18 has an outgoing flow leading directly to END_2 while simultaneously flowing to A19, incorrectly terminating the confirmation path immediately instead of continuing.",
+          "ir_location": "sequence_flows[27]",
+          "text_evidence": "Depending on the customer's acceptance / rejection the process flow at customer service either ends (in case of withdrawal) or continues (in case of a confirmation)."
+        },
+        {
+          "code": "CE7",
+          "explanation": "A23 has no outgoing flow to an end event, causing this process branch to hang and never terminate.",
+          "ir_location": "A23",
+          "text_evidence": "After receiving the meter data customer service imports the meter data to systems that require the information. The process of winning a new customer ends here."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE8",
+          "explanation": "Activity A19 is performed by the Old Supplier, but it is assigned to role R3 (Grid Operator), which distorts the business responsibility.",
+          "ir_location": "A19",
+          "text_evidence": "Likewise the old supplier creates and sends the final billing to the customer."
+        },
+        {
+          "code": "CE4",
+          "explanation": "A9 ('Send confirmation document') is joined into G13 with final billing activities. Joining an early notification with end-of-process activities via an AND join causes a severe behavioral synchronization issue and deadlock if withdrawal occurs at G10.",
+          "ir_location": "G13",
+          "text_evidence": "a confirmation document is sent out to the customer stating that the switch-over to the new supplier can be executed."
+        },
+        {
+          "code": "CE2",
+          "explanation": "A17 ('Compute final billing') and A18 ('Send final billing to old supplier') are placed in parallel branches under G12, violating the strict sequential dependency that billing must be computed before it is sent.",
+          "ir_location": "G12",
+          "text_evidence": "At the same time, the grid operator computes the final billing based on the meter data and sends it to the old supplier."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 3,
+      "gateway_count_delta_9b_minus_27b": -5,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "AND:split",
+        "AND:join",
+        "XOR:split",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Customer",
+        "Customer Service",
+        "Grid Operator"
+      ],
+      "roles_27b": [
+        "Customer",
+        "Customer Service",
+        "Grid Operator"
+      ],
+      "activities_9b": [
+        "Receive Switch-over Request",
+        "Enter Customer Data Object",
+        "Compare with Internal Database",
+        "Correct Errors",
+        "Create New Customer Object",
+        "Prepare Contract Documents",
+        "Automated Check in CIS",
+        "Analyze and Resolve Issues",
+        "Regenerate Contract Documents",
+        "Send Confirmation Document",
+        "Request Grid Operator Supply Check",
+        "Check Supplier Concurrence",
+        "Inform Suppliers and Demand Resolution",
+        "Terminate Old Sales Agreement",
+        "Create CIS Contract",
+        "Customer Checks Contract Details",
+        "Withdraw from Switch Contract",
+        "Confirm Switch Contract",
+        "Transmit Power Meter Data",
+        "Compute Final Billing",
+        "Send Final Billing to Old Supplier",
+        "Old Supplier Sends Final Billing",
+        "Import Meter Data"
+      ],
+      "activities_27b": [
+        "Transmit customer data",
+        "Enter customer data object into CRM",
+        "Compare data with internal database",
+        "Correct errors based on error list",
+        "Create new customer object",
+        "Prepare contract documents",
+        "Automated check of contract documents",
+        "Analyze and resolve generation issues",
+        "Send confirmation document to customer",
+        "Send request to grid operator",
+        "Check for supplier concurrence",
+        "Inform suppliers and demand conflict resolution",
+        "Terminate sales agreement with old supplier",
+        "Create CIS contract",
+        "Check contract details and decide",
+        "Transmit power meter data",
+        "Compute final billing",
+        "Send final billing to old supplier",
+        "Create and send final billing to customer",
+        "Import meter data to systems"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.1",
+    "source_text": "The party sends a warrant possession request asking a warrant to be released. The Client Service Back Office as part of the Small Claims Registry Operations receives the request and retrieves the SCT file. Then, the SCT Warrant Possession is forwarded to Queensland Police. The SCT physical file is stored by the Back Office awaiting a report to be sent by the Police. When the report is received, the respective SCT file is retrieved. Then, Back Office attaches the new SCT document, and stores the expanded SCT physical file. After that, some other MC internal staff receives the physical SCT file (out of scope).",
+    "complexity_features": {
+      "F1_text_length_words": 104,
+      "F1_text_length_chars": 615,
+      "F2_num_activities": 11,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 10
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "Client Service Back Office",
+        "Queensland Police"
+      ],
+      "roles_27b": [
+        "Client Service Back Office",
+        "MC internal staff"
+      ],
+      "activities_9b": [
+        "Send warrant possession request",
+        "Receive request and retrieve SCT file",
+        "Forward SCT Warrant Possession",
+        "Store physical file awaiting report",
+        "Retrieve respective SCT file",
+        "Attach new SCT document",
+        "Store expanded SCT physical file",
+        "Receive physical SCT file internally"
+      ],
+      "activities_27b": [
+        "Send warrant possession request",
+        "Receive request and retrieve SCT file",
+        "Forward SCT Warrant Possession to Queensland Police",
+        "Store SCT physical file awaiting report",
+        "Retrieve respective SCT file",
+        "Attach new SCT document and store expanded file",
+        "Receive physical SCT file"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.2",
+    "source_text": "Each morning, the files which have yet to be processed need to be checked, to make sure they are in order for the court hearing that day. If some files are missing, a search is initiated, otherwise the files can be physically tracked to the intended location. Once all the files are ready, these are handed to the Associate, and meantime the Judgeis Lawlist is distributed to the relevant people. Afterwards, the directions hearings are conducted.",
+    "complexity_features": {
+      "F1_text_length_words": 76,
+      "F1_text_length_chars": 447,
+      "F2_num_activities": 6,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 2,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 10
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "The text specifies that handing the files to the Associate and distributing the Judge's Lawlist occur concurrently ('and meantime'). The candidate IR models this as a strictly sequential flow (G2 -> A4 -> A5 -> A6) without an AND gateway construct.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "Once all the files are ready, these are handed to the Associate, and meantime the Judgeis Lawlist is distributed to the relevant people."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "The candidate incorrectly splits concurrency after A4, placing A5 ('Distribute Judge's Lawlist') and A6 ('Conduct directions hearings') in parallel branches, whereas the text specifies that A4 ('handed to the Associate') and A5 ('distributed') are concurrent, and A6 occurs afterwards.",
+          "ir_location": "G3",
+          "text_evidence": "these are handed to the Associate, and meantime the Judgeis Lawlist is distributed to the relevant people. Afterwards, the directions hearings are conducted."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Associate"
+      ],
+      "roles_27b": [
+        "Associate"
+      ],
+      "activities_9b": [
+        "check files for court hearing",
+        "search for missing files",
+        "track files physically",
+        "hand files to Associate",
+        "distribute Judge's Lawlist",
+        "conduct directions hearings"
+      ],
+      "activities_27b": [
+        "Check unprocessed files",
+        "Initiate search for missing files",
+        "Physically track files",
+        "Hand files to Associate",
+        "Distribute Judge's Lawlist",
+        "Conduct directions hearings"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.3",
+    "source_text": "After a claim is registered, it is examined by a claims officer. The claims officer then writes a settlement recommendation. This recommendation is then checked by a senior claims officer who may mark the claim as OK or Not OK. If the claim is marked as Not OK, it is sent back to the claims officer and the recommendation is repeated. If the claim is OK, the claim handling process proceeds.",
+    "complexity_features": {
+      "F1_text_length_words": 71,
+      "F1_text_length_chars": 392,
+      "F2_num_activities": 7,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": true,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 10
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "START -> A1",
+          "reason": "Text leaves it ambiguous whether claim registration is an in-scope activity performed by the process or an external prerequisite/trigger event.",
+          "text_evidence": "After a claim is registered, it is examined by a claims officer."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "claims officer",
+        "senior claims officer"
+      ],
+      "roles_27b": [
+        "claims officer",
+        "senior claims officer"
+      ],
+      "activities_9b": [
+        "examine claim",
+        "write settlement recommendation",
+        "check recommendation",
+        "repeat recommendation",
+        "proceed claim handling"
+      ],
+      "activities_27b": [
+        "examine claim",
+        "write settlement recommendation",
+        "check recommendation",
+        "proceed with claim handling"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.5",
+    "source_text": "Mail from the party is collected on a daily basis by the Mail Processing Unit. Within this unit, the Mail Clerk sorts the unopened mail into the various business areas. The mail is then distributed. When the mail is received by the Registry, it is opened and sorted into groups for distribution, and thus registered in a manual incoming Mail Register. Afterwards, the Assistant Registry Manager within the Registry performs a quality check. If the mail is not compliant, a list of requisition explaining the reason for rejection is compiled and sent back to the party. Otherwise, the matter details (types of action) are captured and provided to the Cashier, who takes the applicable fees attached to the mail. At this point, the Assistant Registry Manager puts the receipt and copied documents into an envelope and posts it to the party. Meantime, the Cashier captures the Party Details and prints the Physical Court File.",
+    "complexity_features": {
+      "F1_text_length_words": 154,
+      "F1_text_length_chars": 923,
+      "F2_num_activities": 17,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 2,
+      "F3_num_and": 1,
+      "F4_num_unique_roles": 7,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 19
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A9",
+          "reason": "The text uses passive voice ('are captured and provided to the Cashier'). While it could be the Registry/Assistant Registry Manager who captures and hands them over, the model assigned A9 to the Cashier.",
+          "text_evidence": "the matter details (types of action) are captured and provided to the Cashier"
+        }
+      ]
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": -1,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 1,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Mail Processing Unit",
+        "Mail Clerk",
+        "Registry",
+        "Assistant Registry Manager",
+        "Cashier"
+      ],
+      "roles_27b": [
+        "Mail Clerk",
+        "Registry",
+        "Assistant Registry Manager",
+        "Cashier"
+      ],
+      "activities_9b": [
+        "Collect Mail",
+        "Sort Unopened Mail",
+        "Distribute Mail",
+        "Open and Sort Received Mail",
+        "Register Incoming Mail",
+        "Perform Quality Check",
+        "Compile Rejection List",
+        "Send Back Rejection",
+        "Capture Matter Details",
+        "Take Fees",
+        "Prepare Envelope",
+        "Post Receipt",
+        "Capture Party Details",
+        "Print Physical Court File"
+      ],
+      "activities_27b": [
+        "Collect mail",
+        "Sort unopened mail",
+        "Distribute mail",
+        "Open and sort mail",
+        "Register mail",
+        "Perform quality check",
+        "Compile rejection list",
+        "Send rejection list",
+        "Capture matter details",
+        "Provide details to Cashier",
+        "Take applicable fees",
+        "Prepare envelope",
+        "Post envelope to party",
+        "Capture party details",
+        "Print physical court file"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.6",
+    "source_text": "When a claim is received, it is first checked whether the claimant is insured by the organization. If not, the claimant is informed that the claim must be rejected. Otherwise, the severity of the claim is evaluated. Based on the outcome (simple or complex claims), relevant forms are sent to the claimant. Once the forms are returned, they are checked for completeness. If the forms provide all relevant details, the claim is registered in the Claims Management system, which ends the Claims Notification process. Otherwise, the claimant is informed to update the forms. Upon reception of the updated forms, they are checked again.",
+    "complexity_features": {
+      "F1_text_length_words": 103,
+      "F1_text_length_chars": 631,
+      "F2_num_activities": 9,
+      "F3_num_gateways_xor_and": 4,
+      "F3_num_xor": 4,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 1,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 13
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "Gateways G5 and G6 are defined as AND gateways despite the text containing no concurrency or parallel execution; the flow represents an exclusive loop/re-evaluation.",
+          "ir_location": "G5",
+          "text_evidence": "Upon reception of the updated forms, they are checked again."
+        },
+        {
+          "code": "CE6",
+          "explanation": "The loop logic is fundamentally malformed: G6 is typed as an AND join yet splits into mutually exclusive conditional branches ('Still Incomplete' and 'Now Complete'), while A6 splits concurrently into both G3 and G6.",
+          "ir_location": "G6",
+          "text_evidence": "Otherwise, the claimant is informed to update the forms. Upon reception of the updated forms, they are checked again."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A3 / A4",
+          "reason": "The text mentions outcomes for simple or complex claims, but because both outcomes lead to sending relevant forms without distinct subsequent paths, modeling this as a single sequential step (A3 -> A4) rather than an XOR split is justifiable.",
+          "text_evidence": "Based on the outcome (simple or complex claims), relevant forms are sent to the claimant."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 2,
+      "gateway_count_delta_9b_minus_27b": 3,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 2,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Claims Processor",
+        "Claimant"
+      ],
+      "roles_27b": [],
+      "activities_9b": [
+        "Check Insurance Status",
+        "Inform Rejection",
+        "Evaluate Severity",
+        "Send Forms",
+        "Receive Forms",
+        "Check Completeness",
+        "Register Claim",
+        "Request Update",
+        "Re-check Updated Forms"
+      ],
+      "activities_27b": [
+        "Check insurance status",
+        "Inform rejection",
+        "Evaluate claim severity",
+        "Send forms",
+        "Check form completeness",
+        "Register claim",
+        "Inform update forms"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.7",
+    "source_text": "The Police Report related to the car accident is searched within the Police Report database and put in a file together with the Claim Documentation. This file serves as input to a claims handler who calculates an initial claim estimate. Then, the claims handler creates an Action Plan based on an Action Plan Checklist available in the Document Management system. Based on the Action Plan, a claims manager tries to negotiate a settlement on the claim estimate. The claimant is informed of the outcome, which ends the process.",
+    "complexity_features": {
+      "F1_text_length_words": 88,
+      "F1_text_length_chars": 526,
+      "F2_num_activities": 6,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 5
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "Claims Handler",
+        "Claims Manager"
+      ],
+      "roles_27b": [
+        "Claims Handler",
+        "Claims Manager"
+      ],
+      "activities_9b": [
+        "Search Police Report and compile file",
+        "Calculate initial claim estimate",
+        "Create Action Plan",
+        "Negotiate settlement",
+        "Inform claimant of outcome"
+      ],
+      "activities_27b": [
+        "Search Police Report and Compile File",
+        "Calculate Initial Claim Estimate",
+        "Create Action Plan",
+        "Negotiate Settlement",
+        "Inform Claimant of Outcome"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-3.8",
+    "source_text": "The process starts when a customer submits a claim by sending in relevant documentation. The Notification department at the car insurer checks the documents upon completeness and registers the claim. Then, the Handling department picks up the claim and checks the insurance. Then, an assessment is performed. If the assessment is positive, a garage is phoned to authorise the repairs and the payment is scheduled (in this order). Otherwise, the claim is rejected. In any case (whether the outcome is positive or negative), a letter is sent to the customer and the process is considered to be complete.",
+    "complexity_features": {
+      "F1_text_length_words": 98,
+      "F1_text_length_chars": 601,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 12
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "roles",
+          "reason": "The customer is an external initiator and can either be modeled as an explicit lane/role or omitted in favor of internal organizational roles only.",
+          "text_evidence": "The process starts when a customer submits a claim"
+        }
+      ]
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 2,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": -1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Notification department",
+        "Handling department"
+      ],
+      "roles_27b": [
+        "Customer",
+        "Notification department",
+        "Handling department"
+      ],
+      "activities_9b": [
+        "Submit claim with documentation",
+        "Check documents for completeness",
+        "Register claim",
+        "Pick up claim",
+        "Check insurance",
+        "Perform assessment",
+        "Phone garage to authorise repairs",
+        "Schedule payment",
+        "Reject claim",
+        "Send letter to customer"
+      ],
+      "activities_27b": [
+        "Submit claim with documentation",
+        "Check documents and register claim",
+        "Pick up claim and check insurance",
+        "Perform assessment",
+        "Phone garage to authorise repairs",
+        "Schedule payment",
+        "Reject claim",
+        "Send letter to customer"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-4.1",
+    "source_text": "The intake workflow starts with a notice by telephone at the secretarial office of the mental health care institute. This notice is done by the family doctor of somebody who is in need of mental treatment. The secretarial worker inquires after the name and residence of the patient. On the basis of this information, the doctor is put through to the nursing officer responsible for the part of the region that the patient lives in. The nursing officer makes a full inquiry into the mental, health, and social state of the patient in question. This information is recorded on a registration form. At the end of the conversation, this form is handed in at the secretarial office of the institute. Here, the information on the form is stored in the information system and subsequently printed. For new patients, a patient file is created. The registration form as well as the print from the information system are stored in the patient file. Patient files are kept at the secretarial office and may not leave the building. At the secretarial office, two registration cards are produced for respectively the future first and second intaker of the patient. The registration card contains a set of basic patient data. The new patient is added on the list of new notices. Halfway the week, at Wednesday, a staff meeting of the entire medical team takes place. The medical team consists of social-medical workers, physicians, and a psychiatrist. At this meeting, the team-leader assigns all new patients on the list of new notices to members of the team. Each patient will be assigned to a social-medical worker, who will act as the first intaker of the patient. One of the physicians will act as the second intaker. In assigning intakers, the teamleader takes into account their expertise, the region they are responsible for, earlier contacts they might have had with the patient, and their case load. The assignments are recorded on an assignment list which is handed to the secretarial office. For each new assignment, it is also determined whether the medical file of the patient is required. This information is added to the assignment list. The secretarial office stores the assignment of each patient of the assignment list in the information system. It passes the produced registration cards to the first and second intaker of each newly assigned patient. An intaker keeps this registration with him at times when visiting the patient and in his close proximity when he is at the office. For each patient for which the medical file is required, the secretarial office prepares and sends a letter to the family doctor of the patient, requesting for a copy of the medical file. As soon as this copy is received, the secretarial office will inform the second intaker and add the copy to the patient file. The first intaker plans a meeting with the patient as soon as this is possible. During the first meeting, the patient is examined using a standard checklist which is filled out. Additional observations are registered in a personal notebook. After a visit, the first intaker puts a copy of these notes in the file of a patient. The standard checklist is also added to the patient's file. The second intaker plans the first meeting only after the medical information of the physician if required has been received. Physicians use dictaphones to record their observations made during meetings with patients. The secretarial office types out these tapes, after which the information is added to the patient file. As soon as the meetings of the first and second intaker with the patient have taken place, the secretarial office puts the patient on the list of patients that reach this status. For the staff meeting on Wednesday, they provide the team-leader with a list of these patients. For each of these patients, the first and second intaker together with the team-leader and the attending psychiatrist formulate a treatment plan. This treatment plan formally ends the intake procedure.",
+    "complexity_features": {
+      "F1_text_length_words": 668,
+      "F1_text_length_chars": 3988,
+      "F2_num_activities": 36,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 3,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 14,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 43
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "Both the first and second intakers must independently carry out their meetings before joining at G2. Instead of an AND-split, the candidate splits out of A18 using conditional flows ('Medical file required' vs 'Medical file NOT required'), sending one branch to the first intaker and the other to the second intaker, deadlocking the downstream AND-join G2.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "The first intaker plans a meeting with the patient as soon as this is possible... The second intaker plans the first meeting only after the medical information of the physician if required has been received... As soon as the meetings of the first and second intaker with the patient have taken place..."
+        },
+        {
+          "code": "CE2",
+          "explanation": "The flow directly links A21 ('Inform Second Intaker') to A22 ('Plan First Meeting (First Intaker)'), erroneously making the first intaker's meeting dependent on receiving the medical file and informing the second intaker.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "As soon as this copy is received, the secretarial office will inform the second intaker and add the copy to the patient file. The first intaker plans a meeting with the patient as soon as this is possible."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "Activities A21 and A22 are defined in the activities array but have no incoming or outgoing sequence flows in the graph, making them isolated and effectively missing from the process execution.",
+          "ir_location": "A21",
+          "text_evidence": "the secretarial office will inform the second intaker and add the copy to the patient file"
+        },
+        {
+          "code": "CE3",
+          "explanation": "G1 splits into either handing over the assignment list (A16) if not required, or requesting the medical file copy (A19) if required. In the text, handing over the assignment list is universal and contains the medical file requirement determination; it is not mutually exclusive with requesting the file.",
+          "ir_location": "G1",
+          "text_evidence": "The assignments are recorded on an assignment list which is handed to the secretarial office. For each new assignment, it is also determined whether the medical file of the patient is required. This information is added to the assignment list."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Family Doctor",
+        "Secretarial Worker",
+        "Nursing Officer",
+        "Team-Leader",
+        "Social-Medical Worker",
+        "Physician",
+        "Psychiatrist"
+      ],
+      "roles_27b": [
+        "Family Doctor",
+        "Secretarial Worker",
+        "Nursing Officer",
+        "Team Leader",
+        "Social-Medical Worker",
+        "Physician",
+        "Psychiatrist"
+      ],
+      "activities_9b": [
+        "Send Notice by Telephone",
+        "Inquire Patient Details",
+        "Connect to Nursing Officer",
+        "Conduct Full Inquiry",
+        "Record Information on Form",
+        "Hand In Registration Form",
+        "Store Information in System",
+        "Print Information",
+        "Create Patient File",
+        "Store Documents in File",
+        "Produce Registration Cards",
+        "Add New Patient to List",
+        "Hold Staff Meeting",
+        "Assign Patients to Intakers",
+        "Determine Medical File Requirement",
+        "Record Assignment List",
+        "Store Assignments in System",
+        "Pass Registration Cards to Intakers",
+        "Request Medical File Copy",
+        "Receive Medical File Copy",
+        "Inform Second Intaker",
+        "Plan First Meeting (First Intaker)",
+        "Examine Patient and Fill Checklist",
+        "Register Observations",
+        "File Notes and Checklist",
+        "Wait for Medical Info",
+        "Record Observations (Dictaphone)",
+        "Transcribe Tapes",
+        "Add Transcribed Info to File",
+        "Update Status List",
+        "Provide List to Team-Leader",
+        "Formulate Treatment Plan"
+      ],
+      "activities_27b": [
+        "Notify intake by telephone",
+        "Inquire patient details",
+        "Connect to regional nursing officer",
+        "Conduct full inquiry",
+        "Record information on form",
+        "Submit form to secretariat",
+        "Store and print form data",
+        "Create patient file",
+        "Store documents in file",
+        "Produce registration cards",
+        "Add to new notices list",
+        "Hold staff meeting",
+        "Assign intakers",
+        "Record assignments",
+        "Determine medical file requirement",
+        "Hand assignment list to secretariat",
+        "Store assignment in system",
+        "Pass registration cards to intakers",
+        "Request medical file copy",
+        "Receive medical file copy",
+        "Inform second intaker",
+        "Add copy to patient file",
+        "Plan first meeting",
+        "Examine patient with checklist",
+        "Register observations",
+        "File notes and checklist",
+        "Plan second meeting",
+        "Record observations via dictaphone",
+        "Type and file dictaphone notes",
+        "Update status list",
+        "Provide completed list to team leader",
+        "Formulate treatment plan"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-5.1",
+    "source_text": "The loan approval process starts by receiving a customer request for a loan amount. The risk assessment Web service is invoked to assess the request. If the loan is small and the customer is low risk, the loan is approved. If the customer is high risk, the loan is denied. If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service. The customer receives feedback from the assessor or approver.",
+    "complexity_features": {
+      "F1_text_length_words": 83,
+      "F1_text_length_chars": 463,
+      "F2_num_activities": 6,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 3,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 11
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "G4 is defined as an AND join merging mutually exclusive decision paths (Approve, Deny, Send to Approver). This introduces an AND parallel synchronization where none exists in the text, causing the process to deadlock.",
+          "ir_location": "G4",
+          "text_evidence": "If the loan is small and the customer is low risk, the loan is approved. If the customer is high risk, the loan is denied. If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:split",
+        "XOR:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Risk Assessment Web Service",
+        "Approver Web Service"
+      ],
+      "roles_27b": [
+        "Risk Assessment Web Service",
+        "Approver Web Service"
+      ],
+      "activities_9b": [
+        "Receive Customer Request",
+        "Assess Risk",
+        "Approve Loan",
+        "Deny Loan",
+        "Send to Approver",
+        "Provide Feedback"
+      ],
+      "activities_27b": [
+        "Receive customer loan request",
+        "Assess loan request",
+        "Approve loan",
+        "Deny loan",
+        "Review loan request",
+        "Provide feedback to customer"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-5.2",
+    "source_text": "The process of Vacations Request starts when any employee of the organization submits a vacation request. Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the vacation. The supervisor must approve or reject the request. If the request is rejected, the application is returned to the applicant / employee who can review the rejection reasons. If the request is approved a notification is generated to the Human Resources Representative, who must complete the respective management procedures.",
+    "complexity_features": {
+      "F1_text_length_words": 84,
+      "F1_text_length_chars": 557,
+      "F2_num_activities": 7,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 9
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE6",
+          "explanation": "The text only specifies that the application is returned so the employee can review the rejection reasons; it does not specify a rework/loop back to supervisor approval.",
+          "ir_location": "loops[0]",
+          "text_evidence": "If the request is rejected, the application is returned to the applicant / employee who can review the rejection reasons."
+        },
+        {
+          "code": "CE7",
+          "explanation": "The rejection branch lacks an end event and is forced into a loop back to A3, preventing the process from ever terminating upon final rejection.",
+          "ir_location": "sequence_flows[6]",
+          "text_evidence": "If the request is rejected, the application is returned to the applicant / employee who can review the rejection reasons."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 1,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "Employee",
+        "Immediate Supervisor",
+        "Human Resources Representative"
+      ],
+      "roles_27b": [
+        "Employee",
+        "Immediate Supervisor",
+        "Human Resources Representative"
+      ],
+      "activities_9b": [
+        "Submit Vacation Request",
+        "Receive Request",
+        "Approve or Reject Request",
+        "Review Rejection Reasons",
+        "Generate Notification",
+        "Complete Management Procedures"
+      ],
+      "activities_27b": [
+        "Submit vacation request",
+        "Receive request",
+        "Approve or reject request",
+        "Review rejection reasons",
+        "Generate notification",
+        "Complete management procedures"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-5.3",
+    "source_text": "The process of an Office Supply Request starts when any employee of the organization submits an office supply request. Once the requirement is registered, the request is received by the immediate supervisor of the employee requesting the office supplies. The supervisor must approve or ask for a change, or reject the request. If the request is rejected the process will end. If the request is asked to make a change then it is returned to the petitioner / employee who can review the comments for the change request. If the request is approved it will go to the purchase department that will be in charge of making quotations (using a subprocess) and select a vendor. If the vendor is not valid in the system the purchase department will have to choose a different vendor. After a vendor is selected and confirmed, the system will generate and send a purchase order and wait for the product to be delivered and the invoice received. In any case the system will send a notification to let the user know what the result was. In any of the cases, approval, rejection or change required the system will send the user a notification.",
+    "complexity_features": {
+      "F1_text_length_words": 198,
+      "F1_text_length_chars": 1129,
+      "F2_num_activities": 16,
+      "F3_num_gateways_xor_and": 4,
+      "F3_num_xor": 4,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 8,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 24
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "Activity A4 ('Approve or Reject Request') is defined but left completely isolated without incoming or outgoing sequence flows; flow jumps directly from receiving the request (A3) to gateway G1.",
+          "ir_location": "A4",
+          "text_evidence": "The supervisor must approve or ask for a change, or reject the request."
+        },
+        {
+          "code": "CE7",
+          "explanation": "The approval flow enters join gateway G2 from A9 but G2 has no outgoing sequence flow, creating a dead-end that prevents the process instance from terminating.",
+          "ir_location": "G2",
+          "text_evidence": "After a vendor is selected and confirmed, the system will generate and send a purchase order and wait for the product to be delivered and the invoice received. In any case the system will send a notification to let the user know what the result was."
+        },
+        {
+          "code": "CE1",
+          "explanation": "Activity A10 ('Send Notification') has an outgoing flow to END_2 but lacks any incoming sequence flows, making it unreachable from START and leaving notification unexecuted across all paths.",
+          "ir_location": "A10",
+          "text_evidence": "In any of the cases, approval, rejection or change required the system will send the user a notification."
+        },
+        {
+          "code": "CE8",
+          "explanation": "Activities A8, A9, and A10 reference an undeclared role 'System', violating referential integrity.",
+          "ir_location": "A8",
+          "text_evidence": "the system will generate and send a purchase order"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE7",
+          "explanation": "Flow from G1 to END_1 terminates the process immediately upon rejection, omitting the mandatory notification step that must execute in all cases including rejection.",
+          "ir_location": "sequence_flows[3]",
+          "text_evidence": "In any of the cases, approval, rejection or change required the system will send the user a notification."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 3,
+      "gateway_count_delta_9b_minus_27b": -1,
+      "loop_count_delta_9b_minus_27b": -1,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "Employee",
+        "Supervisor",
+        "Purchase Department"
+      ],
+      "roles_27b": [
+        "Employee",
+        "Supervisor",
+        "Purchase Department"
+      ],
+      "activities_9b": [
+        "Submit Office Supply Request",
+        "Register Requirement",
+        "Receive Request",
+        "Approve or Reject Request",
+        "Review Comments for Change",
+        "Make Quotations and Select Vendor",
+        "Choose Different Vendor",
+        "Generate Purchase Order",
+        "Wait for Delivery and Invoice",
+        "Send Notification"
+      ],
+      "activities_27b": [
+        "Submit Office Supply Request",
+        "Review and Decide on Request",
+        "Review Change Comments",
+        "Make Quotations and Select Vendor",
+        "Select Different Vendor",
+        "Generate Purchase Order and Wait for Delivery",
+        "Send Notification to User"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-5.4",
+    "source_text": "An employee purchases a product or service he requires. For instance, a sales person on a trip rents a car. The employee submits an expense report with a list of items, along with the receipts for each item. A supervisor reviews the expense report and approves or rejects the report. Since the company has expense rules, there are circumstances where the supervisor can accept or reject the report upon first inspection. These rules could be automated, to reduce the workload on the supervisor. If the supervisor rejects the report, the employee, who submitted it, is given a chance to edit it, for example to correct errors or better describe an expense. If the supervisor approves the report, it goes to the treasurer. The treasurer checks that all the receipts have been submitted and match the items on the list. If all is in order, the treasurer accepts the expenses for processing (including, e.g., payment or refund, and accounting). If receipts are missing or do not match the report, he sends it back to the employee. If a report returns to the employee for corrections, it must again go to a supervisor, even if the supervisor previously approved the report. If the treasurer accepts the expenses for processing, the report moves to an automatic activity that links to a payment system. The process waits for the payment confirmation. After the payment is confirmed, the process ends.",
+    "complexity_features": {
+      "F1_text_length_words": 235,
+      "F1_text_length_chars": 1394,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 4,
+      "F3_num_xor": 4,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 15
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Activity A3 has two outgoing sequence flows (one to XOR split G1 and another to G2, which leads straight to A5). This creates an invalid concurrent/bypass path to the treasurer (A5) that circumvents the supervisor's approval XOR gateway.",
+          "ir_location": "sequence_flows",
+          "text_evidence": "A supervisor reviews the expense report and approves or rejects the report. ... If the supervisor rejects the report, the employee, who submitted it, is given a chance to edit it ... If the supervisor approves the report, it goes to the treasurer."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "START -> A1",
+          "reason": "It is ambiguous whether purchasing is an in-scope business process activity or merely pre-process context before expense reporting begins.",
+          "text_evidence": "An employee purchases a product or service he requires. For instance, a sales person on a trip rents a car."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 2,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "employee",
+        "supervisor",
+        "treasurer"
+      ],
+      "roles_27b": [
+        "Employee",
+        "Supervisor",
+        "Treasurer"
+      ],
+      "activities_9b": [
+        "purchase product or service",
+        "submit expense report",
+        "review expense report",
+        "edit expense report",
+        "check receipts against list",
+        "accept expenses for processing",
+        "send back to employee",
+        "link to payment system",
+        "wait for payment confirmation"
+      ],
+      "activities_27b": [
+        "Submit expense report",
+        "Review expense report",
+        "Edit expense report",
+        "Check receipts",
+        "Accept expenses for processing",
+        "Link to payment system",
+        "Wait for payment confirmation"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-6.1",
+    "source_text": "As a basic principle, ACME AG receives invoices on paper or fax. These are received by the Secretariat in the central inbox and forwarded after a short visual inspection to an accounting employee. In `` ACME Financial Accounting ``, a software specially developed for the ACME AG, she identifies the charging suppliers and creates a new instance (invoice). She then checks the invoice items and notes the corresponding cost center at the ACME AG and the related cost center managers for each position on a separate form (`` docket ``). The docket and the copy of the invoice go to the internal mail together and are sent to the first cost center manager to the list. He reviews the content for accuracy after receiving the copy of the invoice. Should everything be in order, he notes his code one on the docket (`` accurate position - AP ``) and returns the copy of the invoice to the internal mail. From it, the copy of the invoice is passed on to the next cost center manager, based on the docket, or if all items are marked correct, sent back to accounting. Therefore, the copy of invoice and the docket gradually move through the hands of all cost center managers until all positions are marked as completely accurate. However, if inconsistencies exist, e.g. because the ordered product is not of the expected quantity or quality, the cost center manager rejects the AP with a note and explanatory statement on the docket, and the copy of the invoice is sent back to accounting directly. Based on the statements of the cost center managers, she will proceede with the clarification with the vendor, but, if necessary, she consults the cost center managers by telephone or e-mail again. When all inconsistencies are resolved, the copy of the invoice is sent to the cost center managers again, and the process continues. After all invoice items are AP, the accounting employee forwards the copy of the invoice to the commercial manager. He makes the commercial audit and issues the approval for payment. If the bill amount exceeds EUR 20, the Board wants to check it again (4 - eyes-principle). The copy of the invoice including the docket moves back to the accounting employee in the appropriate signature file. Should there be a complaint during the commercial audit, it will be resolved by the accounting employee with the supplier. After the commercial audit is successfully completed, the accounting employee gives payment instructions and closes the instance in `` ACME financial accounting ``.",
+    "complexity_features": {
+      "F1_text_length_words": 424,
+      "F1_text_length_chars": 2502,
+      "F2_num_activities": 29,
+      "F3_num_gateways_xor_and": 6,
+      "F3_num_xor": 6,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 14,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 42
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "Activity A7 ('Mark as accurate (AP)') is present in the activities list but completely absent from sequence_flows, creating an isolated unreachable node that cannot execute.",
+          "ir_location": "A7",
+          "text_evidence": "Should everything be in order, he notes his code one on the docket (`` accurate position - AP ``) and returns the copy of the invoice to the internal mail."
+        },
+        {
+          "code": "CE3",
+          "explanation": "Gateway G3 is configured as an XOR split but only has a single outgoing flow (to A15 when bill amount exceeds EUR 20). There is no bypass branch for invoices <= EUR 20, deadlock/halting any process instance where the condition is not met.",
+          "ir_location": "G3",
+          "text_evidence": "If the bill amount exceeds EUR 20, the Board wants to check it again (4 - eyes-principle). The copy of the invoice including the docket moves back to the accounting employee in the appropriate signature file."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 4,
+      "critical_errors": [
+        {
+          "code": "CE5",
+          "explanation": "Flow from A7 to A8 is conditioned on 'if necessary', but there is no alternate sequence flow to proceed directly to G2 if consultation is not necessary, creating an incomplete decision branch.",
+          "ir_location": "sequence_flows[9]",
+          "text_evidence": "she will proceede with the clarification with the vendor, but, if necessary, she consults the cost center managers by telephone or e-mail again."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "G5",
+          "reason": "The text does not explicitly clarify whether resolving a complaint requires re-submitting to the commercial manager for approval before payment instructions or if resolution directly leads to completion.",
+          "text_evidence": "Should there be a complaint during the commercial audit, it will be resolved by the accounting employee with the supplier. After the commercial audit is successfully completed, the accounting employee gives payment instructions"
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 5,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Secretariat",
+        "accounting employee",
+        "first cost center manager",
+        "next cost center manager",
+        "commercial manager",
+        "Board"
+      ],
+      "roles_27b": [
+        "Secretariat",
+        "Accounting Employee",
+        "Cost Center Manager",
+        "Commercial Manager",
+        "Board"
+      ],
+      "activities_9b": [
+        "Receive invoices",
+        "Forward to accounting",
+        "Identify suppliers and create instance",
+        "Check items and note cost centers",
+        "Send to first manager",
+        "Review content for accuracy",
+        "Mark as accurate (AP)",
+        "Reject with note",
+        "Clarify with vendor",
+        "Consult managers",
+        "Resolve inconsistencies",
+        "Send back to managers",
+        "Forward to commercial manager",
+        "Commercial audit",
+        "Board review",
+        "Move back to accounting",
+        "Resolve complaint",
+        "Give payment instructions",
+        "Close instance"
+      ],
+      "activities_27b": [
+        "Inspect Invoice",
+        "Create Invoice Instance",
+        "Prepare Docket",
+        "Review Invoice Content",
+        "Mark Position Accurate",
+        "Reject Position",
+        "Clarify with Vendor",
+        "Consult Cost Center Manager",
+        "Perform Commercial Audit",
+        "Approve Payment",
+        "Verify High Value Invoice",
+        "Resolve Complaint",
+        "Issue Payment Instructions",
+        "Close Instance"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-6.2",
+    "source_text": "The process starts periodically on the first of each month, when Assembler AG places an order with the supplier in order to request more product parts. a) Assembler AG sends the order to the supplier. b) The supplier processes the order. c) The supplier sends an invoice to Assembler AG. d) Assembler AG receives the invoice.",
+    "complexity_features": {
+      "F1_text_length_words": 56,
+      "F1_text_length_chars": 325,
+      "F2_num_activities": 5,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 4
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "loops[0]",
+          "reason": "The text specifies a periodic instantiation rather than an intra-instance loop. Given the absence of specific timer-event primitives in the schema, modeling periodic recurrence as an explicit feedback loop is an arguable modeling choice rather than an outright critical error.",
+          "text_evidence": "The process starts periodically on the first of each month"
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 0,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": -1,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "Assembler AG",
+        "supplier"
+      ],
+      "roles_27b": [
+        "Assembler AG",
+        "supplier"
+      ],
+      "activities_9b": [
+        "place order",
+        "send order to supplier",
+        "process order",
+        "send invoice",
+        "receive invoice"
+      ],
+      "activities_27b": [
+        "Place order",
+        "Send order",
+        "Process order",
+        "Send invoice",
+        "Receive invoice"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-6.3",
+    "source_text": "Every time we get a new order from the sales department, first, one of my masters determines the necessary parts and quantities as well as the delivery date. Once that information is present, it has to be entered into our production planning system (PPS). It optimizes our production processes and creates possibly uniform work packages so that the setup times are minimized. Besides, it creates a list of parts to be procured. Unfortunately it is not coupled correctly to our Enterprise Resource Planning system (ERP), so the data must be transferred manually. By the way, that is the second step. Once all the data is present, we need to decide whether any parts are missing and must be procured or if this is not necessary. Once production is scheduled to start, we receive a notice from the system and an employee takes care of the implementation. Finally, the order will be checked again for its quality.",
+    "complexity_features": {
+      "F1_text_length_words": 156,
+      "F1_text_length_chars": 909,
+      "F2_num_activities": 9,
+      "F3_num_gateways_xor_and": 1,
+      "F3_num_xor": 1,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 11
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 2,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The model represents a two-way decision as a plain sequential task without an XOR gateway or alternative paths.",
+          "ir_location": "A4",
+          "text_evidence": "we need to decide whether any parts are missing and must be procured or if this is not necessary"
+        },
+        {
+          "code": "CE1",
+          "explanation": "The activity of procuring missing parts is omitted entirely from the process.",
+          "ir_location": "MISSING",
+          "text_evidence": "must be procured"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 3,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "Activity A4 is defined as an activity in the IR but has no incoming or outgoing sequence flows, causing a disconnected element and broken flow between data transfer and decision-making.",
+          "ir_location": "A4",
+          "text_evidence": "Once all the data is present, we need to decide whether any parts are missing and must be procured or if this is not necessary."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "A6",
+          "reason": "Receiving a notice from the system can be interpreted either as a distinct intermediate event/task or merged into the implementation task.",
+          "text_evidence": "we receive a notice from the system and an employee takes care of the implementation"
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Master",
+        "Employee"
+      ],
+      "roles_27b": [
+        "Master",
+        "Employee"
+      ],
+      "activities_9b": [
+        "Determine parts, quantities, and delivery date",
+        "Enter data into Production Planning System (PPS)",
+        "Transfer data manually to ERP",
+        "Decide if parts need procurement",
+        "Receive notice and implement production schedule",
+        "Check order quality"
+      ],
+      "activities_27b": [
+        "Determine parts, quantities, and delivery date",
+        "Enter data into production planning system",
+        "Transfer data manually to ERP",
+        "Decide if parts are missing",
+        "Procure missing parts",
+        "Implement production",
+        "Check order quality"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-6.4",
+    "source_text": "The first step is to determine contact details of potential customers. This can be achieved in several ways. Sometimes, we buy details for cold calls, sometimes, our marketing staff participates in exhibitions and sometimes, you just happen to know somebody, who is interested in the product. Then we start calling the customer. That is done by the call center staff. They are determining the contact person and the budget which would be available for the project. Of course, asking the customer whether he is generally interested is also important. If this is not the case, we leave him alone, except if the potential project budget is huge. Then the head of development personally tries to acquire the customer. If the customer is interested in the end, the next step is a detailed online presentation. It is given either by a sales representative or by a pre-sales employee in case of a more technical presentation. Afterwards we are waiting for the customer to come back to us. If we are not contacted within 2 weeks, a sales representative is calling the customer. The last phase is the creation of a quotation.",
+    "complexity_features": {
+      "F1_text_length_words": 190,
+      "F1_text_length_chars": 1116,
+      "F2_num_activities": 13,
+      "F3_num_gateways_xor_and": 7,
+      "F3_num_xor": 7,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 9,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 25
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "Activity A1 is included in the activity inventory but is completely disconnected from the sequence flow graph (isolated node, unreachable from START).",
+          "ir_location": "A1",
+          "text_evidence": "The first step is to determine contact details of potential customers."
+        },
+        {
+          "code": "CE3",
+          "explanation": "The XOR logic is inverted: G3 branches 'interested' to G4 (budget check) and 'not interested' to A8 (leave alone). The text states that if the customer is NOT interested, they are left alone UNLESS the budget is huge, and if interested, they proceed to the online presentation.",
+          "ir_location": "sequence_flows[11-14]",
+          "text_evidence": "If this is not the case, we leave him alone, except if the potential project budget is huge. Then the head of development personally tries to acquire the customer. If the customer is interested in the end, the next step is a detailed online presentation."
+        },
+        {
+          "code": "CE3",
+          "explanation": "Gateway G5 branches back to A10 ('from': 'G5', 'to': 'A10'), creating an infinite behavioral loop rather than selecting an actor or alternative activity branch.",
+          "ir_location": "sequence_flows[18-19]",
+          "text_evidence": "It is given either by a sales representative or by a pre-sales employee in case of a more technical presentation."
+        },
+        {
+          "code": "CE3",
+          "explanation": "The model forces all paths through A12 ('Call Customer After Delay') into A13, failing to provide an alternative XOR branch where the customer contacts within 2 weeks and directly proceeds to quotation creation.",
+          "ir_location": "sequence_flows[21-24]",
+          "text_evidence": "Afterwards we are waiting for the customer to come back to us. If we are not contacted within 2 weeks, a sales representative is calling the customer. The last phase is the creation of a quotation."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "A5 is placed directly after G1 ('Not interested') and precedes G2 ('Is potential project budget huge?'). This means the head of development acts before checking if the budget is huge, contrary to the text.",
+          "ir_location": "A5",
+          "text_evidence": "If this is not the case, we leave him alone, except if the potential project budget is huge. Then the head of development personally tries to acquire the customer."
+        },
+        {
+          "code": "CE3",
+          "explanation": "Gateway G4 is configured as an XOR split on whether the presentation is technical, but it only has one outgoing flow to A7, completely missing the alternative branch/handling.",
+          "ir_location": "G4",
+          "text_evidence": "It is given either by a sales representative or by a pre-sales employee in case of a more technical presentation."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 4,
+      "gateway_count_delta_9b_minus_27b": 2,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": -1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "AND:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "Marketing Staff",
+        "Call Center Staff",
+        "Head of Development",
+        "Sales Representative"
+      ],
+      "roles_27b": [
+        "Marketing Staff",
+        "Call Center Staff",
+        "Head of Development",
+        "Sales Representative",
+        "Pre-sales Employee"
+      ],
+      "activities_9b": [
+        "Determine Contact Details",
+        "Buy Details for Cold Calls",
+        "Participate in Exhibitions",
+        "Know Interested Person",
+        "Start Calling Customer",
+        "Determine Contact Person and Budget",
+        "Ask General Interest",
+        "Leave Alone",
+        "Try Acquire Customer Personally",
+        "Give Detailed Online Presentation",
+        "Wait for Customer Response",
+        "Call Customer After Delay",
+        "Create Quotation"
+      ],
+      "activities_27b": [
+        "Determine contact details",
+        "Call customer",
+        "Determine contact person and budget",
+        "Check general interest",
+        "Acquire customer personally",
+        "Conduct detailed online presentation",
+        "Wait for customer response",
+        "Follow-up call",
+        "Create quotation"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-7.1",
+    "source_text": "First, the Manager checks the open leads. Afterwards, he selects the top five ones. He then tells his Sales Assistant to call the contact person of the leads. The Sales Assistant calls each customer. If someone is interested, he sends a note to the Manager. The Manager then processes the lead. Otherwise, he calls the next customer.",
+    "complexity_features": {
+      "F1_text_length_words": 57,
+      "F1_text_length_chars": 333,
+      "F2_num_activities": 7,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 4,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 8
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 3,
+      "q4_clarity": 4,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Activity A6 ('Process lead') is placed after XOR join G2, causing it to be executed after A7 ('Call next customer') as well as A5, instead of remaining strictly within the 'interested' branch.",
+          "ir_location": "G2",
+          "text_evidence": "If someone is interested, he sends a note to the Manager. The Manager then processes the lead. Otherwise, he calls the next customer."
+        },
+        {
+          "code": "CE6",
+          "explanation": "Calling the next customer indicates an iterative/loop flow, but the flow from A7 routes directly to G2 and terminates without looping back to the calling activity or gateway.",
+          "ir_location": "A7",
+          "text_evidence": "Otherwise, he calls the next customer."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "sequence_flows[2]",
+          "reason": "The model omitted an explicit task for 'tells his Sales Assistant' and modeled it directly as a sequence flow between Manager and Sales Assistant's loop, which can be interpreted either as a minor task abstraction/handoff or an omitted activity.",
+          "text_evidence": "He then tells his Sales Assistant to call the contact person of the leads."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 2,
+      "gateway_count_delta_9b_minus_27b": -2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Manager",
+        "Sales Assistant"
+      ],
+      "roles_27b": [
+        "Manager",
+        "Sales Assistant"
+      ],
+      "activities_9b": [
+        "Check open leads",
+        "Select top five leads",
+        "Tell Sales Assistant to call contacts",
+        "Call customer",
+        "Send note to Manager",
+        "Process lead",
+        "Call next customer"
+      ],
+      "activities_27b": [
+        "Check open leads",
+        "Select top five leads",
+        "Call customer",
+        "Send note to Manager",
+        "Process lead"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-8.1",
+    "source_text": "The process is triggered by the demand of a functional department to fill a post. The post is advertised, applicants apply, the applications are checked and the post is filled. The process finishes when the post was filled, precisely through the conclusion of a contract of employment.",
+    "complexity_features": {
+      "F1_text_length_words": 47,
+      "F1_text_length_chars": 285,
+      "F2_num_activities": 5,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 4
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A5, A6",
+          "reason": "The text equates filling the post with concluding the contract ('precisely through...'). Modeling them as two separate sequential activities is a minor granularity choice rather than a definitive semantic error.",
+          "text_evidence": "The process finishes when the post was filled, precisely through the conclusion of a contract of employment."
+        }
+      ]
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 5,
+      "q5": 4,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A4 / A5",
+          "reason": "Text equates filling the post with concluding the contract ('precisely through'); modeling this as two separate sequential activities is a plausible granularity interpretation rather than a definitive error.",
+          "text_evidence": "the post is filled, precisely through the conclusion of a contract of employment"
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "functional department"
+      ],
+      "roles_27b": [
+        "functional department"
+      ],
+      "activities_9b": [
+        "trigger demand",
+        "advertise post",
+        "applicants apply",
+        "check applications",
+        "fill post",
+        "conclude contract"
+      ],
+      "activities_27b": [
+        "advertise post",
+        "apply for post",
+        "check applications",
+        "fill post",
+        "conclude contract of employment"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-8.2",
+    "source_text": "I am the HR clerk. When a vacancy is reported to me, I create a job description from the information. Sometimes there is still confusion in the message, then I must ask the Department again. I am submitting the job description for consideration and waiting for the approval. But, it can also happen that the department does not approve it, but rejects it, and requests a correction. Then I correct the description and submit it again for consideration. If the description is finally approved, I post the job.",
+    "complexity_features": {
+      "F1_text_length_words": 88,
+      "F1_text_length_chars": 508,
+      "F2_num_activities": 9,
+      "F3_num_gateways_xor_and": 3,
+      "F3_num_xor": 3,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 16
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "The approval/rejection decision is split across multiple degenerate gateways (G2, G3, G4, G5) rather than a single XOR decision: G2 routes simultaneously to G3 and G5 without conditions, G3 forms a dead-end cycle with G4, and G5 has only one outgoing flow.",
+          "ir_location": "G2",
+          "text_evidence": "But, it can also happen that the department does not approve it, but rejects it, and requests a correction. Then I correct the description and submit it again for consideration. If the description is finally approved, I post the job."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "roles",
+          "reason": "It is ambiguous whether 'the Department' should be modeled as an internal process lane/actor executing 'requests a correction' or treated as an external communication partner from the perspective of the single-narrator HR clerk.",
+          "text_evidence": "the department does not approve it, but rejects it, and requests a correction"
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -2,
+      "gateway_count_delta_9b_minus_27b": 2,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "HR clerk"
+      ],
+      "roles_27b": [
+        "HR clerk"
+      ],
+      "activities_9b": [
+        "Create job description",
+        "Ask Department for clarification",
+        "Submit job description for consideration",
+        "Correct description",
+        "Post the job"
+      ],
+      "activities_27b": [
+        "Receive vacancy report",
+        "Create job description",
+        "Ask Department for clarification",
+        "Submit job description for consideration",
+        "Wait for approval",
+        "Correct job description",
+        "Post job"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-8.3",
+    "source_text": "I am the Head of the functional department. When I have detected a number of personnel requirements, I report the vacancy to the Personnel Department. Then I wait to get the job description for review before it is advertized. Under certain circumstances, I must ask for corrections again, otherwise I approve the job description. Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job. Then I am available for clarifications, of course.",
+    "complexity_features": {
+      "F1_text_length_words": 87,
+      "F1_text_length_chars": 533,
+      "F2_num_activities": 6,
+      "F3_num_gateways_xor_and": 2,
+      "F3_num_xor": 2,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": true,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 7
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE3",
+          "explanation": "Gateway G2 has in_degree=0 and is unreachable from START. As a result, the 'otherwise' branch leading to A5 ('approve job description') is completely disconnected from the preceding review step (A3).",
+          "ir_location": "G2",
+          "text_evidence": "Under certain circumstances, I must ask for corrections again, otherwise I approve the job description."
+        }
+      ],
+      "uncertain_cases": [
+        {
+          "ir_location": "A7",
+          "reason": "It is ambiguous whether 'before it is advertized' constitutes an active process task performed by an actor or an external state/event marking the end of the department head's process.",
+          "text_evidence": "before it is advertized"
+        }
+      ]
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The candidate process omits the activity of advertizing the job posting following approval.",
+          "ir_location": "MISSING",
+          "text_evidence": "before it is advertized"
+        },
+        {
+          "code": "CE4",
+          "explanation": "The model uses an AND parallel gateway (G3/G4) for an event explicitly introduced as optional/conditional ('Sometimes it also happens').",
+          "ir_location": "G3",
+          "text_evidence": "Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job."
+        },
+        {
+          "code": "CE6",
+          "explanation": "The loop from requesting corrections (A4) points directly back into the split gateway G1 rather than joining before receiving/reviewing the updated description (A3).",
+          "ir_location": "sequence_flows[5]",
+          "text_evidence": "Under certain circumstances, I must ask for corrections again, otherwise I approve the job description."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "roles_9b": [
+        "Head of the functional department",
+        "Personnel Department",
+        "colleague from the HR department"
+      ],
+      "roles_27b": [
+        "Head of the functional department",
+        "Personnel Department"
+      ],
+      "activities_9b": [
+        "detect personnel requirements",
+        "report vacancy",
+        "wait for job description",
+        "ask for corrections",
+        "approve job description",
+        "clarify tasks and requirements",
+        "describe job"
+      ],
+      "activities_27b": [
+        "Detect personnel requirements",
+        "Report vacancy",
+        "Receive job description for review",
+        "Request corrections",
+        "Approve job description",
+        "Provide clarifications"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-9.1",
+    "source_text": "Every weekday morning, the database is backed up and then it is checked to see whether the Account Defaulter table has new records. If no new records are found, then the process should check the CRM system to see whether new returns have been filed. If new returns exist, then register all defaulting accounts and customers. If the defaulting client codes have not been previously advised, produce another table of defaulting accounts and send to account management. All of this must be completed by 2: 30 pm, if it is not, then an alert should be sent to the supervisor. Once the new defaulting account report has been completed, check the CRM system to see whether new returns have been filed. If new returns have been filed, reconcile with the existing account defaulters table. This must be completed by 4: 0 pm otherwise a supervisor should be sent a message.",
+    "complexity_features": {
+      "F1_text_length_words": 150,
+      "F1_text_length_chars": 864,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 6,
+      "F3_num_xor": 6,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 24
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "Activity A2 is defined but has no incoming or outgoing sequence flows; flow moves directly from A1 to G1, completely omitting A2 from process execution.",
+          "ir_location": "A2",
+          "text_evidence": "and then it is checked to see whether the Account Defaulter table has new records"
+        },
+        {
+          "code": "CE3",
+          "explanation": "G1 routes 'no new records' to G3 (which has no outgoing edges, dead-ending the process) and 'new records found' to A3, contradicting the text logic.",
+          "ir_location": "G1",
+          "text_evidence": "If no new records are found, then the process should check the CRM system to see whether new returns have been filed."
+        },
+        {
+          "code": "CE7",
+          "explanation": "A7 leads directly to END_1, terminating the process upon sending an alert instead of proceeding to subsequent checks.",
+          "ir_location": "A7",
+          "text_evidence": "All of this must be completed by 2: 30 pm, if it is not, then an alert should be sent to the supervisor. Once the new defaulting account report has been completed, check the CRM system..."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "The second check of the CRM system was not instantiated as a separate activity node; instead, the candidate erroneously reused A3 from the first step.",
+          "ir_location": "MISSING",
+          "text_evidence": "Once the new defaulting account report has been completed, check the CRM system to see whether new returns have been filed."
+        },
+        {
+          "code": "CE4",
+          "explanation": "Reusing node A3 introduces two outgoing sequence flows from A3 without a gateway, creating an implicit parallel split that triggers both phases of the process concurrently.",
+          "ir_location": "A3",
+          "text_evidence": "Once the new defaulting account report has been completed, check the CRM system to see whether new returns have been filed."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 3,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 8,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split"
+      ],
+      "roles_9b": [
+        "Database/System",
+        "System Checker",
+        "CRM System",
+        "",
+        "Report Generator",
+        "Account Management",
+        "Supervisor",
+        "Reconciliation Agent"
+      ],
+      "roles_27b": [],
+      "activities_9b": [
+        "Backup Database",
+        "Check Account Defaulter Table",
+        "Check CRM for Returns (First Check)",
+        "Register Defaulting Accounts",
+        "Produce Defaulting Accounts Table",
+        "Send Report to Account Management",
+        "Send Alert to Supervisor (Deadline Miss)",
+        "Check CRM for Returns (Second Check)",
+        "Reconcile with Existing Defaults",
+        "Send Message to Supervisor (Late Reconciliation)"
+      ],
+      "activities_27b": [
+        "Backup database",
+        "Check Account Defaulter table for new records",
+        "Check CRM system for new returns",
+        "Register defaulting accounts and customers",
+        "Produce table of defaulting accounts",
+        "Send table to account management",
+        "Send alert to supervisor",
+        "Reconcile with existing account defaulters table",
+        "Send message to supervisor"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-9.2",
+    "source_text": "The Customer Service Representative sends a Mortgage offer to the customer and waits for a reply. If the customer calls or writes back declining the mortgage, the case details are updated and the work is then archived prior to cancellation. If the customer sends back the completed offer documents and attaches all prerequisite documents then the case is moved to administration for completion. If all pre-requisite documents are not provided a message is generated to the customer requesting outstanding documents. If no answer is received after 2 weeks, the case details are updated prior to archive and cancellation.",
+    "complexity_features": {
+      "F1_text_length_words": 98,
+      "F1_text_length_chars": 619,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 4,
+      "F3_num_xor": 4,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 3,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 15
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 1,
+      "q4_clarity": 1,
+      "q5": 1,
+      "critical_errors": [
+        {
+          "code": "CE4",
+          "explanation": "Candidate introduces an AND join gateway (G3) and links it to waiting for a reply, hallucinating parallel execution where none is mentioned in the text.",
+          "ir_location": "G3",
+          "text_evidence": "waits for a reply"
+        },
+        {
+          "code": "CE6",
+          "explanation": "Candidate invents a loop structure (L1) around activity A2 ('Wait for Reply') which is not described as a loop in the source text.",
+          "ir_location": "L1",
+          "text_evidence": "waits for a reply"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": [
+        {
+          "ir_location": "A7",
+          "reason": "The text does not state whether generating the request message loops back to waiting for a reply or ends the documented interaction; terminating at G3/G4 is reasonable given the lack of explicit looping text.",
+          "text_evidence": "If all pre-requisite documents are not provided a message is generated to the customer requesting outstanding documents."
+        }
+      ]
+    },
+    "structural_diff": {
+      "comparable": false,
+      "note": "One or both IRs failed JSON parsing",
+      "ir_9b_valid": false,
+      "ir_27b_valid": true
+    }
+  },
+  {
+    "process_id": "doc-9.3",
+    "source_text": "In November of each year, the Coordination Unit at the Town Planning Authority drafts a schedule of meetings for the next calendar year and adds draft dates to all calendars. The Support Officer then checks the dates and suggests modifications. The Coordination Unit then rechecks all dates and looks for potential conflicts. The final schedule of meeting dates is sent to all the independent Committee Members by email, who then check their diaries and advise the Coordination Unit of any conflicts.",
+    "complexity_features": {
+      "F1_text_length_words": 81,
+      "F1_text_length_chars": 500,
+      "F2_num_activities": 9,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 5,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 8
+    },
+    "needs_rubric_verification": false,
+    "locked_scores_9b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": 1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "Coordination Unit",
+        "Support Officer",
+        "Committee Members"
+      ],
+      "roles_27b": [
+        "Coordination Unit",
+        "Support Officer",
+        "Committee Members"
+      ],
+      "activities_9b": [
+        "Draft meeting schedule",
+        "Add draft dates to calendars",
+        "Check dates and suggest modifications",
+        "Recheck dates for conflicts",
+        "Send final schedule via email",
+        "Check diaries and advise of conflicts"
+      ],
+      "activities_27b": [
+        "Draft meeting schedule",
+        "Check dates and suggest modifications",
+        "Recheck dates and look for conflicts",
+        "Send final schedule to members",
+        "Check diaries and advise on conflicts"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-9.4",
+    "source_text": "Once the dates are finalized (by the Coordination Unit), the Support Officer updates all group calendars and creates meeting folders for each meeting and ensures all appropriate documents are uploaded to system. Committee Members are advised a week before each meeting to read all related documents. The Committee Members hold their meeting, and the Support Office then produces minutes including any Action Points for each Committee Member. Within 5 working days, the Coordination Unit must conduct a QA check on the minutes, which are then sent to all Committee Members. The Support Officer then updates all departmental records.",
+    "complexity_features": {
+      "F1_text_length_words": 98,
+      "F1_text_length_chars": 631,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 0,
+      "F3_num_xor": 0,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 6,
+      "F5_has_loop_cue": false,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": false,
+      "F6_num_flow_relations": 9
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": true,
+      "q3": 4,
+      "q4_clarity": 4,
+      "q5": 5,
+      "critical_errors": [
+        {
+          "code": "CE8",
+          "explanation": "Activity A6 failed to assign the role to Support Office / Support Officer, leaving role_id as literal string 'null' despite an explicit performer in the text.",
+          "ir_location": "A6",
+          "text_evidence": "the Support Office then produces minutes including any Action Points for each Committee Member"
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": true,
+      "q3": 5,
+      "q4_clarity": 5,
+      "q5": 5,
+      "critical_errors": [],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -1,
+      "gateway_count_delta_9b_minus_27b": 0,
+      "loop_count_delta_9b_minus_27b": 0,
+      "role_count_delta_9b_minus_27b": 0,
+      "gateways_9b": [],
+      "gateways_27b": [],
+      "roles_9b": [
+        "Coordination Unit",
+        "Support Officer",
+        "Committee Members"
+      ],
+      "roles_27b": [
+        "Coordination Unit",
+        "Support Officer",
+        "Committee Members"
+      ],
+      "activities_9b": [
+        "Update group calendars and create meeting folders",
+        "Upload documents to system",
+        "Advise members of upcoming meetings",
+        "Read related documents",
+        "Hold committee meeting",
+        "Produce minutes including Action Points",
+        "Conduct QA check on minutes",
+        "Send minutes to Committee Members",
+        "Update departmental records"
+      ],
+      "activities_27b": [
+        "Finalize dates",
+        "Update group calendars",
+        "Create meeting folders",
+        "Upload documents",
+        "Read related documents",
+        "Hold meeting",
+        "Produce minutes",
+        "Conduct QA check",
+        "Send minutes",
+        "Update departmental records"
+      ]
+    }
+  },
+  {
+    "process_id": "doc-9.5",
+    "source_text": "After the Expense Report is received, a new account must be created if the employee does not already have one. The report is then reviewed for automatic approval. Amounts under $200 are automatically approved, whereas amounts equal to or over $200 require approval of the supervisor. In case of rejection, the employee must receive a rejection notice by email. Otherwise, the reimbursement goes to the employees direct deposit bank account. If the request is not completed in 7 days, then the employee must receive an approval in progress email. If the request is not finished within 30 days, then the process is stopped and the employee receives an email cancellation notice and must re-submit the expense report.",
+    "complexity_features": {
+      "F1_text_length_words": 117,
+      "F1_text_length_chars": 714,
+      "F2_num_activities": 10,
+      "F3_num_gateways_xor_and": 6,
+      "F3_num_xor": 6,
+      "F3_num_and": 0,
+      "F4_num_unique_roles": 2,
+      "F5_has_loop_cue": true,
+      "F5_has_gold_flow_cycle": false,
+      "F5_has_loop_text_cue": true,
+      "F6_num_flow_relations": 21
+    },
+    "needs_rubric_verification": true,
+    "locked_scores_9b": {
+      "q1": false,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 3,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE1",
+          "explanation": "Activity A6 ('Process Direct Deposit') is defined in the activity list but has no incoming or outgoing sequence flows, leaving the deposit action unexecuted.",
+          "ir_location": "A6",
+          "text_evidence": "Otherwise, the reimbursement goes to the employees direct deposit bank account."
+        },
+        {
+          "code": "CE2",
+          "explanation": "The escalation flow starting at G4 is connected sequentially after A5 ('Send Rejection Notice'), making deadline reminders trigger only upon rejection rather than when the approval is pending.",
+          "ir_location": "sequence_flows[12]",
+          "text_evidence": "If the request is not completed in 7 days, then the employee must receive an approval in progress email."
+        },
+        {
+          "code": "CE4",
+          "explanation": "G4 is modeled as an AND split, triggering both the 7-day reminder and 30-day process cancellation in parallel instead of modeling them as time-based boundaries or exclusive paths.",
+          "ir_location": "G4",
+          "text_evidence": "If the request is not completed in 7 days, then the employee must receive an approval in progress email. If the request is not finished within 30 days, then the process is stopped"
+        },
+        {
+          "code": "CE6",
+          "explanation": "A9 ('Re-submit Expense Report') flows directly to END_4 rather than looping back to restart or resume the expense report submission flow.",
+          "ir_location": "A9",
+          "text_evidence": "the process is stopped and the employee receives an email cancellation notice and must re-submit the expense report."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "locked_scores_27b": {
+      "q1": true,
+      "q2": false,
+      "q3": 2,
+      "q4_clarity": 2,
+      "q5": 2,
+      "critical_errors": [
+        {
+          "code": "CE2",
+          "explanation": "Timeout and escalation flows (7-day approval notice and 30-day cancellation/re-submit) are sequenced after 'A8: Process Direct Deposit', meaning payment occurs before approval expiration can trigger.",
+          "ir_location": "sequence_flows[15]",
+          "text_evidence": "If the request is not completed in 7 days, then the employee must receive an approval in progress email. If the request is not finished within 30 days, then the process is stopped and the employee receives an email cancellation notice and must re-submit the expense report."
+        }
+      ],
+      "uncertain_cases": []
+    },
+    "structural_diff": {
+      "comparable": true,
+      "activity_count_delta_9b_minus_27b": -2,
+      "gateway_count_delta_9b_minus_27b": -3,
+      "loop_count_delta_9b_minus_27b": 1,
+      "role_count_delta_9b_minus_27b": 1,
+      "gateways_9b": [
+        "XOR:split",
+        "XOR:split",
+        "XOR:join",
+        "AND:split",
+        "AND:join"
+      ],
+      "gateways_27b": [
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:split",
+        "XOR:join",
+        "XOR:split",
+        "XOR:split",
+        "XOR:join"
+      ],
+      "roles_9b": [
+        "Employee",
+        "System",
+        "Supervisor"
+      ],
+      "roles_27b": [
+        "Employee",
+        "Supervisor"
+      ],
+      "activities_9b": [
+        "Create Account",
+        "Review Report",
+        "Auto Approve Small Amount",
+        "Request Supervisor Approval",
+        "Send Rejection Notice",
+        "Process Direct Deposit",
+        "Send Progress Email",
+        "Stop Process and Send Cancellation",
+        "Re-submit Expense Report"
+      ],
+      "activities_27b": [
+        "Receive Expense Report",
+        "Check Account Existence",
+        "Create New Account",
+        "Review Report for Approval",
+        "Automatically Approve",
+        "Request Supervisor Approval",
+        "Send Rejection Notice",
+        "Process Direct Deposit",
+        "Send Approval in Progress Email",
+        "Stop Process and Send Cancellation",
+        "Re-submit Expense Report"
+      ]
+    }
+  }
+]

@@ -1,0 +1,295 @@
+{
+  "process_id": "doc-10.7",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:17:09.976352+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469379-9X2NeZ30fda4M2pBz6Cu",
+  "latency_ms": 51353.9,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 860,
+    "completion_tokens": 1432,
+    "total_tokens": 2292,
+    "cost": 0.003079,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003079,
+      "upstream_inference_prompt_cost": 0.000215,
+      "upstream_inference_completions_cost": 0.002864
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.7\",\n  \"roles\": [\n    {\"id\": \"R1\", \"name\": \"MSPN\", \"evidence\": \"The MSPN registers the measurement at the GO.\"},\n    {\"id\": \"R2\", \"name\": \"GO\", \"evidence\": \"The GO examines the application of the MSPN.\"},\n    {\"id\": \"R3\", \"name\": \"MSPO\", \"evidence\": \"The GO informs the MSPO about the assignment of MSPN.\"},\n    {\"id\": \"R4\", \"name\": \"MPO\", \"evidence\": \"The GO informs the MPO about the assignment of the MSPN.\"},\n    {\"id\": \"R5\", \"name\": \"SP\", \"evidence\": \"The GO informs the SP about the assignment of MSPN.\"}\n  ],\n  \"activities\": [\n    {\"id\": \"A1\", \"name\": \"Register measurement\", \"role_id\": \"R1\", \"evidence\": \"The MSPN registers the measurement at the GO.\"},\n    {\"id\": \"A2\", \"name\": \"Examine application\", \"role_id\": \"R2\", \"evidence\": \"The GO examines the application of the MSPN.\"},\n    {\"id\": \"A3\", \"name\": \"Reject application\", \"role_id\": \"R2\", \"evidence\": \"The GO rejects the application of the MSPN\"},\n    {\"id\": \"A4\", \"name\": \"Confirm application\", \"role_id\": \"R2\", \"evidence\": \"the GO confirmes the application of the MSPN\"},\n    {\"id\": \"A5\", \"name\": \"Assign MSPN\", \"role_id\": \"R2\", \"evidence\": \"The GO assigns the MSPN.\"},\n    {\"id\": \"A6\", \"name\": \"Inform MSPO\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MSPO about the assignment of MSPN.\"},\n    {\"id\": \"A7\", \"name\": \"Inform MPO\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MPO about the assignment of the MSPN.\"},\n    {\"id\": \"A8\", \"name\": \"Inform SP\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the SP about the assignment of MSPN.\"}\n  ],\n  \"gateways\": [\n    {\"id\": \"G1\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"rejects vs confirms\", \"evidence\": \"The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN.\"},\n    {\"id\": \"G2\", \"type\": \"XOR\", \"role\": \"join\", \"condition\": null, \"evidence\": \"The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN.\"},\n    {\"id\": \"G3\", \"type\": \"AND\", \"role\": \"split\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"},\n    {\"id\": \"G4\", \"type\": \"AND\", \"role\": \"join\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"}\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"The MSPN registers the measurement at the GO.\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"The MSPN registers the measurement at the GO. The GO examines the application of the MSPN.\"},\n    {\"from\": \"A2\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"The GO examines the application of the MSPN. The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN.\"},\n    {\"from\": \"G1\", \"to\": \"A3\", \"condition\": \"rejects\", \"evidence\": \"The GO rejects the application of the MSPN\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"confirms\", \"evidence\": \"the GO confirmes the application of the MSPN\"},\n    {\"from\": \"A3\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"The GO rejects the application of the MSPN\"},\n    {\"from\": \"A4\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"the GO confirmes the application of the MSPN\"},\n    {\"from\": \"G2\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"The GO assigns the MSPN.\"},\n    {\"from\": \"A5\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO assigns the MSPN. The GO informs the MSPO...\"},\n    {\"from\": \"G3\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the assignment of MSPN.\"},\n    {\"from\": \"G3\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"The GO informs the MPO about the assignment of the MSPN.\"},\n    {\"from\": \"G3\", \"to\": \"A8\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of MSPN.\"},\n    {\"from\": \"A6\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the assignment of MSPN.\"},\n    {\"from\": \"A7\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"The GO informs the MPO about the assignment of the MSPN.\"},\n    {\"from\": \"A8\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of MSPN.\"},\n    {\"from\": \"G4\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of MSPN.\"}\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.7",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MSPN",
+        "evidence": "The MSPN registers the measurement at the GO."
+      },
+      {
+        "id": "R2",
+        "name": "GO",
+        "evidence": "The GO examines the application of the MSPN."
+      },
+      {
+        "id": "R3",
+        "name": "MSPO",
+        "evidence": "The GO informs the MSPO about the assignment of MSPN."
+      },
+      {
+        "id": "R4",
+        "name": "MPO",
+        "evidence": "The GO informs the MPO about the assignment of the MSPN."
+      },
+      {
+        "id": "R5",
+        "name": "SP",
+        "evidence": "The GO informs the SP about the assignment of MSPN."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Register measurement",
+        "role_id": "R1",
+        "evidence": "The MSPN registers the measurement at the GO."
+      },
+      {
+        "id": "A2",
+        "name": "Examine application",
+        "role_id": "R2",
+        "evidence": "The GO examines the application of the MSPN."
+      },
+      {
+        "id": "A3",
+        "name": "Reject application",
+        "role_id": "R2",
+        "evidence": "The GO rejects the application of the MSPN"
+      },
+      {
+        "id": "A4",
+        "name": "Confirm application",
+        "role_id": "R2",
+        "evidence": "the GO confirmes the application of the MSPN"
+      },
+      {
+        "id": "A5",
+        "name": "Assign MSPN",
+        "role_id": "R2",
+        "evidence": "The GO assigns the MSPN."
+      },
+      {
+        "id": "A6",
+        "name": "Inform MSPO",
+        "role_id": "R2",
+        "evidence": "The GO informs the MSPO about the assignment of MSPN."
+      },
+      {
+        "id": "A7",
+        "name": "Inform MPO",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPO about the assignment of the MSPN."
+      },
+      {
+        "id": "A8",
+        "name": "Inform SP",
+        "role_id": "R2",
+        "evidence": "The GO informs the SP about the assignment of MSPN."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "rejects vs confirms",
+        "evidence": "The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN."
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN."
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MSPN registers the measurement at the GO."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The MSPN registers the measurement at the GO. The GO examines the application of the MSPN."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The GO examines the application of the MSPN. The GO rejects the application of the MSPN or the GO confirmes the application of the MSPN."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "rejects",
+        "evidence": "The GO rejects the application of the MSPN"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "confirms",
+        "evidence": "the GO confirmes the application of the MSPN"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The GO rejects the application of the MSPN"
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "the GO confirmes the application of the MSPN"
+      },
+      {
+        "from": "G2",
+        "to": "A5",
+        "condition": null,
+        "evidence": "The GO assigns the MSPN."
+      },
+      {
+        "from": "A5",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO assigns the MSPN. The GO informs the MSPO..."
+      },
+      {
+        "from": "G3",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the assignment of MSPN."
+      },
+      {
+        "from": "G3",
+        "to": "A7",
+        "condition": null,
+        "evidence": "The GO informs the MPO about the assignment of the MSPN."
+      },
+      {
+        "from": "G3",
+        "to": "A8",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of MSPN."
+      },
+      {
+        "from": "A6",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the assignment of MSPN."
+      },
+      {
+        "from": "A7",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The GO informs the MPO about the assignment of the MSPN."
+      },
+      {
+        "from": "A8",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of MSPN."
+      },
+      {
+        "from": "G4",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of MSPN."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 5,
+    "num_activities": 8,
+    "num_gateways": 4,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 16,
+    "num_end_events": 1,
+    "graph_density": 0.0879,
+    "avg_gateway_degree": 3.5,
+    "avg_activity_label_words": 2.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

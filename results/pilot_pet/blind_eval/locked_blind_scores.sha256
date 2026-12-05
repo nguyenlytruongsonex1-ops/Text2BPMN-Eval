@@ -1,0 +1,7 @@
+{
+  "locked_at_utc": "2026-12-05T11:23:18.311142+00:00",
+  "num_blind_records": 90,
+  "locked_file": "results/pilot_pet/blind_eval/locked_blind_scores.jsonl",
+  "sha256": "3cfd499aaa7a4b5d9a4c95da629d896b9f748eaafcf3a46e475bc63f4c087c01",
+  "policy": "Scores are frozen (cố định điểm) prior to unblinding. Never modify after comparing 9B vs 27B."
+}

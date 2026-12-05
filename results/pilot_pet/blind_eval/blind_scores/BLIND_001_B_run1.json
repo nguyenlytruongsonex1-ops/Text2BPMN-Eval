@@ -1,0 +1,156 @@
+{
+  "blind_sample_id": "BLIND_001_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:21:52.028753+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 13993.6,
+  "usage": {
+    "prompt_tokens": 4926,
+    "completion_tokens": 1628,
+    "total_tokens": 6554,
+    "cost": 0.0097995,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0097995,
+      "upstream_inference_prompt_cost": 0.0036945,
+      "upstream_inference_completions_cost": 0.006105
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 889,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_001_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 2,
+      "s4_roles": 3,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "While activity coverage is good, there are critical semantic errors in gateway typing: the mutually exclusive choice between reserving and back-ordering a part is typed as an AND split (G3), and the synchronization of storehouse completion and engineering preparation is typed as an XOR join (G2). Additionally, gateway G1 is left isolated while conditions are attached directly to outgoing flows of activity A2, and role_id is specified as literal string 'null' for A3."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity names and flow labels are clear and concise. However, pragmatic quality is degraded by an orphaned gateway (G1), an invalid loop body reference ('A6/A7'), and an invalid role string reference."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "The model reverses AND/XOR logic at two critical junctions: G3 (AND split) would execute both 'Reserve Part' and 'Back-order Part' concurrently instead of conditionally, and G2 (XOR join) allows bicycle assembly to proceed upon the completion of either branch rather than synchronizing both parallel activities."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "G3",
+        "text_evidence": "If the part is available in-house, it is reserved. If it is not available, it is back-ordered.",
+        "explanation": "Gateway G3 represents mutually exclusive choices based on part availability, but it is defined as an AND split gateway."
+      },
+      {
+        "code": "CE4",
+        "ir_location": "G2",
+        "text_evidence": "If the storehouse has successfully reserved or back-ordered every item of the part list and the preparation activity has finished, the engineering department assembles the bicycle.",
+        "explanation": "Both the storehouse list processing and the engineering preparation must complete before assembly, requiring an AND join (synchronization), but G2 is defined as an XOR join."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Detecting IR Flaws**\n\nMy current focus is on identifying and understanding the reported issues within the candidate IR. I'm digging into the automated check findings, specifically the A3 role_id reference, the looping structure for A6/A7, and the unused XOR split in G1.\n\n**Analyzing Workflow Divergences**\n\nI'm actively scrutinizing the gateway types and their associated conditions. Specifically, I've identified that G3, intended as an XOR split for availability checks, is incorrectly typed as an AND, implying parallel execution where it should be exclusive. Similarly, G2 is misidentified as an XOR join when it clearly functions as an AND join, merging distinct parallel process branches. I'm also noting implicit forks without explicit AND splits.\n\n**Revising Gateway Semantics**\n\nI'm correcting the gateway types based on the workflow's logical execution. Specifically, G2 and CE4, currently modeled as XOR joins, are being reclassified as AND joins to accurately reflect synchronization points. G3, intended for exclusive availability checks, will be corrected from an AND split to an XOR split.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_001_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 3,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"While activity coverage is good, there are critical semantic errors in gateway typing: the mutually exclusive choice between reserving and back-ordering a part is typed as an AND split (G3), and the synchronization of storehouse completion and engineering preparation is typed as an XOR join (G2). Additionally, gateway G1 is left isolated while conditions are attached directly to outgoing flows of activity A2, and role_id is specified as literal string 'null' for A3.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity names and flow labels are clear and concise. However, pragmatic quality is degraded by an orphaned gateway (G1), an invalid loop body reference ('A6/A7'), and an invalid role string reference.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"The model reverses AND/XOR logic at two critical junctions: G3 (AND split) would execute both 'Reserve Part' and 'Back-order Part' concurrently instead of conditionally, and G2 (XOR join) allows bicycle assembly to proceed upon the completion of either branch rather than synchronizing both parallel activities.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G3\",\n      \"text_evidence\": \"If the part is available in-house, it is reserved. If it is not available, it is back-ordered.\",\n      \"explanation\": \"Gateway G3 represents mutually exclusive choices based on part availability, but it is defined as an AND split gateway.\"\n    },\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"G2\",\n      \"text_evidence\": \"If the storehouse has successfully reserved or back-ordered every item of the part list and the preparation activity has finished, the engineering department assembles the bicycle.\",\n      \"explanation\": \"Both the storehouse list processing and the engineering preparation must complete before assembly, requiring an AND join (synchronization), but G2 is defined as an XOR join.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": false,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": false,
+      "errors": [
+        "Activity A3 references unknown role_id null",
+        "loops[0] unknown body node=A6/A7"
+      ]
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "G1"
+      ],
+      "unreachable_from_start": [
+        "G1"
+      ],
+      "cannot_reach_end": [
+        "G1"
+      ],
+      "gateway_degree_warnings": [
+        "Split gateway G1 has out_degree=0 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['G1']",
+        "Unreachable from START: ['G1']",
+        "Cannot reach any end_event: ['G1']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 10,
+      "num_gateways": 4,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 18,
+      "num_end_events": 2,
+      "graph_density": 0.0662,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 2.6,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

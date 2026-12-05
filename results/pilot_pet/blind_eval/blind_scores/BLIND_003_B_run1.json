@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_003_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:22:06.446524+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 15543.5,
+  "usage": {
+    "prompt_tokens": 4712,
+    "completion_tokens": 1958,
+    "total_tokens": 6670,
+    "cost": 0.0108765,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0108765,
+      "upstream_inference_prompt_cost": 0.003534,
+      "upstream_inference_completions_cost": 0.0073425
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1290,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_003_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 3,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 4,
+      "rationale": "The candidate captures the primary workflow well, properly identifying roles (Room-service manager, Kitchen, Sommelier, Waiter) and parallel tasks. However, it omits the explicit activity 'Wait to do billing' when another order exists, instead skipping the billing step entirely to the end join."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Labels are concise, clear, and follow standard verb-noun naming conventions. The graph structure is clean and easy to follow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "The parallel execution of kitchen, sommelier, and waiter tasks is modeled effectively with AND gateways. However, the XOR split G4 allows skipping debiting the guest account entirely without representing the waiting or eventual delayed billing behavior, meaning an execution path terminates without debiting the guest."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "G4",
+        "text_evidence": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "explanation": "Routing 'has another order' directly to G5 and ending the process results in the guest account never being debited on that path, misrepresenting a delay/wait condition as an omission of billing."
+      }
+    ],
+    "uncertain_cases": [
+      {
+        "ir_location": "A4",
+        "text_evidence": "Eighty percent of room-service orders include wine or some other alcoholic beverage.",
+        "reason": "The text states an 80% probability for wine orders, but does not explicitly specify an alternate path for the remaining 20% or whether sommelier preparation is strictly conditional."
+      }
+    ]
+  },
+  "judge_reasoning": "**Analyzing Candidate Models**\n\nI'm currently focused on evaluating candidate IR models, specifically doc-1.3, which appears to represent \"Evanstonian room service.\" My analysis involves dissecting the provided text snippets to understand how they align with the IR model's representation of events and activities, such as a guest initiating a room service call.\n\n**Refining Task Flows**\n\nI'm digging into the candidate model's event sequencing. Specifically, I'm analyzing the split and join points, like the AND split at G1 and the XOR split at G4, to ensure the depiction of task dependencies, such as food preparation and waiter assignments, accurately reflects the room service process.\n\n**Validating Model Logic**\n\nI'm scrutinizing the IR model's representation of conditional branching. The 80% wine inclusion statistic seems misapplied as an XOR condition; it appears to be an AND branch in the model. This could lead to deadlocks for orders without wine, contradicting the text and reference annotations which only mark \"if\" as XOR.\n\n**Identifying Omissions**\n\nI'm finding a gap in the candidate model's representation of the \"wait to do billing\" activity. It also seems to have omitted the \"assign order to waiter\" activity, bypassing it directly. The 80% wine inclusion also warrants further scrutiny.\n\n**Investigating Splits**\n\nI'm now examining the AND split at G1 more closely. While it aligns with a standard pattern for parallel workstreams (kitchen, sommelier, waiter), the text suggests \"assign order\" and \"give order to sommelier\" are more explicitly described activities than the model implies.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_003_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 3,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 4,\n    \"rationale\": \"The candidate captures the primary workflow well, properly identifying roles (Room-service manager, Kitchen, Sommelier, Waiter) and parallel tasks. However, it omits the explicit activity 'Wait to do billing' when another order exists, instead skipping the billing step entirely to the end join.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Labels are concise, clear, and follow standard verb-noun naming conventions. The graph structure is clean and easy to follow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"The parallel execution of kitchen, sommelier, and waiter tasks is modeled effectively with AND gateways. However, the XOR split G4 allows skipping debiting the guest account entirely without representing the waiting or eventual delayed billing behavior, meaning an execution path terminates without debiting the guest.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G4\",\n      \"text_evidence\": \"The waiter may wait to do the billing if he has another order to prepare or deliver.\",\n      \"explanation\": \"Routing 'has another order' directly to G5 and ending the process results in the guest account never being debited on that path, misrepresenting a delay/wait condition as an omission of billing.\"\n    }\n  ],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"A4\",\n      \"text_evidence\": \"Eighty percent of room-service orders include wine or some other alcoholic beverage.\",\n      \"reason\": \"The text states an 80% probability for wine orders, but does not explicitly specify an alternate path for the remaining 20% or whether sommelier preparation is strictly conditional.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 8,
+      "num_gateways": 5,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 3,
+      "num_loops": 0,
+      "num_sequence_flows": 18,
+      "num_end_events": 1,
+      "graph_density": 0.0857,
+      "avg_gateway_degree": 3.6,
+      "avg_activity_label_words": 3.75,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

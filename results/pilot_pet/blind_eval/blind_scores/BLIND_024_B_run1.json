@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_024_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:35.679696+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 9850.1,
+  "usage": {
+    "prompt_tokens": 5180,
+    "completion_tokens": 1419,
+    "total_tokens": 6599,
+    "cost": 0.00920625,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00920625,
+      "upstream_inference_prompt_cost": 0.003885,
+      "upstream_inference_completions_cost": 0.00532125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 968,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_024_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "The candidate captures all process steps accurately and faithfully reflects the branching conditions and ordering. The only minor imperfection is omitting 'Mail Processing Unit' as an explicit role for the initial collection activity (left as null)."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Labels are concise, clear, and follow standard imperative verb-noun conventions. Sequence flows and gateways are structured logically with clean splits and joins."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution semantics perfectly match the text: sequential preparation, XOR decision for non-compliant mail terminating at rejection, and an AND split/join synchronizing the parallel actions of the Assistant Registry Manager and Cashier."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Process Flow**\n\nI'm currently working on evaluating the provided BPMN JSON against the source process text. My focus is on how accurately the JSON models the mail collection, sorting by Mail Clerks, and the subsequent handling of the mail.\n\n**Refining Role Assignments**\n\nI'm drilling into the specifics of role identification within the process. Specifically, I'm reconciling the identified roles (Mail Clerk, Registry, Assistant Registry Manager, Cashier) with the activities described, noting instances where roles might be implicitly assigned or marked as null in the source.\n\n**Verifying Process Logic**\n\nI'm now confirming the sequence of activities and the logic at gateways. The 'not compliant' and 'compliant' paths from G1, and the AND splits at G2, appear to align precisely with the described process flow. The synchronization at G3 is also correctly modeled.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_024_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"The candidate captures all process steps accurately and faithfully reflects the branching conditions and ordering. The only minor imperfection is omitting 'Mail Processing Unit' as an explicit role for the initial collection activity (left as null).\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Labels are concise, clear, and follow standard imperative verb-noun conventions. Sequence flows and gateways are structured logically with clean splits and joins.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution semantics perfectly match the text: sequential preparation, XOR decision for non-compliant mail terminating at rejection, and an AND split/join synchronizing the parallel actions of the Assistant Registry Manager and Cashier.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 15,
+      "num_gateways": 3,
+      "num_xor_gateways": 1,
+      "num_and_gateways": 2,
+      "num_loops": 0,
+      "num_sequence_flows": 21,
+      "num_end_events": 2,
+      "graph_density": 0.05,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 3.0,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

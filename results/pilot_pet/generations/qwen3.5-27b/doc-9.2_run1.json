@@ -1,0 +1,292 @@
+{
+  "process_id": "doc-9.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:18:52.194193+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469515-CaDYfK0HVPEmkntXKpHp",
+  "latency_ms": 16858.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 880,
+    "completion_tokens": 1703,
+    "total_tokens": 2583,
+    "cost": 0.0046566,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0046566,
+      "upstream_inference_prompt_cost": 0.0002288,
+      "upstream_inference_completions_cost": 0.0044278
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-9.2\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Customer Service Representative\",\n      \"evidence\": \"The Customer Service Representative sends a Mortgage offer to the customer\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Administration\",\n      \"evidence\": \"the case is moved to administration for completion\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Send Mortgage offer\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The Customer Service Representative sends a Mortgage offer to the customer\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Wait for reply\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"waits for a reply\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Update case details (Decline)\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the case details are updated\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Archive work\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the work is then archived\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Cancel case\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"prior to cancellation\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Move case to administration\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the case is moved to administration for completion\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Generate request message\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"a message is generated to the customer requesting outstanding documents\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Update case details (Timeout)\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the case details are updated\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Archive and cancel case (Timeout)\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"prior to archive and cancellation\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"If the customer calls or writes back declining the mortgage... If the customer sends back the completed offer documents... If all pre-requisite documents are not provided... If no answer is received\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"If the customer sends back the completed offer documents and attaches all prerequisite documents then... If all pre-requisite documents are not provided\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the customer sends back the completed offer documents... If all pre-requisite documents are not provided\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the customer calls or writes back declining the mortgage... If the customer sends back the completed offer documents... If no answer is received\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The Customer Service Representative sends a Mortgage offer to the customer\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"and waits for a reply\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"waits for a reply\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"customer declines\",\n      \"evidence\": \"If the customer calls or writes back declining the mortgage\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"G2\",\n      \"condition\": \"customer responds with documents\",\n      \"evidence\": \"If the customer sends back the completed offer documents\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A8\",\n      \"condition\": \"no answer after 2 weeks\",\n      \"evidence\": \"If no answer is received after 2 weeks\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"the case details are updated and the work is then archived\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"archived prior to cancellation\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"cancellation\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A6\",\n      \"condition\": \"all prerequisite documents attached\",\n      \"evidence\": \"attaches all prerequisite documents then the case is moved to administration\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A7\",\n      \"condition\": \"not all prerequisite documents provided\",\n      \"evidence\": \"If all pre-requisite documents are not provided\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"requesting outstanding documents\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"moved to administration for completion\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"completion\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"case details are updated prior to archive and cancellation\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"archive and cancellation\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"cancellation\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-9.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Customer Service Representative",
+        "evidence": "The Customer Service Representative sends a Mortgage offer to the customer"
+      },
+      {
+        "id": "R2",
+        "name": "Administration",
+        "evidence": "the case is moved to administration for completion"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Send Mortgage offer",
+        "role_id": "R1",
+        "evidence": "The Customer Service Representative sends a Mortgage offer to the customer"
+      },
+      {
+        "id": "A2",
+        "name": "Wait for reply",
+        "role_id": "R1",
+        "evidence": "waits for a reply"
+      },
+      {
+        "id": "A3",
+        "name": "Update case details (Decline)",
+        "role_id": "R1",
+        "evidence": "the case details are updated"
+      },
+      {
+        "id": "A4",
+        "name": "Archive work",
+        "role_id": "R1",
+        "evidence": "the work is then archived"
+      },
+      {
+        "id": "A5",
+        "name": "Cancel case",
+        "role_id": "R1",
+        "evidence": "prior to cancellation"
+      },
+      {
+        "id": "A6",
+        "name": "Move case to administration",
+        "role_id": "R2",
+        "evidence": "the case is moved to administration for completion"
+      },
+      {
+        "id": "A7",
+        "name": "Generate request message",
+        "role_id": "R1",
+        "evidence": "a message is generated to the customer requesting outstanding documents"
+      },
+      {
+        "id": "A8",
+        "name": "Update case details (Timeout)",
+        "role_id": "R1",
+        "evidence": "the case details are updated"
+      },
+      {
+        "id": "A9",
+        "name": "Archive and cancel case (Timeout)",
+        "role_id": "R1",
+        "evidence": "prior to archive and cancellation"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "If the customer calls or writes back declining the mortgage... If the customer sends back the completed offer documents... If all pre-requisite documents are not provided... If no answer is received"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "If the customer sends back the completed offer documents and attaches all prerequisite documents then... If all pre-requisite documents are not provided"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the customer sends back the completed offer documents... If all pre-requisite documents are not provided"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the customer calls or writes back declining the mortgage... If the customer sends back the completed offer documents... If no answer is received"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The Customer Service Representative sends a Mortgage offer to the customer"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "and waits for a reply"
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "waits for a reply"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "customer declines",
+        "evidence": "If the customer calls or writes back declining the mortgage"
+      },
+      {
+        "from": "G1",
+        "to": "G2",
+        "condition": "customer responds with documents",
+        "evidence": "If the customer sends back the completed offer documents"
+      },
+      {
+        "from": "G1",
+        "to": "A8",
+        "condition": "no answer after 2 weeks",
+        "evidence": "If no answer is received after 2 weeks"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "the case details are updated and the work is then archived"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "archived prior to cancellation"
+      },
+      {
+        "from": "A5",
+        "to": "G4",
+        "condition": null,
+        "evidence": "cancellation"
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": "all prerequisite documents attached",
+        "evidence": "attaches all prerequisite documents then the case is moved to administration"
+      },
+      {
+        "from": "G2",
+        "to": "A7",
+        "condition": "not all prerequisite documents provided",
+        "evidence": "If all pre-requisite documents are not provided"
+      },
+      {
+        "from": "A7",
+        "to": "G3",
+        "condition": null,
+        "evidence": "requesting outstanding documents"
+      },
+      {
+        "from": "A6",
+        "to": "G3",
+        "condition": null,
+        "evidence": "moved to administration for completion"
+      },
+      {
+        "from": "G3",
+        "to": "G4",
+        "condition": null,
+        "evidence": "completion"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "case details are updated prior to archive and cancellation"
+      },
+      {
+        "from": "A9",
+        "to": "G4",
+        "condition": null,
+        "evidence": "archive and cancellation"
+      },
+      {
+        "from": "G4",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "cancellation"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 9,
+    "num_gateways": 4,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 17,
+    "num_end_events": 1,
+    "graph_density": 0.081,
+    "avg_gateway_degree": 3.5,
+    "avg_activity_label_words": 3.33,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

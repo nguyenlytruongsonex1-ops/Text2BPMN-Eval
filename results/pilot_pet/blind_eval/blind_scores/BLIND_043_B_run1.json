@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_043_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:49.541120+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 8404.7,
+  "usage": {
+    "prompt_tokens": 3191,
+    "completion_tokens": 976,
+    "total_tokens": 4167,
+    "cost": 0.00605325,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00605325,
+      "upstream_inference_prompt_cost": 0.00239325,
+      "upstream_inference_completions_cost": 0.00366
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 552,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_043_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "All required activities, roles, and temporal sequences are faithfully captured. Closely coupled intra-role actions (such as checking dates and suggesting modifications) are cleanly consolidated without any loss of business meaning."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity and role labels are concise, natural, and follow standard imperative/action-oriented business process naming conventions."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The process is strictly sequential across multiple organizational roles, perfectly mirroring the execution flow described in the text from start to finish."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": false,
+        "score": null
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating Process Models**\n\nI'm currently working on assessing the provided anonymized BPMN JSON IR. My focus is on how well it aligns with the source text and the reference annotations, ensuring accuracy in the process representation.\n\n**Refining Activity Mappings**\n\nI'm currently refining the mapping of reference annotation activities to my candidate IR's activities. Specifically, I'm merging \"checks and suggests\" into A3, \"rechecks and looks for\" into A4, and \"check and advise\" into A6, aiming for a more granular representation.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_043_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"All required activities, roles, and temporal sequences are faithfully captured. Closely coupled intra-role actions (such as checking dates and suggesting modifications) are cleanly consolidated without any loss of business meaning.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity and role labels are concise, natural, and follow standard imperative/action-oriented business process naming conventions.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The process is strictly sequential across multiple organizational roles, perfectly mirroring the execution flow described in the text from start to finish.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 6,
+      "num_gateways": 0,
+      "num_xor_gateways": 0,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 7,
+      "num_end_events": 1,
+      "graph_density": 0.125,
+      "avg_gateway_degree": 0.0,
+      "avg_activity_label_words": 4.67,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

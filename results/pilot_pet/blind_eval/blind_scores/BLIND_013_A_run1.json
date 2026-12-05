@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_013_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:20:40.612547+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10701.3,
+  "usage": {
+    "prompt_tokens": 3931,
+    "completion_tokens": 1432,
+    "total_tokens": 5363,
+    "cost": 0.00831825,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00831825,
+      "upstream_inference_prompt_cost": 0.00294825,
+      "upstream_inference_completions_cost": 0.00537
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 793,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_013_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 2,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 3,
+      "rationale": "The candidate collapsed an explicit XOR decision between two distinct alternative activities ('The MPOO announces self dismounting to the MPON' vs. 'the MPOO shall notify the MPON about no self-dismounting') into a single combined activity label (A2), omitting the XOR gateway structure."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity and role labels are concise, legible, and directly follow the text narrative."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "Execution behavior is modeled as strictly linear because the XOR branching construct between the two alternative MPOO notification events was omitted."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "A2",
+        "text_evidence": "The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO.",
+        "explanation": "The text specifies two mutually exclusive alternative actions joined by 'or', but the model collapsed them into a single linear task without an XOR gateway split/join."
+      }
+    ],
+    "uncertain_cases": [
+      {
+        "ir_location": "A3",
+        "text_evidence": "The MPON or the MPOO perform the final reading.",
+        "reason": "The text allows either MPON or MPOO to perform the task; leaving role_id as null or modeling as an inclusive performer is ambiguous in standard single-role BPMN attribute assignments."
+      }
+    ]
+  },
+  "judge_reasoning": "**Modeling Process Doc-10.4**\n\nI'm currently modeling process doc-10.4, focusing on how the MPON interacts with the MPOO regarding equipment changes and self-dismount notifications.\n\n**Refining Interaction Logic**\n\nI'm refining the logic for equipment changes and self-dismount notifications in process doc-10.4. Specifically, I'm examining the XOR split/join merging in the candidate IR, considering if the consolidation of \"announce self dismounting\" and \"notify no self-dismounting\" into a single activity constitutes a critical semantic or behavioral error.\n\n**Evaluating Model Semantics**\n\nI'm delving into the semantic evaluation of the XOR split and merge logic in process doc-10.4. The consolidation of distinct alternative actions, like \"announce self dismounting\" versus \"notify no self-dismounting,\" into a single linear step appears to be a critical issue, potentially eliminating essential branching.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_013_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 3,\n    \"rationale\": \"The candidate collapsed an explicit XOR decision between two distinct alternative activities ('The MPOO announces self dismounting to the MPON' vs. 'the MPOO shall notify the MPON about no self-dismounting') into a single combined activity label (A2), omitting the XOR gateway structure.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity and role labels are concise, legible, and directly follow the text narrative.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"Execution behavior is modeled as strictly linear because the XOR branching construct between the two alternative MPOO notification events was omitted.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"A2\",\n      \"text_evidence\": \"The MPOO announces self dismounting to the MPON or the MPOO shall notify the MPON about no self-dismounting of the MPOO.\",\n      \"explanation\": \"The text specifies two mutually exclusive alternative actions joined by 'or', but the model collapsed them into a single linear task without an XOR gateway split/join.\"\n    }\n  ],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"A3\",\n      \"text_evidence\": \"The MPON or the MPOO perform the final reading.\",\n      \"reason\": \"The text allows either MPON or MPOO to perform the task; leaving role_id as null or modeling as an inclusive performer is ambiguous in standard single-role BPMN attribute assignments.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 9,
+      "num_gateways": 0,
+      "num_xor_gateways": 0,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 10,
+      "num_end_events": 1,
+      "graph_density": 0.0909,
+      "avg_gateway_degree": 0.0,
+      "avg_activity_label_words": 5.11,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

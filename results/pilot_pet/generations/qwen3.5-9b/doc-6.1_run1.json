@@ -1,0 +1,456 @@
+{
+  "process_id": "doc-6.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:23.521167+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469356-HgWzvTVCisPbzQEAS7bd",
+  "latency_ms": 27104.1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1264,
+    "completion_tokens": 3174,
+    "total_tokens": 4438,
+    "cost": 0.0009199,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 576,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0009199,
+      "upstream_inference_prompt_cost": 0.0001264,
+      "upstream_inference_completions_cost": 0.0007935
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-6.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Secretariat\",\n      \"evidence\": \"received by the Secretariat in the central inbox\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"accounting employee\",\n      \"evidence\": \"forwarded after a short visual inspection to an accounting employee\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"first cost center manager\",\n      \"evidence\": \"sent to the first cost center manager to the list\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"next cost center manager\",\n      \"evidence\": \"passed on to the next cost center manager\"\n    },\n    {\n      \"id\": \"R5\",\n      \"name\": \"commercial manager\",\n      \"evidence\": \"forwards the copy of the invoice to the commercial manager\"\n    },\n    {\n      \"id\": \"R6\",\n      \"name\": \"Board\",\n      \"evidence\": \"If the bill amount exceeds EUR 20, the Board wants to check it again\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Receive invoices\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"ACME AG receives invoices on paper or fax\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Forward to accounting\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"forwarded after a short visual inspection to an accounting employee\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Identify suppliers and create instance\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"she identifies the charging suppliers and creates a new instance (invoice)\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Check items and note cost centers\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"She then checks the invoice items and notes the corresponding cost center\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Send to first manager\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The docket and the copy of the invoice go to the internal mail together and are sent to the first cost center manager\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Review content for accuracy\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"He reviews the content for accuracy after receiving the copy of the invoice\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Mark as accurate (AP)\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"he notes his code one on the docket (`` accurate position - AP ``)\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Reject with note\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the cost center manager rejects the AP with a note and explanatory statement on the docket\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Clarify with vendor\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"she will proceede with the clarification with the vendor\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Consult managers\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"if necessary, she consults the cost center managers by telephone or e-mail again\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Resolve inconsistencies\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"When all inconsistencies are resolved\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Send back to managers\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the copy of the invoice is sent to the cost center managers again\"\n    },\n    {\n      \"id\": \"A13\",\n      \"name\": \"Forward to commercial manager\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the accounting employee forwards the copy of the invoice to the commercial manager\"\n    },\n    {\n      \"id\": \"A14\",\n      \"name\": \"Commercial audit\",\n      \"role_id\": \"R5\",\n      \"evidence\": \"He makes the commercial audit and issues the approval for payment\"\n    },\n    {\n      \"id\": \"A15\",\n      \"name\": \"Board review\",\n      \"role_id\": \"R6\",\n      \"evidence\": \"the Board wants to check it again (4 - eyes-principle)\"\n    },\n    {\n      \"id\": \"A16\",\n      \"name\": \"Move back to accounting\",\n      \"role_id\": \"R5\",\n      \"evidence\": \"The copy of the invoice including the docket moves back to the accounting employee\"\n    },\n    {\n      \"id\": \"A17\",\n      \"name\": \"Resolve complaint\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"it will be resolved by the accounting employee with the supplier\"\n    },\n    {\n      \"id\": \"A18\",\n      \"name\": \"Give payment instructions\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the accounting employee gives payment instructions\"\n    },\n    {\n      \"id\": \"A19\",\n      \"name\": \"Close instance\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"and closes the instance in `` ACME financial accounting ``\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"inconsistencies exist\",\n      \"evidence\": \"However, if inconsistencies exist\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"all items are marked correct\",\n      \"evidence\": \"or if all items are marked correct\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"bill amount exceeds EUR 20\",\n      \"evidence\": \"If the bill amount exceeds EUR 20\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"complaint exists\",\n      \"evidence\": \"Should there be a complaint during the commercial audit\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"A6\",\n      \"exit_condition\": \"all positions are marked as completely accurate\",\n      \"body\": [\"A7\", \"A8\"],\n      \"evidence\": \"Therefore, the copy of invoice and the docket gradually move through the hands of all cost center managers until all positions are marked as completely accurate\"\n    },\n    {\n      \"id\": \"L2\",\n      \"entry\": \"A14\",\n      \"exit_condition\": \"commercial audit is successfully completed\",\n      \"body\": [\"A15\", \"A16\", \"A17\"],\n      \"evidence\": \"After the commercial audit is successfully completed\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"As a basic principle, ACME AG receives invoices on paper or fax\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"These are received by the Secretariat in the central inbox and forwarded after a short visual inspection to an accounting employee\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"In `` ACME Financial Accounting ``, a software specially developed for the ACME AG, she identifies the charging suppliers and creates a new instance (invoice)\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"She then checks the invoice items and notes the corresponding cost center at the ACME AG\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"The docket and the copy of the invoice go to the internal mail together and are sent to the first cost center manager to the list\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"He reviews the content for accuracy after receiving the copy of the invoice\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"However, if inconsistencies exist\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A8\",\n      \"condition\": \"inconsistencies exist\",\n      \"evidence\": \"the cost center manager rejects the AP with a note and explanatory statement on the docket\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"Based on the statements of the cost center managers, she will proceede with the clarification with the vendor\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"but, if necessary, she consults the cost center managers by telephone or e-mail again\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"A11\",\n      \"condition\": null,\n      \"evidence\": \"When all inconsistencies are resolved\"\n    },\n    {\n      \"from\": \"A11\",\n      \"to\": \"A12\",\n      \"condition\": null,\n      \"evidence\": \"the copy of the invoice is sent to the cost center managers again\"\n    },\n    {\n      \"from\": \"A12\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"the process continues\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"G2\",\n      \"condition\": \"all items are marked correct\",\n      \"evidence\": \"or if all items are marked correct\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A13\",\n      \"condition\": null,\n      \"evidence\": \"After all invoice items are AP, the accounting employee forwards the copy of the invoice to the commercial manager\"\n    },\n    {\n      \"from\": \"A13\",\n      \"to\": \"A14\",\n      \"condition\": null,\n      \"evidence\": \"He makes the commercial audit and issues the approval for payment\"\n    },\n    {\n      \"from\": \"A14\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"If the bill amount exceeds EUR 20, the Board wants to check it again\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A15\",\n      \"condition\": \"bill amount exceeds EUR 20\",\n      \"evidence\": \"the Board wants to check it again (4 - eyes-principle)\"\n    },\n    {\n      \"from\": \"A15\",\n      \"to\": \"A16\",\n      \"condition\": null,\n      \"evidence\": \"The copy of the invoice including the docket moves back to the accounting employee in the appropriate signature file\"\n    },\n    {\n      \"from\": \"A16\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"Should there be a complaint during the commercial audit\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A17\",\n      \"condition\": \"complaint exists\",\n      \"evidence\": \"it will be resolved by the accounting employee with the supplier\"\n    },\n    {\n      \"from\": \"A17\",\n      \"to\": \"A14\",\n      \"condition\": null,\n      \"evidence\": \"After the commercial audit is successfully completed\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A18\",\n      \"condition\": \"no complaint\",\n      \"evidence\": \"After the commercial audit is successfully completed\"\n    },\n    {\n      \"from\": \"A18\",\n      \"to\": \"A19\",\n      \"condition\": null,\n      \"evidence\": \"the accounting employee gives payment instructions and closes the instance\"\n    },\n    {\n      \"from\": \"A19\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"closes the instance in `` ACME financial accounting ``\"\n    }\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-6.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Secretariat",
+        "evidence": "received by the Secretariat in the central inbox"
+      },
+      {
+        "id": "R2",
+        "name": "accounting employee",
+        "evidence": "forwarded after a short visual inspection to an accounting employee"
+      },
+      {
+        "id": "R3",
+        "name": "first cost center manager",
+        "evidence": "sent to the first cost center manager to the list"
+      },
+      {
+        "id": "R4",
+        "name": "next cost center manager",
+        "evidence": "passed on to the next cost center manager"
+      },
+      {
+        "id": "R5",
+        "name": "commercial manager",
+        "evidence": "forwards the copy of the invoice to the commercial manager"
+      },
+      {
+        "id": "R6",
+        "name": "Board",
+        "evidence": "If the bill amount exceeds EUR 20, the Board wants to check it again"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Receive invoices",
+        "role_id": "R1",
+        "evidence": "ACME AG receives invoices on paper or fax"
+      },
+      {
+        "id": "A2",
+        "name": "Forward to accounting",
+        "role_id": "R1",
+        "evidence": "forwarded after a short visual inspection to an accounting employee"
+      },
+      {
+        "id": "A3",
+        "name": "Identify suppliers and create instance",
+        "role_id": "R2",
+        "evidence": "she identifies the charging suppliers and creates a new instance (invoice)"
+      },
+      {
+        "id": "A4",
+        "name": "Check items and note cost centers",
+        "role_id": "R2",
+        "evidence": "She then checks the invoice items and notes the corresponding cost center"
+      },
+      {
+        "id": "A5",
+        "name": "Send to first manager",
+        "role_id": "R2",
+        "evidence": "The docket and the copy of the invoice go to the internal mail together and are sent to the first cost center manager"
+      },
+      {
+        "id": "A6",
+        "name": "Review content for accuracy",
+        "role_id": "R3",
+        "evidence": "He reviews the content for accuracy after receiving the copy of the invoice"
+      },
+      {
+        "id": "A7",
+        "name": "Mark as accurate (AP)",
+        "role_id": "R3",
+        "evidence": "he notes his code one on the docket (`` accurate position - AP ``)"
+      },
+      {
+        "id": "A8",
+        "name": "Reject with note",
+        "role_id": "R3",
+        "evidence": "the cost center manager rejects the AP with a note and explanatory statement on the docket"
+      },
+      {
+        "id": "A9",
+        "name": "Clarify with vendor",
+        "role_id": "R2",
+        "evidence": "she will proceede with the clarification with the vendor"
+      },
+      {
+        "id": "A10",
+        "name": "Consult managers",
+        "role_id": "R2",
+        "evidence": "if necessary, she consults the cost center managers by telephone or e-mail again"
+      },
+      {
+        "id": "A11",
+        "name": "Resolve inconsistencies",
+        "role_id": "R2",
+        "evidence": "When all inconsistencies are resolved"
+      },
+      {
+        "id": "A12",
+        "name": "Send back to managers",
+        "role_id": "R2",
+        "evidence": "the copy of the invoice is sent to the cost center managers again"
+      },
+      {
+        "id": "A13",
+        "name": "Forward to commercial manager",
+        "role_id": "R2",
+        "evidence": "the accounting employee forwards the copy of the invoice to the commercial manager"
+      },
+      {
+        "id": "A14",
+        "name": "Commercial audit",
+        "role_id": "R5",
+        "evidence": "He makes the commercial audit and issues the approval for payment"
+      },
+      {
+        "id": "A15",
+        "name": "Board review",
+        "role_id": "R6",
+        "evidence": "the Board wants to check it again (4 - eyes-principle)"
+      },
+      {
+        "id": "A16",
+        "name": "Move back to accounting",
+        "role_id": "R5",
+        "evidence": "The copy of the invoice including the docket moves back to the accounting employee"
+      },
+      {
+        "id": "A17",
+        "name": "Resolve complaint",
+        "role_id": "R2",
+        "evidence": "it will be resolved by the accounting employee with the supplier"
+      },
+      {
+        "id": "A18",
+        "name": "Give payment instructions",
+        "role_id": "R2",
+        "evidence": "the accounting employee gives payment instructions"
+      },
+      {
+        "id": "A19",
+        "name": "Close instance",
+        "role_id": "R2",
+        "evidence": "and closes the instance in `` ACME financial accounting ``"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "inconsistencies exist",
+        "evidence": "However, if inconsistencies exist"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": "all items are marked correct",
+        "evidence": "or if all items are marked correct"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "bill amount exceeds EUR 20",
+        "evidence": "If the bill amount exceeds EUR 20"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": "complaint exists",
+        "evidence": "Should there be a complaint during the commercial audit"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "A6",
+        "exit_condition": "all positions are marked as completely accurate",
+        "body": [
+          "A7",
+          "A8"
+        ],
+        "evidence": "Therefore, the copy of invoice and the docket gradually move through the hands of all cost center managers until all positions are marked as completely accurate"
+      },
+      {
+        "id": "L2",
+        "entry": "A14",
+        "exit_condition": "commercial audit is successfully completed",
+        "body": [
+          "A15",
+          "A16",
+          "A17"
+        ],
+        "evidence": "After the commercial audit is successfully completed"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "As a basic principle, ACME AG receives invoices on paper or fax"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "These are received by the Secretariat in the central inbox and forwarded after a short visual inspection to an accounting employee"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "In `` ACME Financial Accounting ``, a software specially developed for the ACME AG, she identifies the charging suppliers and creates a new instance (invoice)"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "She then checks the invoice items and notes the corresponding cost center at the ACME AG"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "The docket and the copy of the invoice go to the internal mail together and are sent to the first cost center manager to the list"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "He reviews the content for accuracy after receiving the copy of the invoice"
+      },
+      {
+        "from": "A6",
+        "to": "G1",
+        "condition": null,
+        "evidence": "However, if inconsistencies exist"
+      },
+      {
+        "from": "G1",
+        "to": "A8",
+        "condition": "inconsistencies exist",
+        "evidence": "the cost center manager rejects the AP with a note and explanatory statement on the docket"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "Based on the statements of the cost center managers, she will proceede with the clarification with the vendor"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "but, if necessary, she consults the cost center managers by telephone or e-mail again"
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "condition": null,
+        "evidence": "When all inconsistencies are resolved"
+      },
+      {
+        "from": "A11",
+        "to": "A12",
+        "condition": null,
+        "evidence": "the copy of the invoice is sent to the cost center managers again"
+      },
+      {
+        "from": "A12",
+        "to": "A6",
+        "condition": null,
+        "evidence": "the process continues"
+      },
+      {
+        "from": "G1",
+        "to": "G2",
+        "condition": "all items are marked correct",
+        "evidence": "or if all items are marked correct"
+      },
+      {
+        "from": "G2",
+        "to": "A13",
+        "condition": null,
+        "evidence": "After all invoice items are AP, the accounting employee forwards the copy of the invoice to the commercial manager"
+      },
+      {
+        "from": "A13",
+        "to": "A14",
+        "condition": null,
+        "evidence": "He makes the commercial audit and issues the approval for payment"
+      },
+      {
+        "from": "A14",
+        "to": "G3",
+        "condition": null,
+        "evidence": "If the bill amount exceeds EUR 20, the Board wants to check it again"
+      },
+      {
+        "from": "G3",
+        "to": "A15",
+        "condition": "bill amount exceeds EUR 20",
+        "evidence": "the Board wants to check it again (4 - eyes-principle)"
+      },
+      {
+        "from": "A15",
+        "to": "A16",
+        "condition": null,
+        "evidence": "The copy of the invoice including the docket moves back to the accounting employee in the appropriate signature file"
+      },
+      {
+        "from": "A16",
+        "to": "G4",
+        "condition": null,
+        "evidence": "Should there be a complaint during the commercial audit"
+      },
+      {
+        "from": "G4",
+        "to": "A17",
+        "condition": "complaint exists",
+        "evidence": "it will be resolved by the accounting employee with the supplier"
+      },
+      {
+        "from": "A17",
+        "to": "A14",
+        "condition": null,
+        "evidence": "After the commercial audit is successfully completed"
+      },
+      {
+        "from": "G4",
+        "to": "A18",
+        "condition": "no complaint",
+        "evidence": "After the commercial audit is successfully completed"
+      },
+      {
+        "from": "A18",
+        "to": "A19",
+        "condition": null,
+        "evidence": "the accounting employee gives payment instructions and closes the instance"
+      },
+      {
+        "from": "A19",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "closes the instance in `` ACME financial accounting ``"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A7"
+    ],
+    "unreachable_from_start": [
+      "A7"
+    ],
+    "cannot_reach_end": [
+      "A7"
+    ],
+    "gateway_degree_warnings": [
+      "Join gateway G2 has in_degree=1 (<2)",
+      "Split gateway G3 has out_degree=1 (<2)",
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['A7']",
+      "Unreachable from START: ['A7']",
+      "Cannot reach any end_event: ['A7']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 6,
+    "num_activities": 19,
+    "num_gateways": 4,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 0,
+    "num_loops": 2,
+    "num_sequence_flows": 25,
+    "num_end_events": 1,
+    "graph_density": 0.0417,
+    "avg_gateway_degree": 2.5,
+    "avg_activity_label_words": 3.21,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

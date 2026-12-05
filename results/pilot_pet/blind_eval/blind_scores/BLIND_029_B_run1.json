@@ -1,0 +1,137 @@
+{
+  "blind_sample_id": "BLIND_029_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:49.823652+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 7904.2,
+  "usage": {
+    "prompt_tokens": 3841,
+    "completion_tokens": 1041,
+    "total_tokens": 4882,
+    "cost": 0.0067845,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0067845,
+      "upstream_inference_prompt_cost": 0.00288075,
+      "upstream_inference_completions_cost": 0.00390375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 381,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_029_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 4,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 4,
+      "overall": 4,
+      "rationale": "All core activities are accurately captured from the source text. The conditions match the text requirements well. However, cascading splits with G3 having an out-degree of 1 without an explicit default branch, and configuring the join gateway as an AND gateway instead of an XOR join, causes semantic and behavioral issues."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity names and flow labels are clear, concise, and easy to follow. The cascading XOR split pattern is understandable, though G3 having only one outgoing flow degrades graph structure readability."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Major behavioral deadlock: Gateway G4 is defined as an AND join ('type': 'AND', 'role': 'join') merging the mutually exclusive outcomes of A3, A4, and A5. Because only one of these branches can ever execute, an AND join will wait indefinitely for tokens from the other two branches, resulting in process deadlock before reaching A6."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE4",
+        "ir_location": "G4",
+        "text_evidence": "If the loan is small and the customer is low risk, the loan is approved. If the customer is high risk, the loan is denied. If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service.",
+        "explanation": "G4 is defined as an AND join merging mutually exclusive decision paths (Approve, Deny, Send to Approver). This introduces an AND parallel synchronization where none exists in the text, causing the process to deadlock."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Modeling Loan Approval Process**\n\nI'm currently modeling a loan approval process. My focus has been on defining the core activities, from receiving a request and assessing risk to approving or denying the loan. I'm also incorporating a gateway for conditional branching.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_029_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 4,\n    \"rationale\": \"All core activities are accurately captured from the source text. The conditions match the text requirements well. However, cascading splits with G3 having an out-degree of 1 without an explicit default branch, and configuring the join gateway as an AND gateway instead of an XOR join, causes semantic and behavioral issues.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity names and flow labels are clear, concise, and easy to follow. The cascading XOR split pattern is understandable, though G3 having only one outgoing flow degrades graph structure readability.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Major behavioral deadlock: Gateway G4 is defined as an AND join ('type': 'AND', 'role': 'join') merging the mutually exclusive outcomes of A3, A4, and A5. Because only one of these branches can ever execute, an AND join will wait indefinitely for tokens from the other two branches, resulting in process deadlock before reaching A6.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"G4\",\n      \"text_evidence\": \"If the loan is small and the customer is low risk, the loan is approved. If the customer is high risk, the loan is denied. If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service.\",\n      \"explanation\": \"G4 is defined as an AND join merging mutually exclusive decision paths (Approve, Deny, Send to Approver). This introduces an AND parallel synchronization where none exists in the text, causing the process to deadlock.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [
+        "Split gateway G3 has out_degree=1 (<2)"
+      ],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 6,
+      "num_gateways": 4,
+      "num_xor_gateways": 3,
+      "num_and_gateways": 1,
+      "num_loops": 0,
+      "num_sequence_flows": 13,
+      "num_end_events": 1,
+      "graph_density": 0.0985,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 2.33,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

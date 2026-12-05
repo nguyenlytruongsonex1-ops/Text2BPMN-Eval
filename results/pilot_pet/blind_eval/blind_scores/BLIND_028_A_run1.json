@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_028_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:55.825486+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 19374.1,
+  "usage": {
+    "prompt_tokens": 9358,
+    "completion_tokens": 2466,
+    "total_tokens": 11824,
+    "cost": 0.016266,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.016266,
+      "upstream_inference_prompt_cost": 0.0070185,
+      "upstream_inference_completions_cost": 0.0092475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1661,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_028_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 2,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 2,
+      "overall": 3,
+      "rationale": "Activity extraction and role assignments are comprehensive and closely track the narrative. However, the semantic dependencies between requesting medical files, the first intaker's meeting, and the second intaker's meeting are fundamentally distorted: the condition 'medical file required' is modeled as choosing between the first intaker vs the second intaker."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity names are concise, intuitive, and properly adhere to verb-noun conventions. Sequence flows and role associations are readable."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "The model attempts to join the two intaker paths with an AND-join (G2), but initiates them from A18 using mutually exclusive conditional flows ('Medical file required' vs 'Medical file NOT required'). This leads to an execution deadlock at G2 and prevents both intakers from performing their required meetings."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE4",
+        "ir_location": "sequence_flows",
+        "text_evidence": "The first intaker plans a meeting with the patient as soon as this is possible... The second intaker plans the first meeting only after the medical information of the physician if required has been received... As soon as the meetings of the first and second intaker with the patient have taken place...",
+        "explanation": "Both the first and second intakers must independently carry out their meetings before joining at G2. Instead of an AND-split, the candidate splits out of A18 using conditional flows ('Medical file required' vs 'Medical file NOT required'), sending one branch to the first intaker and the other to the second intaker, deadlocking the downstream AND-join G2."
+      },
+      {
+        "code": "CE2",
+        "ir_location": "sequence_flows",
+        "text_evidence": "As soon as this copy is received, the secretarial office will inform the second intaker and add the copy to the patient file. The first intaker plans a meeting with the patient as soon as this is possible.",
+        "explanation": "The flow directly links A21 ('Inform Second Intaker') to A22 ('Plan First Meeting (First Intaker)'), erroneously making the first intaker's meeting dependent on receiving the medical file and informing the second intaker."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing IR Structure**\n\nI'm dissecting the candidate JSON IR for workflow doc-4.1, examining activities A1 through A32. My current focus is tracing the flow, particularly the branching paths originating from A18, to ensure a comprehensive understanding of the process.\n\n**Untangling Process Logic**\n\nI'm re-evaluating the workflow's branching and joining points. It appears an assumption about the AND-join at G2 was incorrect; both branches A19 and A26 are intended to execute, even when the medical file isn't needed. The initial intaker's meeting is not conditional.\n\n**Clarifying Intaker Logic**\n\nI've identified a critical flaw: both the first and second intakers are meant to meet the patient, not be mutually exclusive based on the medical file. The model mistakenly conflated conditional XOR splits with parallel activities, leading to a potential AND-join deadlock. This needs immediate correction to reflect the parallel nature of their patient interactions.\n\n**Revising Activity Sequencing**\n\nI'm refining the sequence of events, specifically concerning the intakers' meetings. It seems the medical file request logic was misplaced, incorrectly positioned before the first intaker's activity. The correct placement is after the first intaker and before the second, and both intakers are indeed meant to meet the patient.\n\n**Correcting Flow Logic**\n\nI've identified and am now correcting a significant logic error concerning activity sequencing and branching. The assumption that the first intaker's meeting was conditional was incorrect, as was the placement of the medical file request. Both intakers are meant to meet the patient, necessitating a revision in the workflow's parallel execution paths.\n\n**Modifying Branching Conditions**\n\nI'm adjusting the branching logic derived from activity A18. The prior interpretation incorrectly assumed mutual exclusivity between the first and second intaker streams based on the medical file. Both intakers are now understood to meet the patient independently, requiring parallel execution rather than a conditional split.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_028_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 3,\n    \"rationale\": \"Activity extraction and role assignments are comprehensive and closely track the narrative. However, the semantic dependencies between requesting medical files, the first intaker's meeting, and the second intaker's meeting are fundamentally distorted: the condition 'medical file required' is modeled as choosing between the first intaker vs the second intaker.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity names are concise, intuitive, and properly adhere to verb-noun conventions. Sequence flows and role associations are readable.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"The model attempts to join the two intaker paths with an AND-join (G2), but initiates them from A18 using mutually exclusive conditional flows ('Medical file required' vs 'Medical file NOT required'). This leads to an execution deadlock at G2 and prevents both intakers from performing their required meetings.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"sequence_flows\",\n      \"text_evidence\": \"The first intaker plans a meeting with the patient as soon as this is possible... The second intaker plans the first meeting only after the medical information of the physician if required has been received... As soon as the meetings of the first and second intaker with the patient have taken place...\",\n      \"explanation\": \"Both the first and second intakers must independently carry out their meetings before joining at G2. Instead of an AND-split, the candidate splits out of A18 using conditional flows ('Medical file required' vs 'Medical file NOT required'), sending one branch to the first intaker and the other to the second intaker, deadlocking the downstream AND-join G2.\"\n    },\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"sequence_flows\",\n      \"text_evidence\": \"As soon as this copy is received, the secretarial office will inform the second intaker and add the copy to the patient file. The first intaker plans a meeting with the patient as soon as this is possible.\",\n      \"explanation\": \"The flow directly links A21 ('Inform Second Intaker') to A22 ('Plan First Meeting (First Intaker)'), erroneously making the first intaker's meeting dependent on receiving the medical file and informing the second intaker.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 7,
+      "num_activities": 32,
+      "num_gateways": 2,
+      "num_xor_gateways": 1,
+      "num_and_gateways": 1,
+      "num_loops": 0,
+      "num_sequence_flows": 37,
+      "num_end_events": 1,
+      "graph_density": 0.0294,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 3.66,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "process_id": "doc-5.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:17:39.788486+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469442-HIugr71i8FCrLnYyfB6B",
+  "latency_ms": 17393.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 873,
+    "completion_tokens": 1230,
+    "total_tokens": 2103,
+    "cost": 0.00342498,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00342498,
+      "upstream_inference_prompt_cost": 0.00022698,
+      "upstream_inference_completions_cost": 0.003198
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-5.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Risk Assessment Web Service\",\n      \"evidence\": \"The risk assessment Web service is invoked to assess the request.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Approver Web Service\",\n      \"evidence\": \"the request is sent to the approver Web service.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Receive customer loan request\",\n      \"role_id\": null,\n      \"evidence\": \"The loan approval process starts by receiving a customer request for a loan amount.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Assess loan request\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The risk assessment Web service is invoked to assess the request.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Approve loan\",\n      \"role_id\": null,\n      \"evidence\": \"the loan is approved.\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Deny loan\",\n      \"role_id\": null,\n      \"evidence\": \"the loan is denied.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Review loan request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the request is sent to the approver Web service.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Provide feedback to customer\",\n      \"role_id\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"If the loan is small and the customer is low risk... If the customer is high risk... If the customer needs further review or the loan amount is for $10,000 or more\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The loan approval process starts by receiving a customer request for a loan amount.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The risk assessment Web service is invoked to assess the request.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"If the loan is small and the customer is low risk, the loan is approved.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"loan is small and customer is low risk\",\n      \"evidence\": \"If the loan is small and the customer is low risk, the loan is approved.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"customer is high risk\",\n      \"evidence\": \"If the customer is high risk, the loan is denied.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A5\",\n      \"condition\": \"needs further review or loan amount >= $10,000\",\n      \"evidence\": \"If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service.\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The customer receives feedback from the assessor or approver.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-5.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Risk Assessment Web Service",
+        "evidence": "The risk assessment Web service is invoked to assess the request."
+      },
+      {
+        "id": "R2",
+        "name": "Approver Web Service",
+        "evidence": "the request is sent to the approver Web service."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Receive customer loan request",
+        "role_id": null,
+        "evidence": "The loan approval process starts by receiving a customer request for a loan amount."
+      },
+      {
+        "id": "A2",
+        "name": "Assess loan request",
+        "role_id": "R1",
+        "evidence": "The risk assessment Web service is invoked to assess the request."
+      },
+      {
+        "id": "A3",
+        "name": "Approve loan",
+        "role_id": null,
+        "evidence": "the loan is approved."
+      },
+      {
+        "id": "A4",
+        "name": "Deny loan",
+        "role_id": null,
+        "evidence": "the loan is denied."
+      },
+      {
+        "id": "A5",
+        "name": "Review loan request",
+        "role_id": "R2",
+        "evidence": "the request is sent to the approver Web service."
+      },
+      {
+        "id": "A6",
+        "name": "Provide feedback to customer",
+        "role_id": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "If the loan is small and the customer is low risk... If the customer is high risk... If the customer needs further review or the loan amount is for $10,000 or more"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The loan approval process starts by receiving a customer request for a loan amount."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The risk assessment Web service is invoked to assess the request."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "If the loan is small and the customer is low risk, the loan is approved."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "loan is small and customer is low risk",
+        "evidence": "If the loan is small and the customer is low risk, the loan is approved."
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "customer is high risk",
+        "evidence": "If the customer is high risk, the loan is denied."
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "needs further review or loan amount >= $10,000",
+        "evidence": "If the customer needs further review or the loan amount is for $10,000 or more, the request is sent to the approver Web service."
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      },
+      {
+        "from": "A5",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      },
+      {
+        "from": "A6",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The customer receives feedback from the assessor or approver."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 6,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 11,
+    "num_end_events": 1,
+    "graph_density": 0.1222,
+    "avg_gateway_degree": 4.0,
+    "avg_activity_label_words": 3.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

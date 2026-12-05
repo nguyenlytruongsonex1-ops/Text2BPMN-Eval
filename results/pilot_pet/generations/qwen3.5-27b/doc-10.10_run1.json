@@ -1,0 +1,284 @@
+{
+  "process_id": "doc-10.10",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:20:40.200547+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796465986-Hso0fi0FRUiZJ6dkQwoB",
+  "latency_ms": 53506.9,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 900,
+    "completion_tokens": 1767,
+    "total_tokens": 2667,
+    "cost": 0.00293202,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00293202,
+      "upstream_inference_prompt_cost": 0.0001755,
+      "upstream_inference_completions_cost": 0.00275652
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.10\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"MPO\",\n      \"evidence\": \"The MPO shall examine the failure.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Fault detector\",\n      \"evidence\": \"The fault detector reports a failure\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"GO\",\n      \"evidence\": \"he informes the GO\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"MSP\",\n      \"evidence\": \"and the MSP\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Report failure or suspect fault\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Examine failure\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO shall examine the failure.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Reject failure\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO rejects the failure of the fault detector\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Confirm failure\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the MPO confirms the failure of the fault detector\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Inform GO and MSP\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"he informes the GO and the MSP\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Fix fault at measuring device\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO fixes the fault at the measuring device.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Share repair results with fault detector\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO shares the results of the repairs carried out with the fault detector.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Inform GO about resolution\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference.\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Inform MSP about resolution\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPO will inform the MSP about the resolution of the interference.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"The MPO rejects the failure of the fault detector or the MPO confirms the failure of the fault detector.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference.\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The MPO shall examine the failure.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The MPO rejects the failure of the fault detector or the MPO confirms the failure of the fault detector.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"rejects\",\n      \"evidence\": \"The MPO rejects the failure of the fault detector\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"confirms\",\n      \"evidence\": \"the MPO confirms the failure of the fault detector\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The MPO rejects the failure of the fault detector\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"If the MPO confirms the failure of the fault detector, he informes the GO and the MSP.\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"The MPO fixes the fault at the measuring device.\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"The MPO shares the results of the repairs carried out with the fault detector.\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the MSP about the resolution of the interference.\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference.\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the MSP about the resolution of the interference.\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.10",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MPO",
+        "evidence": "The MPO shall examine the failure."
+      },
+      {
+        "id": "R2",
+        "name": "Fault detector",
+        "evidence": "The fault detector reports a failure"
+      },
+      {
+        "id": "R3",
+        "name": "GO",
+        "evidence": "he informes the GO"
+      },
+      {
+        "id": "R4",
+        "name": "MSP",
+        "evidence": "and the MSP"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Report failure or suspect fault",
+        "role_id": "R2",
+        "evidence": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault."
+      },
+      {
+        "id": "A2",
+        "name": "Examine failure",
+        "role_id": "R1",
+        "evidence": "The MPO shall examine the failure."
+      },
+      {
+        "id": "A3",
+        "name": "Reject failure",
+        "role_id": "R1",
+        "evidence": "The MPO rejects the failure of the fault detector"
+      },
+      {
+        "id": "A4",
+        "name": "Confirm failure",
+        "role_id": "R1",
+        "evidence": "the MPO confirms the failure of the fault detector"
+      },
+      {
+        "id": "A5",
+        "name": "Inform GO and MSP",
+        "role_id": "R1",
+        "evidence": "he informes the GO and the MSP"
+      },
+      {
+        "id": "A6",
+        "name": "Fix fault at measuring device",
+        "role_id": "R1",
+        "evidence": "The MPO fixes the fault at the measuring device."
+      },
+      {
+        "id": "A7",
+        "name": "Share repair results with fault detector",
+        "role_id": "R1",
+        "evidence": "The MPO shares the results of the repairs carried out with the fault detector."
+      },
+      {
+        "id": "A8",
+        "name": "Inform GO about resolution",
+        "role_id": "R1",
+        "evidence": "The MPO will inform the GO about the resolution of the interference."
+      },
+      {
+        "id": "A9",
+        "name": "Inform MSP about resolution",
+        "role_id": "R1",
+        "evidence": "The MPO will inform the MSP about the resolution of the interference."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "The MPO rejects the failure of the fault detector or the MPO confirms the failure of the fault detector."
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference."
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The MPO shall examine the failure."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The MPO rejects the failure of the fault detector or the MPO confirms the failure of the fault detector."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "rejects",
+        "evidence": "The MPO rejects the failure of the fault detector"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "confirms",
+        "evidence": "the MPO confirms the failure of the fault detector"
+      },
+      {
+        "from": "A3",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The MPO rejects the failure of the fault detector"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "If the MPO confirms the failure of the fault detector, he informes the GO and the MSP."
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The MPO fixes the fault at the measuring device."
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "The MPO shares the results of the repairs carried out with the fault detector."
+      },
+      {
+        "from": "A7",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference."
+      },
+      {
+        "from": "G2",
+        "to": "A8",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference."
+      },
+      {
+        "from": "G2",
+        "to": "A9",
+        "condition": null,
+        "evidence": "The MPO will inform the MSP about the resolution of the interference."
+      },
+      {
+        "from": "A8",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference."
+      },
+      {
+        "from": "A9",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The MPO will inform the MSP about the resolution of the interference."
+      },
+      {
+        "from": "G3",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "The MPO will inform the GO about the resolution of the interference. The MPO will inform the MSP about the resolution of the interference."
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 4,
+    "num_activities": 9,
+    "num_gateways": 3,
+    "num_xor_gateways": 1,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 15,
+    "num_end_events": 2,
+    "graph_density": 0.0714,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.78,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

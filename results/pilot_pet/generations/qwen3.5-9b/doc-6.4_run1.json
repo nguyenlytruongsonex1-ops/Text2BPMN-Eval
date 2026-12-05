@@ -1,0 +1,426 @@
+{
+  "process_id": "doc-6.4",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:00.966522+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469358-0SbQLInt0FufS2Gqsbe1",
+  "latency_ms": 2853.8,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 988,
+    "completion_tokens": 2352,
+    "total_tokens": 3340,
+    "cost": 0.00075596,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00075596,
+      "upstream_inference_prompt_cost": 0.00016796,
+      "upstream_inference_completions_cost": 0.000588
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-6.4\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Marketing Staff\",\n      \"evidence\": \"our marketing staff participates in exhibitions\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Call Center Staff\",\n      \"evidence\": \"That is done by the call center staff.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Head of Development\",\n      \"evidence\": \"Then the head of development personally tries to acquire the customer.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"Sales Representative\",\n      \"evidence\": \"It is given either by a sales representative\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Determine Contact Details\",\n      \"role_id\": null,\n      \"evidence\": \"The first step is to determine contact details of potential customers.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Buy Details for Cold Calls\",\n      \"role_id\": null,\n      \"evidence\": \"Sometimes, we buy details for cold calls\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Participate in Exhibitions\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"sometimes, our marketing staff participates in exhibitions\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Know Interested Person\",\n      \"role_id\": null,\n      \"evidence\": \"sometimes, you just happen to know somebody, who is interested in the product.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Start Calling Customer\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Then we start calling the customer.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Determine Contact Person and Budget\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"They are determining the contact person and the budget which would be available for the project.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Ask General Interest\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Of course, asking the customer whether he is generally interested is also important.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Leave Alone\",\n      \"role_id\": null,\n      \"evidence\": \"If this is not the case, we leave him alone,\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Try Acquire Customer Personally\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Then the head of development personally tries to acquire the customer.\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Give Detailed Online Presentation\",\n      \"role_id\": null,\n      \"evidence\": \"the next step is a detailed online presentation.\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Wait for Customer Response\",\n      \"role_id\": null,\n      \"evidence\": \"Afterwards we are waiting for the customer to come back to us.\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Call Customer After Delay\",\n      \"role_id\": \"R4\",\n      \"evidence\": \"a sales representative is calling the customer.\"\n    },\n    {\n      \"id\": \"A13\",\n      \"name\": \"Create Quotation\",\n      \"role_id\": null,\n      \"evidence\": \"The last phase is the creation of a quotation.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Method of obtaining details\",\n      \"evidence\": \"This can be achieved in several ways.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"All detail methods completed\",\n      \"evidence\": \"implied convergence before 'Then we start calling'\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Customer interest status\",\n      \"evidence\": \"If this is not the case...\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"Budget size check\",\n      \"evidence\": \"...except if the potential project budget is huge.\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Presentation type required\",\n      \"evidence\": \"in case of a more technical presentation.\"\n    },\n    {\n      \"id\": \"G6\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": \"Parallel wait period starts\",\n      \"evidence\": \"implied parallelism between waiting and subsequent actions\"\n    },\n    {\n      \"id\": \"G7\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": \"Both wait outcome and delay action converge\",\n      \"evidence\": \"implied convergence after 2 weeks logic\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G6\",\n      \"exit_condition\": \"Contacted within 2 weeks\",\n      \"body\": [\"A11\"],\n      \"evidence\": \"we are waiting for the customer to come back to us... If we are not contacted within 2 weeks\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"The first step is to determine contact details of potential customers.\"},\n    {\"from\": \"G1\", \"to\": \"A2\", \"condition\": \"buy details\", \"evidence\": \"Sometimes, we buy details for cold calls\"},\n    {\"from\": \"G1\", \"to\": \"A3\", \"condition\": \"exhibitions\", \"evidence\": \"sometimes, our marketing staff participates in exhibitions\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"know somebody\", \"evidence\": \"sometimes, you just happen to know somebody, who is interested in the product.\"},\n    {\"from\": \"A2\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"A3\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"A4\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"G2\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"Then we start calling the customer.\"},\n    {\"from\": \"A5\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"They are determining the contact person and the budget which would be available for the project.\"},\n    {\"from\": \"A6\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"Of course, asking the customer whether he is generally interested is also important.\"},\n    {\"from\": \"A7\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"If this is not the case\"},\n    {\"from\": \"G3\", \"to\": \"A8\", \"condition\": \"not interested\", \"evidence\": \"we leave him alone,\"},\n    {\"from\": \"G3\", \"to\": \"G4\", \"condition\": \"interested\", \"evidence\": \"\"},\n    {\"from\": \"G4\", \"to\": \"A8\", \"condition\": \"budget small\", \"evidence\": \"\"},\n    {\"from\": \"G4\", \"to\": \"A9\", \"condition\": \"budget huge\", \"evidence\": \"Then the head of development personally tries to acquire the customer.\"},\n    {\"from\": \"A8\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"A9\", \"to\": \"A10\", \"condition\": null, \"evidence\": \"the next step is a detailed online presentation.\"},\n    {\"from\": \"A10\", \"to\": \"G5\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"G5\", \"to\": \"A10\", \"condition\": \"technical\", \"evidence\": \"by a pre-sales employee in case of a more technical presentation.\"},\n    {\"from\": \"G5\", \"to\": \"A10\", \"condition\": \"standard\", \"evidence\": \"either by a sales representative\"},\n    {\"from\": \"A10\", \"to\": \"G6\", \"condition\": null, \"evidence\": \"Afterwards we are waiting for the customer to come back to us.\"},\n    {\"from\": \"G6\", \"to\": \"A11\", \"condition\": null, \"evidence\": \"\"},\n    {\"from\": \"A11\", \"to\": \"G7\", \"condition\": \"contacted <= 2wks\", \"evidence\": \"within 2 weeks\"},\n    {\"from\": \"G7\", \"to\": \"A12\", \"condition\": \"not contacted > 2wks\", \"evidence\": \"If we are not contacted within 2 weeks, a sales representative is calling the customer.\"},\n    {\"from\": \"A12\", \"to\": \"A13\", \"condition\": null, \"evidence\": \"The last phase is the creation of a quotation.\"},\n    {\"from\": \"A13\", \"to\": \"END_2\", \"condition\": null, \"evidence\": \"\"}\n  ],\n  \"end_events\": [\"END_1\", \"END_2\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-6.4",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Marketing Staff",
+        "evidence": "our marketing staff participates in exhibitions"
+      },
+      {
+        "id": "R2",
+        "name": "Call Center Staff",
+        "evidence": "That is done by the call center staff."
+      },
+      {
+        "id": "R3",
+        "name": "Head of Development",
+        "evidence": "Then the head of development personally tries to acquire the customer."
+      },
+      {
+        "id": "R4",
+        "name": "Sales Representative",
+        "evidence": "It is given either by a sales representative"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Determine Contact Details",
+        "role_id": null,
+        "evidence": "The first step is to determine contact details of potential customers."
+      },
+      {
+        "id": "A2",
+        "name": "Buy Details for Cold Calls",
+        "role_id": null,
+        "evidence": "Sometimes, we buy details for cold calls"
+      },
+      {
+        "id": "A3",
+        "name": "Participate in Exhibitions",
+        "role_id": "R1",
+        "evidence": "sometimes, our marketing staff participates in exhibitions"
+      },
+      {
+        "id": "A4",
+        "name": "Know Interested Person",
+        "role_id": null,
+        "evidence": "sometimes, you just happen to know somebody, who is interested in the product."
+      },
+      {
+        "id": "A5",
+        "name": "Start Calling Customer",
+        "role_id": "R2",
+        "evidence": "Then we start calling the customer."
+      },
+      {
+        "id": "A6",
+        "name": "Determine Contact Person and Budget",
+        "role_id": "R2",
+        "evidence": "They are determining the contact person and the budget which would be available for the project."
+      },
+      {
+        "id": "A7",
+        "name": "Ask General Interest",
+        "role_id": "R2",
+        "evidence": "Of course, asking the customer whether he is generally interested is also important."
+      },
+      {
+        "id": "A8",
+        "name": "Leave Alone",
+        "role_id": null,
+        "evidence": "If this is not the case, we leave him alone,"
+      },
+      {
+        "id": "A9",
+        "name": "Try Acquire Customer Personally",
+        "role_id": "R3",
+        "evidence": "Then the head of development personally tries to acquire the customer."
+      },
+      {
+        "id": "A10",
+        "name": "Give Detailed Online Presentation",
+        "role_id": null,
+        "evidence": "the next step is a detailed online presentation."
+      },
+      {
+        "id": "A11",
+        "name": "Wait for Customer Response",
+        "role_id": null,
+        "evidence": "Afterwards we are waiting for the customer to come back to us."
+      },
+      {
+        "id": "A12",
+        "name": "Call Customer After Delay",
+        "role_id": "R4",
+        "evidence": "a sales representative is calling the customer."
+      },
+      {
+        "id": "A13",
+        "name": "Create Quotation",
+        "role_id": null,
+        "evidence": "The last phase is the creation of a quotation."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Method of obtaining details",
+        "evidence": "This can be achieved in several ways."
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": "All detail methods completed",
+        "evidence": "implied convergence before 'Then we start calling'"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Customer interest status",
+        "evidence": "If this is not the case..."
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": "Budget size check",
+        "evidence": "...except if the potential project budget is huge."
+      },
+      {
+        "id": "G5",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Presentation type required",
+        "evidence": "in case of a more technical presentation."
+      },
+      {
+        "id": "G6",
+        "type": "AND",
+        "role": "split",
+        "condition": "Parallel wait period starts",
+        "evidence": "implied parallelism between waiting and subsequent actions"
+      },
+      {
+        "id": "G7",
+        "type": "AND",
+        "role": "join",
+        "condition": "Both wait outcome and delay action converge",
+        "evidence": "implied convergence after 2 weeks logic"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G6",
+        "exit_condition": "Contacted within 2 weeks",
+        "body": [
+          "A11"
+        ],
+        "evidence": "we are waiting for the customer to come back to us... If we are not contacted within 2 weeks"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The first step is to determine contact details of potential customers."
+      },
+      {
+        "from": "G1",
+        "to": "A2",
+        "condition": "buy details",
+        "evidence": "Sometimes, we buy details for cold calls"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "exhibitions",
+        "evidence": "sometimes, our marketing staff participates in exhibitions"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "know somebody",
+        "evidence": "sometimes, you just happen to know somebody, who is interested in the product."
+      },
+      {
+        "from": "A2",
+        "to": "G2",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "G2",
+        "to": "A5",
+        "condition": null,
+        "evidence": "Then we start calling the customer."
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "They are determining the contact person and the budget which would be available for the project."
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "Of course, asking the customer whether he is generally interested is also important."
+      },
+      {
+        "from": "A7",
+        "to": "G3",
+        "condition": null,
+        "evidence": "If this is not the case"
+      },
+      {
+        "from": "G3",
+        "to": "A8",
+        "condition": "not interested",
+        "evidence": "we leave him alone,"
+      },
+      {
+        "from": "G3",
+        "to": "G4",
+        "condition": "interested",
+        "evidence": ""
+      },
+      {
+        "from": "G4",
+        "to": "A8",
+        "condition": "budget small",
+        "evidence": ""
+      },
+      {
+        "from": "G4",
+        "to": "A9",
+        "condition": "budget huge",
+        "evidence": "Then the head of development personally tries to acquire the customer."
+      },
+      {
+        "from": "A8",
+        "to": "END_1",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "the next step is a detailed online presentation."
+      },
+      {
+        "from": "A10",
+        "to": "G5",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "G5",
+        "to": "A10",
+        "condition": "technical",
+        "evidence": "by a pre-sales employee in case of a more technical presentation."
+      },
+      {
+        "from": "G5",
+        "to": "A10",
+        "condition": "standard",
+        "evidence": "either by a sales representative"
+      },
+      {
+        "from": "A10",
+        "to": "G6",
+        "condition": null,
+        "evidence": "Afterwards we are waiting for the customer to come back to us."
+      },
+      {
+        "from": "G6",
+        "to": "A11",
+        "condition": null,
+        "evidence": ""
+      },
+      {
+        "from": "A11",
+        "to": "G7",
+        "condition": "contacted <= 2wks",
+        "evidence": "within 2 weeks"
+      },
+      {
+        "from": "G7",
+        "to": "A12",
+        "condition": "not contacted > 2wks",
+        "evidence": "If we are not contacted within 2 weeks, a sales representative is calling the customer."
+      },
+      {
+        "from": "A12",
+        "to": "A13",
+        "condition": null,
+        "evidence": "The last phase is the creation of a quotation."
+      },
+      {
+        "from": "A13",
+        "to": "END_2",
+        "condition": null,
+        "evidence": ""
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A1"
+    ],
+    "unreachable_from_start": [
+      "A1"
+    ],
+    "cannot_reach_end": [
+      "A1"
+    ],
+    "gateway_degree_warnings": [
+      "Join gateway G4 has in_degree=1 (<2)",
+      "Split gateway G6 has out_degree=1 (<2)",
+      "Join gateway G7 has in_degree=1 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['A1']",
+      "Unreachable from START: ['A1']",
+      "Cannot reach any end_event: ['A1']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 4,
+    "num_activities": 13,
+    "num_gateways": 7,
+    "num_xor_gateways": 5,
+    "num_and_gateways": 2,
+    "num_loops": 1,
+    "num_sequence_flows": 26,
+    "num_end_events": 2,
+    "graph_density": 0.0514,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.46,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 0.8235
+  }
+}

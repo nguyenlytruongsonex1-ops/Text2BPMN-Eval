@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bảng Số liệu Thực nghiệm Text-to-BPMN (N=10 PET)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 13mm 11mm 13mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #0F172A;
+    font-size: 9pt;
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid #1E3A5F;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .doc-kicker {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2563EB;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .doc-title {
+    font-size: 14.5pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 4px 0;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 7.8pt;
+    color: #475569;
+  }
+  .meta-strip code {
+    background: #F1F5F9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 7.4pt;
+    color: #1E293B;
+  }
+
+  /* Section titles */
+  h2 {
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    border-left: 3.5px solid #2563EB;
+    padding-left: 8px;
+    margin: 10px 0 8px 0;
+  }
+  h3 {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 10px 0 5px 0;
+  }
+  .lead {
+    font-size: 8.6pt;
+    color: #334155;
+    margin: 0 0 8px 0;
+  }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-top: 2.5px solid #1E3A5F;
+    border-radius: 5px;
+    padding: 7px 9px;
+  }
+  .kpi-label {
+    font-size: 7.4pt;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .kpi-vals {
+    margin-top: 3px;
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .kpi-sub {
+    font-size: 7.3pt;
+    color: #64748B;
+    margin-top: 2px;
+  }
+  .b9 { color: #1D4ED8; }
+  .b27 { color: #0F766E; }
+
+  /* Legend */
+  .legend {
+    display: inline-flex;
+    gap: 14px;
+    font-size: 7.8pt;
+    color: #475569;
+    margin-bottom: 5px;
+  }
+  .swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: -1px;
+  }
+
+  /* Academic Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.3pt;
+    margin-bottom: 9px;
+  }
+  thead th {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 4.8px 6px;
+    border-bottom: 2px solid #0F172A;
+    font-size: 7.8pt;
+  }
+  thead th.num, thead th.center { text-align: center; }
+  tbody td {
+    padding: 4px 6px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(even) { background: #FAFCFF; }
+  tbody tr.row-alert { background: #FEF2F2; }
+  tbody tr.z-ok { background: #F0FDF4; }
+  tbody tr.z-mid { background: #FFFBEB; }
+  tbody tr.z-hard { background: #FEF2F2; }
+  td.num { text-align: center; font-variant-numeric: tabular-nums; }
+  td.center { text-align: center; }
+  td.bar-cell { text-align: center; padding-top: 2px; padding-bottom: 2px; }
+  .muted { color: #64748B; font-size: 7.7pt; }
+  .ci { color: #64748B; font-size: 7.1pt; font-weight: 400; }
+
+  /* Pills & Badges */
+  .pill {
+    display: inline-block;
+    min-width: 19px;
+    padding: 1px 5px;
+    border-radius: 10px;
+    font-size: 7.8pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .pill-hi { background: #DCFCE7; color: #166534; }
+  .pill-mid { background: #FEF3C7; color: #92400E; }
+  .pill-lo { background: #FEE2E2; color: #991B1B; }
+  .pill-na { background: #F1F5F9; color: #64748B; }
+
+  .ok-mark { color: #15803D; font-weight: 600; font-size: 7.8pt; }
+  .fail-mark { color: #B91C1C; font-weight: 600; font-size: 7.8pt; }
+
+  .corr-strong { color: #B91C1C; font-weight: 700; }
+  .corr-med { color: #B45309; font-weight: 600; }
+  .corr-weak { color: #475569; }
+
+  .zone {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    font-size: 7.3pt;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .zone-ok { background: #DCFCE7; color: #166534; }
+  .zone-mid { background: #FEF3C7; color: #92400E; }
+  .zone-hard { background: #FEE2E2; color: #991B1B; }
+
+  .flag-yes { background: #EFF6FF; color: #1D4ED8; padding: 1.5px 6px; border-radius: 4px; font-size: 7.3pt; font-weight: 600; }
+  .flag-no { background: #F1F5F9; color: #475569; padding: 1.5px 6px; border-radius: 4px; font-size: 7.3pt; }
+
+  /* Callout */
+  .callout {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 3.5px solid #1E3A5F;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 8.1pt;
+    color: #334155;
+    margin-top: 6px;
+  }
+  .callout strong { color: #0F172A; }
+  .page-footer {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    color: #64748B;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: HỒ SƠ NĂNG LỰC (RQ1.1) ==================== -->
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-kicker">Báo cáo Bảng Số liệu Thực nghiệm Dò đường · Text-to-BPMN Evaluation Framework</div>
+    <div class="doc-title">Xây dựng Khung Đánh giá Mô hình Ngôn ngữ Nhỏ trong Text-to-BPMN</div>
+    <div class="meta-strip">
+      <span><strong>Dữ liệu:</strong> PET v1.1 (N = 10 văn bản)</span>
+      <span><strong>Mô hình:</strong> <code>qwen/qwen3.5-9b</code> vs <code>qwen/qwen3.5-27b</code> (không tinh chỉnh)</span>
+      <span><strong>Chấm ẩn danh:</strong> <code>google/gemini-3.8-flash</code> (medium)</span>
+      <span><strong>SHA-256 cố định điểm:</strong> <code>202bcd37039e921a...1e5ca5c3</code></span>
+      <span><strong>Tổng chi phí:</strong> $0.221</span>
+    </div>
+  </div>
+
+  <h2>1. Hồ sơ Năng lực Mô hình Nhỏ vs Đối chứng Cùng họ (RQ1.1)</h2>
+  <p class="lead">Đánh giá trực tiếp trên <strong>cấu trúc JSON trung gian (IR)</strong> qua 5 chiều (Q1–Q5); hai kết quả chính là <strong>độ đúng ngữ nghĩa (Q3)</strong> và <strong>độ đúng hành vi theo văn bản (Q5)</strong>. Tất cả điểm được chấm ẩn danh độc lập và cố định trước khi đối chiếu.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Kỹ thuật (Q1) · Cú pháp (Q2)</div>
+      <div class="kpi-vals"><span class="b9">80% / 40%</span> <span class="muted">vs</span> <span class="b27">100% / 100%</span></div>
+      <div class="kpi-sub">9B thường sót nút cô lập ở Q2</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ngữ nghĩa — Q3 (Thang 1–5)</div>
+      <div class="kpi-vals"><span class="b9">2.90</span> <span class="muted">vs</span> <span class="b27">3.90</span></div>
+      <div class="kpi-sub">Chênh lệch Δ = -1.00 điểm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Hành vi — Q5 (Thang 1–5)</div>
+      <div class="kpi-vals"><span class="b9">2.70</span> <span class="muted">vs</span> <span class="b27">3.90</span></div>
+      <div class="kpi-sub">Chênh lệch Δ = -1.20 điểm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Tỷ lệ Good IR (Q3 ≥ 4, không CE)</div>
+      <div class="kpi-vals"><span class="b9">30%</span> <span class="muted">vs</span> <span class="b27">50%</span></div>
+      <div class="kpi-sub">Chi phí 9B thấp hơn ~10× (9B $0.0039)</div>
+    </div>
+  </div>
+
+  <h3>Bảng 1A. Tổng hợp 5 chiều chất lượng, độ nhạy ngưỡng Good IR và trạng thái Uncertain</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Mô hình</th>
+        <th class="num">Q1 Kỹ thuật</th>
+        <th class="num">Q2 Cú pháp</th>
+        <th class="num">Q3 Ngữ nghĩa</th>
+        <th class="num">Q4 Dễ đọc</th>
+        <th class="num">Q5 Hành vi</th>
+        <th class="num">Good IR (≥3 / ≥4 / ≥5)</th>
+        <th class="num">Uncertain</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong class="b9">Qwen3.5-9B</strong> <span class="muted">(chính)</span></td>
+        <td class="num">80% (8/10)</td>
+        <td class="num">40% (4/10)</td>
+        <td class="num b9"><strong>2.90</strong></td>
+        <td class="num">3.20</td>
+        <td class="num b9"><strong>2.70</strong></td>
+        <td class="num">30% / <strong>30%</strong> / 20%</td>
+        <td class="num">0%</td>
+      </tr>
+      <tr>
+        <td><strong class="b27">Qwen3.5-27B</strong> <span class="muted">(đối chứng)</span></td>
+        <td class="num">100% (10/10)</td>
+        <td class="num">100% (10/10)</td>
+        <td class="num b27"><strong>3.90</strong></td>
+        <td class="num">4.60</td>
+        <td class="num b27"><strong>3.90</strong></td>
+        <td class="num">50% / <strong>50%</strong> / 30%</td>
+        <td class="num">50%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 1B. Phân rã 5 thành phần Ngữ nghĩa (S1–S5) và Năng lực theo 5 Cấu trúc BPMN</h3>
+  <div class="legend">
+    <span><span class="swatch" style="background:#2563EB;"></span>Qwen3.5-9B</span>
+    <span><span class="swatch" style="background:#0F766E;"></span>Qwen3.5-27B</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Thành phần Ngữ nghĩa (Q3: S1–S5)</th>
+        <th class="num">9B (Mean)</th>
+        <th class="num">27B (Mean)</th>
+        <th class="num">Δ (9B−27B)</th>
+        <th class="center">So sánh (Thang 0–5)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>S1 — Đủ hoạt động bắt buộc</td><td class="num b9">4.00</td><td class="num b27">4.30</td><td class="num">-0.30</td><td class="bar-cell"><svg width="149" height="24" viewBox="0 0 149 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="116.0" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="124.7" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>S2 — Không thêm / diễn giải sai hoạt động</td><td class="num b9">3.80</td><td class="num b27">4.50</td><td class="num">-0.70</td><td class="bar-cell"><svg width="149" height="24" viewBox="0 0 149 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="110.2" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="130.5" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>S3 — Đúng điều kiện rẽ nhánh</td><td class="num b9">3.20</td><td class="num b27">4.40</td><td class="num">-1.20</td><td class="bar-cell"><svg width="149" height="24" viewBox="0 0 149 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="92.8" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="127.6" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>S4 — Đúng vai trò thực hiện</td><td class="num b9">4.20</td><td class="num b27">4.50</td><td class="num">-0.30</td><td class="bar-cell"><svg width="149" height="24" viewBox="0 0 149 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="121.8" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="130.5" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>S5 — Quan hệ trình tự phù hợp văn bản</td><td class="num b9">2.90</td><td class="num b27">4.10</td><td class="num">-1.20</td><td class="bar-cell"><svg width="149" height="24" viewBox="0 0 149 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="84.1" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="145" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="118.9" height="8" rx="2" fill="#0F766E"/></svg></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cấu trúc BPMN trong văn bản</th>
+        <th class="num">Số mẫu (9B/27B)</th>
+        <th class="num">9B (Mean)</th>
+        <th class="num">27B (Mean)</th>
+        <th class="num">Δ (9B−27B)</th>
+        <th class="center">So sánh (Thang 0–5)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Đa vai trò (Multi-role)</td><td class="num muted">10/10</td><td class="num b9">4.00</td><td class="num b27">4.40</td><td class="num">-0.40</td><td class="bar-cell"><svg width="134" height="24" viewBox="0 0 134 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="104.0" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="114.4" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>Tuần tự (Sequential)</td><td class="num muted">10/10</td><td class="num b9">3.30</td><td class="num b27">4.40</td><td class="num">-1.10</td><td class="bar-cell"><svg width="134" height="24" viewBox="0 0 134 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="85.8" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="114.4" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>Rẽ nhánh (XOR)</td><td class="num muted">10/10</td><td class="num b9">3.00</td><td class="num b27">4.20</td><td class="num">-1.20</td><td class="bar-cell"><svg width="134" height="24" viewBox="0 0 134 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="78.0" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="109.2" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr><td>Vòng lặp (Loop)</td><td class="num muted">3/2</td><td class="num b9">2.67</td><td class="num b27">4.50</td><td class="num">-1.83</td><td class="bar-cell"><svg width="134" height="24" viewBox="0 0 134 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="69.3" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="117.0" height="8" rx="2" fill="#0F766E"/></svg></td></tr><tr class="row-alert"><td>Song song (AND)</td><td class="num muted">4/4</td><td class="num b9">1.50</td><td class="num b27">4.00</td><td class="num">-2.50</td><td class="bar-cell"><svg width="134" height="24" viewBox="0 0 134 24" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="2" width="39.0" height="8" rx="2" fill="#2563EB"/><rect x="0" y="13" width="130" height="8" rx="2" fill="#EEF2F6"/><rect x="0" y="13" width="104.0" height="8" rx="2" fill="#0F766E"/></svg></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Nhận định chính (Mục 1):</strong> Qwen3.5-9B nhận diện <em>hoạt động</em> (S1 = 4.00) và <em>vai trò / đa vai trò</em> (S4 = 4.20; Multi-role = 4.00) khá sát 27B, nhưng hụt rõ ở <em>luồng trình tự</em> (S5 = 2.90), <em>vòng lặp</em> (2.67) và đặc biệt yếu ở <strong>cấu trúc song song AND (1.50 vs 4.00; Δ = −2.50)</strong>.
+  </div>
+
+  <div class="page-footer">
+    <span>Text-to-BPMN Evaluation Framework · Pilot Dry-Run (N = 10 PET v1.1)</span>
+    <span>Trang 1 / 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: NGƯỠNG 9B & 27B (RQ1.2) ==================== -->
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-kicker">Mục 2 · Phân tích Ngưỡng Độ phức tạp — Chất lượng (RQ1.2)</div>
+    <div class="doc-title">Ngưỡng Đáp ứng theo Độ phức tạp của Qwen3.5-9B và Qwen3.5-27B</div>
+    <div class="meta-strip">
+      <span><strong>Phép đo:</strong> Hệ số tương quan hạng Spearman (ρ) & Khoảng tin cậy 95% (Bootstrap 500 lần)</span>
+      <span><strong>Sắp xếp:</strong> Tăng dần từ quy trình đơn giản → phức tạp</span>
+    </div>
+  </div>
+
+  <h2>2A. Tương quan giữa 6 Đặc trưng Độ phức tạp (F1–F6) với Q3 và Q5</h2>
+  <p class="lead">Giá trị <strong>ρ âm mạnh</strong> (tô đỏ, ρ ≤ −0.70) cho thấy chất lượng suy giảm nhanh khi độ phức tạp tăng. So sánh song song giúp xác định độ nhạy của 9B so với 27B trước các yếu tố đầu vào.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Đặc trưng độ phức tạp đầu vào</th>
+        <th class="num">9B · Q3 (ρ &amp; 95% CI)</th>
+        <th class="num">9B · Q5 (ρ &amp; 95% CI)</th>
+        <th class="num">27B · Q3 (ρ &amp; 95% CI)</th>
+        <th class="num">27B · Q5 (ρ &amp; 95% CI)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>F1</strong> — Độ dài văn bản (số từ)</td><td class="num"><span class="corr-strong">-0.788</span><br><span class="ci">[-0.97, -0.32]</span></td><td class="num"><span class="corr-strong">-0.875</span><br><span class="ci">[-0.96, -0.48]</span></td><td class="num"><span class="corr-med">-0.648</span><br><span class="ci">[-0.94, 0.25]</span></td><td class="num"><span class="corr-med">-0.449</span><br><span class="ci">[-0.89, 0.28]</span></td></tr><tr><td><strong>F2</strong> — Số hoạt động (PET gold)</td><td class="num"><span class="corr-strong">-0.808</span><br><span class="ci">[-0.97, -0.37]</span></td><td class="num"><span class="corr-strong">-0.819</span><br><span class="ci">[-0.96, -0.42]</span></td><td class="num"><span class="corr-med">-0.645</span><br><span class="ci">[-0.93, 0.16]</span></td><td class="num"><span class="corr-med">-0.434</span><br><span class="ci">[-0.91, 0.20]</span></td></tr><tr><td><strong>F3</strong> — Số cổng XOR / AND</td><td class="num"><span class="corr-strong">-0.733</span><br><span class="ci">[-0.95, -0.33]</span></td><td class="num"><span class="corr-med">-0.542</span><br><span class="ci">[-0.93, 0.12]</span></td><td class="num"><span class="corr-med">-0.449</span><br><span class="ci">[-0.94, 0.33]</span></td><td class="num"><span class="corr-weak">-0.088</span><br><span class="ci">[-0.75, 0.61]</span></td></tr><tr><td><strong>F4</strong> — Số vai trò riêng biệt</td><td class="num"><span class="corr-med">-0.618</span><br><span class="ci">[-0.94, 0.12]</span></td><td class="num"><span class="corr-strong">-0.718</span><br><span class="ci">[-0.97, -0.14]</span></td><td class="num"><span class="corr-weak">-0.343</span><br><span class="ci">[-0.85, 0.55]</span></td><td class="num"><span class="corr-weak">-0.212</span><br><span class="ci">[-0.79, 0.47]</span></td></tr><tr><td><strong>F5</strong> — Tín hiệu vòng lặp (0/1)</td><td class="num"><span class="corr-weak">-0.263</span><br><span class="ci">[-0.55, -0.17]</span></td><td class="num"><span class="corr-weak">-0.060</span><br><span class="ci">[-0.46, 0.38]</span></td><td class="num"><span class="corr-weak">+0.000</span><br><span class="ci">[-0.38, 0.37]</span></td><td class="num"><span class="corr-weak">+0.312</span><br><span class="ci">[0.17, 0.62]</span></td></tr><tr><td><strong>F6</strong> — Số quan hệ luồng (PET gold)</td><td class="num"><span class="corr-strong">-0.817</span><br><span class="ci">[-0.98, -0.46]</span></td><td class="num"><span class="corr-med">-0.684</span><br><span class="ci">[-0.93, -0.11]</span></td><td class="num"><span class="corr-med">-0.547</span><br><span class="ci">[-0.92, 0.19]</span></td><td class="num"><span class="corr-weak">-0.197</span><br><span class="ci">[-0.84, 0.50]</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2B. Ma trận Ngưỡng trên 10 Văn bản PET (Sắp xếp từ Đơn giản → Phức tạp)</h2>
+  <p class="lead">Các văn bản được sắp xếp tăng dần theo <em>số hoạt động (F2)</em> và <em>độ dài văn bản (F1)</em> để quan sát trực tiếp ranh giới nơi 9B bắt đầu tụt điểm và nơi 27B cũng gặp giới hạn.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Văn bản</th>
+        <th class="num">F1<br><span style="font-weight:400;font-size:6.9pt;">Từ</span></th>
+        <th class="num">F2<br><span style="font-weight:400;font-size:6.9pt;">HĐ</span></th>
+        <th class="num">F3<br><span style="font-weight:400;font-size:6.9pt;">Cổng</span></th>
+        <th class="num">F4<br><span style="font-weight:400;font-size:6.9pt;">Vai trò</span></th>
+        <th class="num">F6<br><span style="font-weight:400;font-size:6.9pt;">Luồng</span></th>
+        <th class="center">9B<br><span style="font-weight:400;font-size:6.9pt;">Q1 / Q2</span></th>
+        <th class="center">9B<br><span style="font-weight:400;font-size:6.9pt;">Q3 · Q5</span></th>
+        <th class="center">27B<br><span style="font-weight:400;font-size:6.9pt;">Q1 / Q2</span></th>
+        <th class="center">27B<br><span style="font-weight:400;font-size:6.9pt;">Q3 · Q5</span></th>
+        <th>Phân vùng Ngưỡng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="z-ok"><td><strong>doc-10.13</strong></td><td class="num">39</td><td class="num">3</td><td class="num">0</td><td class="num">2</td><td class="num">2</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">5</span> <span class="pill pill-hi">5</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">5</span> <span class="pill pill-hi">5</span></td><td><span class="zone zone-ok">Vùng 9B đạt chuẩn</span></td></tr><tr class="z-ok"><td><strong>doc-10.1</strong></td><td class="num">29</td><td class="num">4</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">5</span> <span class="pill pill-hi">5</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">5</span> <span class="pill pill-hi">5</span></td><td><span class="zone zone-ok">Vùng 9B đạt chuẩn</span></td></tr><tr class="z-ok"><td><strong>doc-10.12</strong></td><td class="num">51</td><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num">5</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">4</span> <span class="pill pill-hi">5</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">5</span> <span class="pill pill-hi">5</span></td><td><span class="zone zone-ok">Vùng 9B đạt chuẩn</span></td></tr><tr class="z-hard"><td><strong>doc-10.11</strong></td><td class="num">72</td><td class="num">9</td><td class="num">2</td><td class="num">3</td><td class="num">10</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">2</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-mid">3</span> <span class="pill pill-lo">2</span></td><td><span class="zone zone-hard">Cả 9B & 27B cần kiểm tra</span></td></tr><tr class="z-hard"><td><strong>doc-1.2</strong></td><td class="num">100</td><td class="num">10</td><td class="num">5</td><td class="num">3</td><td class="num">15</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">2</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-mid">3</span> <span class="pill pill-mid">3</span></td><td><span class="zone zone-hard">Cả 9B & 27B cần kiểm tra</span></td></tr><tr class="z-mid"><td><strong>doc-10.10</strong></td><td class="num">107</td><td class="num">10</td><td class="num">2</td><td class="num">6</td><td class="num">12</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-mid">3</span> <span class="pill pill-mid">3</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">4</span> <span class="pill pill-hi">4</span></td><td><span class="zone zone-mid">9B suy giảm · 27B giữ tốt</span></td></tr><tr class="z-mid"><td><strong>doc-10.14</strong></td><td class="num">117</td><td class="num">10</td><td class="num">5</td><td class="num">6</td><td class="num">14</td><td class="center"><span class="fail-mark">Lỗi</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">1</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">4</span> <span class="pill pill-hi">5</span></td><td><span class="zone zone-mid">9B suy giảm · 27B giữ tốt</span></td></tr><tr class="z-mid"><td><strong>doc-1.1</strong></td><td class="num">159</td><td class="num">11</td><td class="num">5</td><td class="num">5</td><td class="num">19</td><td class="center"><span class="fail-mark">Lỗi</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">2</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">4</span> <span class="pill pill-hi">5</span></td><td><span class="zone zone-mid">9B suy giảm · 27B giữ tốt</span></td></tr><tr class="z-mid"><td><strong>doc-1.3</strong></td><td class="num">164</td><td class="num">11</td><td class="num">2</td><td class="num">8</td><td class="num">14</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">1</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-hi">4</span> <span class="pill pill-mid">3</span></td><td><span class="zone zone-mid">9B suy giảm · 27B giữ tốt</span></td></tr><tr class="z-hard"><td><strong>doc-1.4</strong></td><td class="num">220</td><td class="num">11</td><td class="num">1</td><td class="num">4</td><td class="num">12</td><td class="center"><span class="ok-mark">Đạt</span> / <span class="fail-mark">Lỗi</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">1</span></td><td class="center"><span class="ok-mark">Đạt</span> / <span class="ok-mark">Đạt</span></td><td class="center"><span class="pill pill-lo">2</span> <span class="pill pill-lo">2</span></td><td><span class="zone zone-hard">Cả 9B & 27B cần kiểm tra</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Ranh giới Ngưỡng quan sát được (N = 10, mang tính dò đường):</strong><br>
+    • <strong>Vùng 9B đáp ứng tốt (≤ 55 từ, ≤ 5 hoạt động, ≤ 1 cổng):</strong> 3/3 văn bản (<code>doc-10.13</code>, <code>doc-10.1</code>, <code>doc-10.12</code>) đều đạt Q1–Q2, Q3 = 4–5, Q5 = 5, không lỗi CE — <em>ngang bằng 27B</em>.<br>
+    • <strong>Vùng 9B suy giảm mạnh (≥ 72 từ, ≥ 9 hoạt động, ≥ 2 cổng):</strong> 0/7 văn bản đạt chuẩn Good IR trên 9B (Q3 tụt về 2–3, Q5 về 1–3), trong khi 27B vẫn giữ được Q3 = 4, Q5 = 4–5 trên nhiều quy trình phức tạp (<code>doc-1.1</code>, <code>doc-10.10</code>, <code>doc-10.14</code>).<br>
+    • <strong>Vùng cả hai mô hình cùng gặp khó:</strong> Văn bản rất dài hoặc mật độ rẽ nhánh dày (<code>doc-1.4</code>: 220 từ; <code>doc-10.11</code>; <code>doc-1.2</code>) khiến cả 27B cũng giảm xuống Q3/Q5 = 2–3 — cần kiểm tra thủ công thay vì mặc định 27B đúng.
+  </div>
+
+  <div class="page-footer">
+    <span>Text-to-BPMN Evaluation Framework · Pilot Dry-Run (N = 10 PET v1.1)</span>
+    <span>Trang 2 / 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: PHÂN BỐ LỖI (RQ1.3) ==================== -->
+<div class="page">
+  <div class="doc-header">
+    <div class="doc-kicker">Mục 3 · Phân loại Lỗi Nghiêm trọng (CE1–CE8) &amp; Kiểm soát Thiên lệch (RQ1.3)</div>
+    <div class="doc-title">Phân bố Lỗi Nghiêm trọng và Đối chiếu Khoanh vùng Khác biệt</div>
+    <div class="meta-strip">
+      <span><strong>Nguyên tắc:</strong> Mọi mã lỗi bắt buộc có vị trí IR &amp; dẫn chứng văn bản</span>
+      <span><strong>Trạng thái Uncertain:</strong> Báo cáo riêng, không gộp vào đạt hay lỗi</span>
+    </div>
+  </div>
+
+  <h2>3A. Phân bố 8 Nhóm Lỗi Nghiêm trọng (CE1–CE8)</h2>
+  <p class="lead">Số liệu hiển thị đồng thời <strong>tổng số lượt lỗi</strong> và trong ngoặc là <strong>số văn bản bị ảnh hưởng (/10)</strong>. Biểu đồ cột màu đỏ biểu diễn Qwen3.5-9B, màu xám đậm biểu diễn Qwen3.5-27B.</p>
+
+  <div class="legend">
+    <span><span class="swatch" style="background:#DC2626;"></span>Qwen3.5-9B (Tổng: 20 lượt lỗi)</span>
+    <span><span class="swatch" style="background:#64748B;"></span>Qwen3.5-27B (Tổng: 7 lượt lỗi)</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%;">Mã</th>
+        <th style="width:30%;">Loại lỗi nghiêm trọng</th>
+        <th style="width:19%;">Chiều liên quan</th>
+        <th class="num" style="width:13%;">9B · Lượt (VB)</th>
+        <th class="num" style="width:13%;">27B · Lượt (VB)</th>
+        <th class="center" style="width:18%;">Tương quan số lượt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>CE1</strong></td><td>Thiếu hoạt động bắt buộc</td><td class="muted">Ngữ nghĩa</td><td class="num b9"><strong>3</strong> <span class="muted">(3/10)</span></td><td class="num b27"><strong>1</strong> <span class="muted">(1/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="75.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="25.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr><td><strong>CE2</strong></td><td>Sai thứ tự hoạt động</td><td class="muted">Ngữ nghĩa / Hành vi</td><td class="num b9"><strong>2</strong> <span class="muted">(2/10)</span></td><td class="num b27"><strong>1</strong> <span class="muted">(1/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="50.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="25.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr class="row-alert"><td><strong>CE3</strong></td><td>Sai cấu trúc rẽ nhánh XOR</td><td class="muted">Ngữ nghĩa / Hành vi</td><td class="num b9"><strong>5</strong> <span class="muted">(5/10)</span></td><td class="num b27"><strong>4</strong> <span class="muted">(3/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="125.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="100.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr class="row-alert"><td><strong>CE4</strong></td><td>Sai cấu trúc song song AND</td><td class="muted">Ngữ nghĩa / Hành vi</td><td class="num b9"><strong>5</strong> <span class="muted">(5/10)</span></td><td class="num b27"><strong>1</strong> <span class="muted">(1/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="125.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="25.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr><td><strong>CE5</strong></td><td>Thiếu điều kiện quan trọng</td><td class="muted">Ngữ nghĩa</td><td class="num b9"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="num b27"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="0.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="0.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr><td><strong>CE6</strong></td><td>Sai điều kiện lặp hoặc thoát lặp</td><td class="muted">Hành vi</td><td class="num b9"><strong>2</strong> <span class="muted">(2/10)</span></td><td class="num b27"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="50.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="0.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr><td><strong>CE7</strong></td><td>Sai hành vi kết thúc quy trình</td><td class="muted">Hành vi</td><td class="num b9"><strong>3</strong> <span class="muted">(3/10)</span></td><td class="num b27"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="75.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="0.0" height="7" rx="2" fill="#64748B"/></svg></td></tr><tr><td><strong>CE8</strong></td><td>Sai vai trò làm thay đổi nghiệp vụ</td><td class="muted">Ngữ nghĩa</td><td class="num b9"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="num b27"><strong>0</strong> <span class="muted">(0/10)</span></td><td class="bar-cell"><svg width="129" height="22" viewBox="0 0 129 22" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="2" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="2" width="0.0" height="7" rx="2" fill="#DC2626"/><rect x="0" y="12" width="125" height="7" rx="2" fill="#F1F5F9"/><rect x="0" y="12" width="0.0" height="7" rx="2" fill="#64748B"/></svg></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3B. Bản đồ Lỗi &amp; Trạng thái Chưa đủ Căn cứ Kết luận (Uncertain) theo Văn bản</h2>
+  <p class="lead">Cột <em>Đối chiếu sau cố định điểm</em> cho biết những văn bản có khác biệt điểm, lỗi hoặc cấu trúc cổng giữa 9B và 27B được khoanh vùng để xác minh lại bằng văn bản nguồn và rubric.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Văn bản</th>
+        <th>Lỗi nghiêm trọng · 9B</th>
+        <th class="num">Uncertain 9B</th>
+        <th>Lỗi nghiêm trọng · 27B</th>
+        <th class="num">Uncertain 27B</th>
+        <th class="center">Đối chiếu 9B–27B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>doc-10.13</strong></td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td class="center"><span class="flag-no">Đồng nhất</span></td></tr><tr><td><strong>doc-10.1</strong></td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td class="center"><span class="flag-no">Đồng nhất</span></td></tr><tr><td><strong>doc-10.12</strong></td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td><span class=ok-mark>Không lỗi</span></td><td class="num">0</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-10.11</strong></td><td>CE3, CE7</td><td class="num">0</td><td>CE3, CE3</td><td class="num">0</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-1.2</strong></td><td>CE1, CE4, CE6</td><td class="num">0</td><td>CE1, CE4</td><td class="num">1</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-10.10</strong></td><td>CE1, CE3</td><td class="num">0</td><td>CE3</td><td class="num">1</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-10.14</strong></td><td>CE3, CE2, CE4, CE7</td><td class="num">0</td><td><span class=ok-mark>Không lỗi</span></td><td class="num">1</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-1.1</strong></td><td>CE3, CE4</td><td class="num">0</td><td><span class=ok-mark>Không lỗi</span></td><td class="num">1</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-1.3</strong></td><td>CE4, CE1, CE6</td><td class="num">0</td><td>CE3</td><td class="num">1</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr><tr><td><strong>doc-1.4</strong></td><td>CE4, CE2, CE3, CE7</td><td class="num">0</td><td>CE2</td><td class="num">0</td><td class="center"><span class="flag-yes">Cần xác minh</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Tổng kết Phân bố Lỗi &amp; Lưu ý Diễn giải (Mục 3):</strong><br>
+    • <strong>Hai lỗi đặc trưng nhất của 9B là <code>CE3</code> (sai XOR: 5/10 văn bản) và <code>CE4</code> (sai song song AND: 5/10 văn bản)</strong> — chiếm 50% tổng số lượt lỗi của 9B (10/20 lượt), tiếp theo là <code>CE1</code> (thiếu bước: 3) và <code>CE7</code> (sai kết thúc: 3). Không xuất hiện <code>CE5</code> hay <code>CE8</code> trên tập 10 văn bản này.<br>
+    • <strong>Khác biệt 9B vs 27B:</strong> Tổng số lượt lỗi của 27B thấp hơn gần 3 lần (7 vs 20 lượt); riêng lỗi song song <code>CE4</code> giảm mạnh từ 5 xuống 1, còn lỗi <code>CE3</code> (XOR) vẫn xuất hiện trên 3 văn bản phức tạp ở cả 27B.<br>
+    • <strong>Phạm vi diễn giải:</strong> Đây là kết quả chạy dò đường trên <strong>N = 10 văn bản PET</strong> nhằm kiểm chứng độ nhạy và tính đầy đủ của khung đánh giá; cần mở rộng đủ 45 văn bản PET và tập chính độc lập kèm kiểm tra chéo thủ công trước khi rút kết luận tổng quát.
+  </div>
+
+  <div class="page-footer">
+    <span>Text-to-BPMN Evaluation Framework · Pilot Dry-Run (N = 10 PET v1.1)</span>
+    <span>Trang 3 / 3</span>
+  </div>
+</div>
+
+</body>
+</html>

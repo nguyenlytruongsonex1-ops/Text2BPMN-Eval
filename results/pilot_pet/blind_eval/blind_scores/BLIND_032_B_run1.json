@@ -1,0 +1,148 @@
+{
+  "blind_sample_id": "BLIND_032_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:09.341319+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 18377.5,
+  "usage": {
+    "prompt_tokens": 4842,
+    "completion_tokens": 2542,
+    "total_tokens": 7384,
+    "cost": 0.013164,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.013164,
+      "upstream_inference_prompt_cost": 0.0036315,
+      "upstream_inference_completions_cost": 0.0095325
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1893,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_032_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 4,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 3,
+      "overall": 3,
+      "rationale": "All core activities and roles from the text are identified accurately. However, the model introduces a disconnected gateway (G4) and an invalid sequence flow from A3 to G2 leading unconditionally to A5, which distorts the sequence logic following supervisor review."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity and gateway labels are clear and well-formulated, but the model contains an isolated dead gateway (G4) with zero connections and redundant gateway G2, reducing readability and structural cleanliness."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "While the core feedback loops (A7 -> A4 -> A3) and the main XOR decisions (G1, G3) are present, activity A3 has two outgoing flows (to G1 and to G2), causing an unintended parallel execution where A5 is reached directly through G2 regardless of the supervisor's decision at G1."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "sequence_flows",
+        "text_evidence": "A supervisor reviews the expense report and approves or rejects the report. ... If the supervisor rejects the report, the employee, who submitted it, is given a chance to edit it ... If the supervisor approves the report, it goes to the treasurer.",
+        "explanation": "Activity A3 has two outgoing sequence flows (one to XOR split G1 and another to G2, which leads straight to A5). This creates an invalid concurrent/bypass path to the treasurer (A5) that circumvents the supervisor's approval XOR gateway."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Evaluation Criteria**\n\nI'm currently scrutinizing BLIND_032_B_run1, focusing on its alignment with the doc-5.4 expense report process. My analysis involves reviewing the provided source text, detailing the employee's submission, and the supervisor's subsequent approval or rejection.\n\n**Refining Process Flows**\n\nI'm now examining the sequence flows stemming from the 'review expense report' activity. Specifically, I'm tracing how rejections lead back to editing and then re-submission, ensuring the supervisor's review is always the next step after any employee edits. This refinement is crucial for capturing the correct iterative process.\n\n**Validating Sequence Flows**\n\nI'm deep into validating the sequence flows, specifically identifying an implicit fork at A3 leading to both G1 and G2. My current focus is understanding why G4 is an isolated node, unconnected and unreachable, and if G2's single incoming flow impacts the rework loop logic.\n\n**Clarifying Workflow Splits**\n\nI'm grappling with a potential duplicate path from A3 to A5, via both G1 and G2. My current concern is that this creates an unstructured parallel or race condition, which seems like a critical error impacting the core workflow logic and behavioral fidelity.\n\n**Revising Workflow Logic**\n\nI'm now questioning the A3 to G2 path, as it seems to imply continuation even after supervisor approval. This suggests a flawed loop join or path modeling, possibly related to critical errors like the orphan gateway G4 or the unintended split at A3.\n\n**Investigating Process Splits**\n\nI'm focusing on the A3 to G2 path and its implications. It appears to incorrectly allow continuation after supervisor approval, suggesting a flawed loop join or path modeling. The disconnected G4 and the split at A3 also contribute to this issue.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_032_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 3,\n    \"overall\": 3,\n    \"rationale\": \"All core activities and roles from the text are identified accurately. However, the model introduces a disconnected gateway (G4) and an invalid sequence flow from A3 to G2 leading unconditionally to A5, which distorts the sequence logic following supervisor review.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity and gateway labels are clear and well-formulated, but the model contains an isolated dead gateway (G4) with zero connections and redundant gateway G2, reducing readability and structural cleanliness.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"While the core feedback loops (A7 -> A4 -> A3) and the main XOR decisions (G1, G3) are present, activity A3 has two outgoing flows (to G1 and to G2), causing an unintended parallel execution where A5 is reached directly through G2 regardless of the supervisor's decision at G1.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"sequence_flows\",\n      \"text_evidence\": \"A supervisor reviews the expense report and approves or rejects the report. ... If the supervisor rejects the report, the employee, who submitted it, is given a chance to edit it ... If the supervisor approves the report, it goes to the treasurer.\",\n      \"explanation\": \"Activity A3 has two outgoing sequence flows (one to XOR split G1 and another to G2, which leads straight to A5). This creates an invalid concurrent/bypass path to the treasurer (A5) that circumvents the supervisor's approval XOR gateway.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "G4"
+      ],
+      "unreachable_from_start": [
+        "G4"
+      ],
+      "cannot_reach_end": [
+        "G4"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)",
+        "Join gateway G4 has in_degree=0 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['G4']",
+        "Unreachable from START: ['G4']",
+        "Cannot reach any end_event: ['G4']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 9,
+      "num_gateways": 4,
+      "num_xor_gateways": 4,
+      "num_and_gateways": 0,
+      "num_loops": 2,
+      "num_sequence_flows": 16,
+      "num_end_events": 1,
+      "graph_density": 0.0762,
+      "avg_gateway_degree": 2.0,
+      "avg_activity_label_words": 3.67,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

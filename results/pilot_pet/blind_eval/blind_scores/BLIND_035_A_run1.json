@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_035_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:12.189273+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 8299.4,
+  "usage": {
+    "prompt_tokens": 3400,
+    "completion_tokens": 1118,
+    "total_tokens": 4518,
+    "cost": 0.0067425,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0067425,
+      "upstream_inference_prompt_cost": 0.00255,
+      "upstream_inference_completions_cost": 0.0041925
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 533,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_035_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 1,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 3,
+      "overall": 2,
+      "rationale": "The candidate completely flattens an explicit XOR decision ('whether any parts are missing and must be procured or if this is not necessary') into a single sequential activity ('Decide if parts need procurement'), omitting the actual procurement activity and decision branches entirely."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity names are grammatically clear, concise, and closely tied to text evidence, although modeling a decision as an ordinary sequential activity reduces structural clarity."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "The candidate models the entire process as a linear sequence, completely omitting the conditional branching logic and execution path for procuring missing parts."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 1
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "A4",
+        "text_evidence": "we need to decide whether any parts are missing and must be procured or if this is not necessary",
+        "explanation": "The model represents a two-way decision as a plain sequential task without an XOR gateway or alternative paths."
+      },
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "must be procured",
+        "explanation": "The activity of procuring missing parts is omitted entirely from the process."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Assessing Data Completeness**\n\nI'm currently focused on determining if all necessary data has been gathered. My next step involves evaluating if any elements are absent and require procurement before production can commence, or if the current dataset is sufficient.\n\n**Evaluating Model Deviations**\n\nI'm investigating discrepancies between the text and the implemented model. Specifically, I'm analyzing how a decision point regarding part procurement is handled, noting potential issues with either the branching structure or the omission of a procurement activity itself.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_035_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 1,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 3,\n    \"overall\": 2,\n    \"rationale\": \"The candidate completely flattens an explicit XOR decision ('whether any parts are missing and must be procured or if this is not necessary') into a single sequential activity ('Decide if parts need procurement'), omitting the actual procurement activity and decision branches entirely.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity names are grammatically clear, concise, and closely tied to text evidence, although modeling a decision as an ordinary sequential activity reduces structural clarity.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"The candidate models the entire process as a linear sequence, completely omitting the conditional branching logic and execution path for procuring missing parts.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 1\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"A4\",\n      \"text_evidence\": \"we need to decide whether any parts are missing and must be procured or if this is not necessary\",\n      \"explanation\": \"The model represents a two-way decision as a plain sequential task without an XOR gateway or alternative paths.\"\n    },\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"must be procured\",\n      \"explanation\": \"The activity of procuring missing parts is omitted entirely from the process.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 6,
+      "num_gateways": 0,
+      "num_xor_gateways": 0,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 7,
+      "num_end_events": 1,
+      "graph_density": 0.125,
+      "avg_gateway_degree": 0.0,
+      "avg_activity_label_words": 5.33,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "process_id": "doc-10.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:51.123235+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469366-qSdIa7ytwHVj4AigzOoB",
+  "latency_ms": 45021.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1064,
+    "completion_tokens": 3336,
+    "total_tokens": 4400,
+    "cost": 0.00895024,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00895024,
+      "upstream_inference_prompt_cost": 0.00027664,
+      "upstream_inference_completions_cost": 0.0086736
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.2\",\n  \"roles\": [\n    {\"id\": \"R1\", \"name\": \"MPON\", \"evidence\": \"The MPON reports the meter operation to the GO.\"},\n    {\"id\": \"R2\", \"name\": \"GO\", \"evidence\": \"The GO examines the application of the MPON.\"},\n    {\"id\": \"R3\", \"name\": \"MPOO\", \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON.\"},\n    {\"id\": \"R4\", \"name\": \"MSPO\", \"evidence\": \"The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"id\": \"R5\", \"name\": \"SP\", \"evidence\": \"The GO informs the SP about the assignment of the MPON.\"}\n  ],\n  \"activities\": [\n    {\"id\": \"A1\", \"name\": \"Report meter operation\", \"role_id\": \"R1\", \"evidence\": \"The MPON reports the meter operation to the GO.\"},\n    {\"id\": \"A2\", \"name\": \"Examine application\", \"role_id\": \"R2\", \"evidence\": \"The GO examines the application of the MPON.\"},\n    {\"id\": \"A3\", \"name\": \"Reject application\", \"role_id\": \"R2\", \"evidence\": \"The GO rejects the application of the MPON\"},\n    {\"id\": \"A4\", \"name\": \"Confirm application\", \"role_id\": \"R2\", \"evidence\": \"the GO confirmes the application of the MPON\"},\n    {\"id\": \"A5\", \"name\": \"Inform MPOO of registration confirmation\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON.\"},\n    {\"id\": \"A6\", \"name\": \"Inform MSPO of registration confirmation\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"id\": \"A7\", \"name\": \"Perform equipment acquisition or changes\", \"role_id\": \"R1\", \"evidence\": \"The MPON and the MPOO perform the equipment acquisition and / or equipment changes.\"},\n    {\"id\": \"A8\", \"name\": \"Inform GO of process failure\", \"role_id\": \"R1\", \"evidence\": \"The MPON informs the GO about the failure of the entire process\"},\n    {\"id\": \"A9\", \"name\": \"Inform GO of process success\", \"role_id\": \"R1\", \"evidence\": \"the MPON informs the GO about the successful completion of the entire process\"},\n    {\"id\": \"A10\", \"name\": \"Inform MPON of transaction failure by deadline\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.\"},\n    {\"id\": \"A11\", \"name\": \"Confirm failure of assignment\", \"role_id\": \"R2\", \"evidence\": \"the GO confirms the failure of the assignment to the MPON\"},\n    {\"id\": \"A12\", \"name\": \"Assign MPON\", \"role_id\": \"R2\", \"evidence\": \"the GO assigns the MPON\"},\n    {\"id\": \"A13\", \"name\": \"Confirm assignment to MPON\", \"role_id\": \"R2\", \"evidence\": \"The GO confirms the assignment to the MPON.\"},\n    {\"id\": \"A14\", \"name\": \"Inform MPOO of assignment failure\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MPOO about the failure of the assignment of the MPON\"},\n    {\"id\": \"A15\", \"name\": \"Inform MPOO of assignment\", \"role_id\": \"R2\", \"evidence\": \"or the GO informs the MPOO about the assignment of the MPON\"},\n    {\"id\": \"A16\", \"name\": \"Inform MSPO of assignment failure\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MSPO about the failure of the assignment of the MPON\"},\n    {\"id\": \"A17\", \"name\": \"Inform MSPO of assignment\", \"role_id\": \"R2\", \"evidence\": \"or the GO informs the MSPO about the assignment of the MPON\"},\n    {\"id\": \"A18\", \"name\": \"Inform SP of assignment\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the SP about the assignment of the MPON.\"}\n  ],\n  \"gateways\": [\n    {\"id\": \"G1\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"reject or confirm application\", \"evidence\": \"The GO rejects the application of the MPON or the GO confirmes the application of the MPON.\"},\n    {\"id\": \"G2\", \"type\": \"AND\", \"role\": \"split\", \"condition\": \"parallel notifications\", \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"id\": \"G3\", \"type\": \"AND\", \"role\": \"join\", \"condition\": \"merge notifications\", \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"id\": \"G4\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"failure or success report\", \"evidence\": \"The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process.\"},\n    {\"id\": \"G5\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"timeout or report received\", \"evidence\": \"if after a maximum time limit no message of the MPON is present at the GO\"},\n    {\"id\": \"G6\", \"type\": \"XOR\", \"role\": \"join\", \"condition\": \"merge failure/success paths\", \"evidence\": \"If the MPON informs the GO about the failure... If the MPON informs the GO about the successful completion...\"},\n    {\"id\": \"G7\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"failure or success assignment\", \"evidence\": \"The GO informs the MPOO about the failure of the assignment of the MPON or the GO informs the MPOO about the assignment of the MPON.\"},\n    {\"id\": \"G8\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"failure or success assignment MSPO\", \"evidence\": \"The GO informs the MSPO about the failure of the assignment of the MPON or the GO informs the MSPO about the assignment of the MPON.\"},\n    {\"id\": \"G9\", \"type\": \"AND\", \"role\": \"join\", \"condition\": \"merge final notifications\", \"evidence\": \"The GO informs the MPOO... The GO informs the MSPO... The GO informs the SP...\"}\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"The MPON reports the meter operation to the GO.\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"The GO examines the application of the MPON.\"},\n    {\"from\": \"A2\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"The GO rejects the application of the MPON or the GO confirmes the application of the MPON.\"},\n    {\"from\": \"G1\", \"to\": \"A3\", \"condition\": \"reject\", \"evidence\": \"The GO rejects the application of the MPON\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"confirm\", \"evidence\": \"the GO confirmes the application of the MPON\"},\n    {\"from\": \"A3\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"The GO rejects the application of the MPON\"},\n    {\"from\": \"A4\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"from\": \"G2\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON.\"},\n    {\"from\": \"G2\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"from\": \"A5\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO informs the MPOO about the registration confirmation of the MPON.\"},\n    {\"from\": \"A6\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the registration confirmation of the MPON.\"},\n    {\"from\": \"G3\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"The MPON and the MPOO perform the equipment acquisition and / or equipment changes.\"},\n    {\"from\": \"A7\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process.\"},\n    {\"from\": \"G4\", \"to\": \"A8\", \"condition\": \"failure\", \"evidence\": \"The MPON informs the GO about the failure of the entire process\"},\n    {\"from\": \"G4\", \"to\": \"A9\", \"condition\": \"success\", \"evidence\": \"the MPON informs the GO about the successful completion of the entire process\"},\n    {\"from\": \"A8\", \"to\": \"G6\", \"condition\": null, \"evidence\": \"If the MPON informs the GO about the failure of the entire process\"},\n    {\"from\": \"A9\", \"to\": \"G6\", \"condition\": null, \"evidence\": \"If the MPON informs the GO about the successful completion of the overall process\"},\n    {\"from\": \"G6\", \"to\": \"G5\", \"condition\": null, \"evidence\": \"The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.\"},\n    {\"from\": \"G5\", \"to\": \"A10\", \"condition\": \"timeout\", \"evidence\": \"if after a maximum time limit no message of the MPON is present at the GO\"},\n    {\"from\": \"G5\", \"to\": \"A11\", \"condition\": \"failure reported\", \"evidence\": \"If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON.\"},\n    {\"from\": \"G5\", \"to\": \"A12\", \"condition\": \"success reported\", \"evidence\": \"If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON.\"},\n    {\"from\": \"A10\", \"to\": \"END_2\", \"condition\": null, \"evidence\": \"The GO informs the MPON about the failure of the overall transaction by deadline\"},\n    {\"from\": \"A11\", \"to\": \"A13\", \"condition\": null, \"evidence\": \"the GO confirms the failure of the assignment to the MPON\"},\n    {\"from\": \"A12\", \"to\": \"A13\", \"condition\": null, \"evidence\": \"the GO assigns the MPON\"},\n    {\"from\": \"A13\", \"to\": \"G7\", \"condition\": null, \"evidence\": \"The GO informs the MPOO about the failure of the assignment of the MPON or the GO informs the MPOO about the assignment of the MPON.\"},\n    {\"from\": \"G7\", \"to\": \"A14\", \"condition\": \"failure\", \"evidence\": \"The GO informs the MPOO about the failure of the assignment of the MPON\"},\n    {\"from\": \"G7\", \"to\": \"A15\", \"condition\": \"assignment\", \"evidence\": \"or the GO informs the MPOO about the assignment of the MPON\"},\n    {\"from\": \"A14\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"The GO informs the MPOO about the failure of the assignment of the MPON\"},\n    {\"from\": \"A15\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"or the GO informs the MPOO about the assignment of the MPON\"},\n    {\"from\": \"A13\", \"to\": \"G8\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the failure of the assignment of the MPON or the GO informs the MSPO about the assignment of the MPON.\"},\n    {\"from\": \"G8\", \"to\": \"A16\", \"condition\": \"failure\", \"evidence\": \"The GO informs the MSPO about the failure of the assignment of the MPON\"},\n    {\"from\": \"G8\", \"to\": \"A17\", \"condition\": \"assignment\", \"evidence\": \"or the GO informs the MSPO about the assignment of the MPON\"},\n    {\"from\": \"A16\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the failure of the assignment of the MPON\"},\n    {\"from\": \"A17\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"or the GO informs the MSPO about the assignment of the MPON\"},\n    {\"from\": \"A13\", \"to\": \"A18\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of the MPON.\"},\n    {\"from\": \"A18\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of the MPON.\"},\n    {\"from\": \"G9\", \"to\": \"END_3\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of the MPON.\"}\n  ],\n  \"end_events\": [\"END_1\", \"END_2\", \"END_3\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MPON",
+        "evidence": "The MPON reports the meter operation to the GO."
+      },
+      {
+        "id": "R2",
+        "name": "GO",
+        "evidence": "The GO examines the application of the MPON."
+      },
+      {
+        "id": "R3",
+        "name": "MPOO",
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "R4",
+        "name": "MSPO",
+        "evidence": "The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "R5",
+        "name": "SP",
+        "evidence": "The GO informs the SP about the assignment of the MPON."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Report meter operation",
+        "role_id": "R1",
+        "evidence": "The MPON reports the meter operation to the GO."
+      },
+      {
+        "id": "A2",
+        "name": "Examine application",
+        "role_id": "R2",
+        "evidence": "The GO examines the application of the MPON."
+      },
+      {
+        "id": "A3",
+        "name": "Reject application",
+        "role_id": "R2",
+        "evidence": "The GO rejects the application of the MPON"
+      },
+      {
+        "id": "A4",
+        "name": "Confirm application",
+        "role_id": "R2",
+        "evidence": "the GO confirmes the application of the MPON"
+      },
+      {
+        "id": "A5",
+        "name": "Inform MPOO of registration confirmation",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "A6",
+        "name": "Inform MSPO of registration confirmation",
+        "role_id": "R2",
+        "evidence": "The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "A7",
+        "name": "Perform equipment acquisition or changes",
+        "role_id": "R1",
+        "evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes."
+      },
+      {
+        "id": "A8",
+        "name": "Inform GO of process failure",
+        "role_id": "R1",
+        "evidence": "The MPON informs the GO about the failure of the entire process"
+      },
+      {
+        "id": "A9",
+        "name": "Inform GO of process success",
+        "role_id": "R1",
+        "evidence": "the MPON informs the GO about the successful completion of the entire process"
+      },
+      {
+        "id": "A10",
+        "name": "Inform MPON of transaction failure by deadline",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO."
+      },
+      {
+        "id": "A11",
+        "name": "Confirm failure of assignment",
+        "role_id": "R2",
+        "evidence": "the GO confirms the failure of the assignment to the MPON"
+      },
+      {
+        "id": "A12",
+        "name": "Assign MPON",
+        "role_id": "R2",
+        "evidence": "the GO assigns the MPON"
+      },
+      {
+        "id": "A13",
+        "name": "Confirm assignment to MPON",
+        "role_id": "R2",
+        "evidence": "The GO confirms the assignment to the MPON."
+      },
+      {
+        "id": "A14",
+        "name": "Inform MPOO of assignment failure",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPOO about the failure of the assignment of the MPON"
+      },
+      {
+        "id": "A15",
+        "name": "Inform MPOO of assignment",
+        "role_id": "R2",
+        "evidence": "or the GO informs the MPOO about the assignment of the MPON"
+      },
+      {
+        "id": "A16",
+        "name": "Inform MSPO of assignment failure",
+        "role_id": "R2",
+        "evidence": "The GO informs the MSPO about the failure of the assignment of the MPON"
+      },
+      {
+        "id": "A17",
+        "name": "Inform MSPO of assignment",
+        "role_id": "R2",
+        "evidence": "or the GO informs the MSPO about the assignment of the MPON"
+      },
+      {
+        "id": "A18",
+        "name": "Inform SP of assignment",
+        "role_id": "R2",
+        "evidence": "The GO informs the SP about the assignment of the MPON."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "reject or confirm application",
+        "evidence": "The GO rejects the application of the MPON or the GO confirmes the application of the MPON."
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "split",
+        "condition": "parallel notifications",
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "join",
+        "condition": "merge notifications",
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "split",
+        "condition": "failure or success report",
+        "evidence": "The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process."
+      },
+      {
+        "id": "G5",
+        "type": "XOR",
+        "role": "split",
+        "condition": "timeout or report received",
+        "evidence": "if after a maximum time limit no message of the MPON is present at the GO"
+      },
+      {
+        "id": "G6",
+        "type": "XOR",
+        "role": "join",
+        "condition": "merge failure/success paths",
+        "evidence": "If the MPON informs the GO about the failure... If the MPON informs the GO about the successful completion..."
+      },
+      {
+        "id": "G7",
+        "type": "XOR",
+        "role": "split",
+        "condition": "failure or success assignment",
+        "evidence": "The GO informs the MPOO about the failure of the assignment of the MPON or the GO informs the MPOO about the assignment of the MPON."
+      },
+      {
+        "id": "G8",
+        "type": "XOR",
+        "role": "split",
+        "condition": "failure or success assignment MSPO",
+        "evidence": "The GO informs the MSPO about the failure of the assignment of the MPON or the GO informs the MSPO about the assignment of the MPON."
+      },
+      {
+        "id": "G9",
+        "type": "AND",
+        "role": "join",
+        "condition": "merge final notifications",
+        "evidence": "The GO informs the MPOO... The GO informs the MSPO... The GO informs the SP..."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MPON reports the meter operation to the GO."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The GO examines the application of the MPON."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The GO rejects the application of the MPON or the GO confirmes the application of the MPON."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "reject",
+        "evidence": "The GO rejects the application of the MPON"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "confirm",
+        "evidence": "the GO confirmes the application of the MPON"
+      },
+      {
+        "from": "A3",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The GO rejects the application of the MPON"
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON. The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "from": "G2",
+        "to": "A5",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON."
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "from": "A5",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the registration confirmation of the MPON."
+      },
+      {
+        "from": "A6",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the registration confirmation of the MPON."
+      },
+      {
+        "from": "G3",
+        "to": "A7",
+        "condition": null,
+        "evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes."
+      },
+      {
+        "from": "A7",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process."
+      },
+      {
+        "from": "G4",
+        "to": "A8",
+        "condition": "failure",
+        "evidence": "The MPON informs the GO about the failure of the entire process"
+      },
+      {
+        "from": "G4",
+        "to": "A9",
+        "condition": "success",
+        "evidence": "the MPON informs the GO about the successful completion of the entire process"
+      },
+      {
+        "from": "A8",
+        "to": "G6",
+        "condition": null,
+        "evidence": "If the MPON informs the GO about the failure of the entire process"
+      },
+      {
+        "from": "A9",
+        "to": "G6",
+        "condition": null,
+        "evidence": "If the MPON informs the GO about the successful completion of the overall process"
+      },
+      {
+        "from": "G6",
+        "to": "G5",
+        "condition": null,
+        "evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO."
+      },
+      {
+        "from": "G5",
+        "to": "A10",
+        "condition": "timeout",
+        "evidence": "if after a maximum time limit no message of the MPON is present at the GO"
+      },
+      {
+        "from": "G5",
+        "to": "A11",
+        "condition": "failure reported",
+        "evidence": "If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON."
+      },
+      {
+        "from": "G5",
+        "to": "A12",
+        "condition": "success reported",
+        "evidence": "If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON."
+      },
+      {
+        "from": "A10",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "The GO informs the MPON about the failure of the overall transaction by deadline"
+      },
+      {
+        "from": "A11",
+        "to": "A13",
+        "condition": null,
+        "evidence": "the GO confirms the failure of the assignment to the MPON"
+      },
+      {
+        "from": "A12",
+        "to": "A13",
+        "condition": null,
+        "evidence": "the GO assigns the MPON"
+      },
+      {
+        "from": "A13",
+        "to": "G7",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the failure of the assignment of the MPON or the GO informs the MPOO about the assignment of the MPON."
+      },
+      {
+        "from": "G7",
+        "to": "A14",
+        "condition": "failure",
+        "evidence": "The GO informs the MPOO about the failure of the assignment of the MPON"
+      },
+      {
+        "from": "G7",
+        "to": "A15",
+        "condition": "assignment",
+        "evidence": "or the GO informs the MPOO about the assignment of the MPON"
+      },
+      {
+        "from": "A14",
+        "to": "G9",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the failure of the assignment of the MPON"
+      },
+      {
+        "from": "A15",
+        "to": "G9",
+        "condition": null,
+        "evidence": "or the GO informs the MPOO about the assignment of the MPON"
+      },
+      {
+        "from": "A13",
+        "to": "G8",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the failure of the assignment of the MPON or the GO informs the MSPO about the assignment of the MPON."
+      },
+      {
+        "from": "G8",
+        "to": "A16",
+        "condition": "failure",
+        "evidence": "The GO informs the MSPO about the failure of the assignment of the MPON"
+      },
+      {
+        "from": "G8",
+        "to": "A17",
+        "condition": "assignment",
+        "evidence": "or the GO informs the MSPO about the assignment of the MPON"
+      },
+      {
+        "from": "A16",
+        "to": "G9",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the failure of the assignment of the MPON"
+      },
+      {
+        "from": "A17",
+        "to": "G9",
+        "condition": null,
+        "evidence": "or the GO informs the MSPO about the assignment of the MPON"
+      },
+      {
+        "from": "A13",
+        "to": "A18",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the MPON."
+      },
+      {
+        "from": "A18",
+        "to": "G9",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the MPON."
+      },
+      {
+        "from": "G9",
+        "to": "END_3",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the MPON."
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2",
+      "END_3"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 5,
+    "num_activities": 18,
+    "num_gateways": 9,
+    "num_xor_gateways": 6,
+    "num_and_gateways": 3,
+    "num_loops": 0,
+    "num_sequence_flows": 37,
+    "num_end_events": 3,
+    "graph_density": 0.0398,
+    "avg_gateway_degree": 3.44,
+    "avg_activity_label_words": 4.06,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

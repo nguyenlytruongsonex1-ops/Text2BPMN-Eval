@@ -1,0 +1,356 @@
+{
+  "process_id": "doc-3.5",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:17:30.917601+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469427-0BviS0LIHUhHyEJnbjhG",
+  "latency_ms": 23214.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 952,
+    "completion_tokens": 2193,
+    "total_tokens": 3145,
+    "cost": 0.00892398,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00892398,
+      "upstream_inference_prompt_cost": 0.00037128,
+      "upstream_inference_completions_cost": 0.0085527
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-3.5\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Mail Clerk\",\n      \"evidence\": \"the Mail Clerk sorts the unopened mail\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Registry\",\n      \"evidence\": \"When the mail is received by the Registry\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Assistant Registry Manager\",\n      \"evidence\": \"the Assistant Registry Manager within the Registry performs a quality check\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"Cashier\",\n      \"evidence\": \"provided to the Cashier\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Collect mail\",\n      \"role_id\": null,\n      \"evidence\": \"Mail from the party is collected on a daily basis\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Sort unopened mail\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the Mail Clerk sorts the unopened mail into the various business areas\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Distribute mail\",\n      \"role_id\": null,\n      \"evidence\": \"The mail is then distributed\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Open and sort mail\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"it is opened and sorted into groups for distribution\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Register mail\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"thus registered in a manual incoming Mail Register\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Perform quality check\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"performs a quality check\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Compile rejection list\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"a list of requisition explaining the reason for rejection is compiled\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Send rejection list\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"sent back to the party\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Capture matter details\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the matter details (types of action) are captured\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Provide details to Cashier\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"provided to the Cashier\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Take applicable fees\",\n      \"role_id\": \"R4\",\n      \"evidence\": \"who takes the applicable fees attached to the mail\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Prepare envelope\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"puts the receipt and copied documents into an envelope\"\n    },\n    {\n      \"id\": \"A13\",\n      \"name\": \"Post envelope to party\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"posts it to the party\"\n    },\n    {\n      \"id\": \"A14\",\n      \"name\": \"Capture party details\",\n      \"role_id\": \"R4\",\n      \"evidence\": \"the Cashier captures the Party Details\"\n    },\n    {\n      \"id\": \"A15\",\n      \"name\": \"Print physical court file\",\n      \"role_id\": \"R4\",\n      \"evidence\": \"prints the Physical Court File\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"If the mail is not compliant\",\n      \"evidence\": \"If the mail is not compliant... Otherwise\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"At this point... Meantime\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"At this point... Meantime\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"Mail from the party is collected on a daily basis\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"Within this unit, the Mail Clerk sorts the unopened mail\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"The mail is then distributed\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"When the mail is received by the Registry, it is opened\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"and thus registered in a manual incoming Mail Register\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"Afterwards, the Assistant Registry Manager... performs a quality check\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"If the mail is not compliant\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A7\",\n      \"condition\": \"not compliant\",\n      \"evidence\": \"If the mail is not compliant, a list of requisition... is compiled\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"and sent back to the party\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"sent back to the party\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A9\",\n      \"condition\": \"compliant\",\n      \"evidence\": \"Otherwise, the matter details... are captured\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"and provided to the Cashier\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"A11\",\n      \"condition\": null,\n      \"evidence\": \"who takes the applicable fees attached to the mail\"\n    },\n    {\n      \"from\": \"A11\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"At this point... Meantime\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A12\",\n      \"condition\": null,\n      \"evidence\": \"At this point, the Assistant Registry Manager puts the receipt...\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A14\",\n      \"condition\": null,\n      \"evidence\": \"Meantime, the Cashier captures the Party Details\"\n    },\n    {\n      \"from\": \"A12\",\n      \"to\": \"A13\",\n      \"condition\": null,\n      \"evidence\": \"and posts it to the party\"\n    },\n    {\n      \"from\": \"A14\",\n      \"to\": \"A15\",\n      \"condition\": null,\n      \"evidence\": \"and prints the Physical Court File\"\n    },\n    {\n      \"from\": \"A13\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"posts it to the party\"\n    },\n    {\n      \"from\": \"A15\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"prints the Physical Court File\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"posts it to the party... prints the Physical Court File\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-3.5",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Mail Clerk",
+        "evidence": "the Mail Clerk sorts the unopened mail"
+      },
+      {
+        "id": "R2",
+        "name": "Registry",
+        "evidence": "When the mail is received by the Registry"
+      },
+      {
+        "id": "R3",
+        "name": "Assistant Registry Manager",
+        "evidence": "the Assistant Registry Manager within the Registry performs a quality check"
+      },
+      {
+        "id": "R4",
+        "name": "Cashier",
+        "evidence": "provided to the Cashier"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Collect mail",
+        "role_id": null,
+        "evidence": "Mail from the party is collected on a daily basis"
+      },
+      {
+        "id": "A2",
+        "name": "Sort unopened mail",
+        "role_id": "R1",
+        "evidence": "the Mail Clerk sorts the unopened mail into the various business areas"
+      },
+      {
+        "id": "A3",
+        "name": "Distribute mail",
+        "role_id": null,
+        "evidence": "The mail is then distributed"
+      },
+      {
+        "id": "A4",
+        "name": "Open and sort mail",
+        "role_id": "R2",
+        "evidence": "it is opened and sorted into groups for distribution"
+      },
+      {
+        "id": "A5",
+        "name": "Register mail",
+        "role_id": "R2",
+        "evidence": "thus registered in a manual incoming Mail Register"
+      },
+      {
+        "id": "A6",
+        "name": "Perform quality check",
+        "role_id": "R3",
+        "evidence": "performs a quality check"
+      },
+      {
+        "id": "A7",
+        "name": "Compile rejection list",
+        "role_id": "R3",
+        "evidence": "a list of requisition explaining the reason for rejection is compiled"
+      },
+      {
+        "id": "A8",
+        "name": "Send rejection list",
+        "role_id": "R3",
+        "evidence": "sent back to the party"
+      },
+      {
+        "id": "A9",
+        "name": "Capture matter details",
+        "role_id": "R3",
+        "evidence": "the matter details (types of action) are captured"
+      },
+      {
+        "id": "A10",
+        "name": "Provide details to Cashier",
+        "role_id": "R3",
+        "evidence": "provided to the Cashier"
+      },
+      {
+        "id": "A11",
+        "name": "Take applicable fees",
+        "role_id": "R4",
+        "evidence": "who takes the applicable fees attached to the mail"
+      },
+      {
+        "id": "A12",
+        "name": "Prepare envelope",
+        "role_id": "R3",
+        "evidence": "puts the receipt and copied documents into an envelope"
+      },
+      {
+        "id": "A13",
+        "name": "Post envelope to party",
+        "role_id": "R3",
+        "evidence": "posts it to the party"
+      },
+      {
+        "id": "A14",
+        "name": "Capture party details",
+        "role_id": "R4",
+        "evidence": "the Cashier captures the Party Details"
+      },
+      {
+        "id": "A15",
+        "name": "Print physical court file",
+        "role_id": "R4",
+        "evidence": "prints the Physical Court File"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "If the mail is not compliant",
+        "evidence": "If the mail is not compliant... Otherwise"
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "At this point... Meantime"
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "At this point... Meantime"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "Mail from the party is collected on a daily basis"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Within this unit, the Mail Clerk sorts the unopened mail"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "The mail is then distributed"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "When the mail is received by the Registry, it is opened"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "and thus registered in a manual incoming Mail Register"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "Afterwards, the Assistant Registry Manager... performs a quality check"
+      },
+      {
+        "from": "A6",
+        "to": "G1",
+        "condition": null,
+        "evidence": "If the mail is not compliant"
+      },
+      {
+        "from": "G1",
+        "to": "A7",
+        "condition": "not compliant",
+        "evidence": "If the mail is not compliant, a list of requisition... is compiled"
+      },
+      {
+        "from": "A7",
+        "to": "A8",
+        "condition": null,
+        "evidence": "and sent back to the party"
+      },
+      {
+        "from": "A8",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "sent back to the party"
+      },
+      {
+        "from": "G1",
+        "to": "A9",
+        "condition": "compliant",
+        "evidence": "Otherwise, the matter details... are captured"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "and provided to the Cashier"
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "condition": null,
+        "evidence": "who takes the applicable fees attached to the mail"
+      },
+      {
+        "from": "A11",
+        "to": "G2",
+        "condition": null,
+        "evidence": "At this point... Meantime"
+      },
+      {
+        "from": "G2",
+        "to": "A12",
+        "condition": null,
+        "evidence": "At this point, the Assistant Registry Manager puts the receipt..."
+      },
+      {
+        "from": "G2",
+        "to": "A14",
+        "condition": null,
+        "evidence": "Meantime, the Cashier captures the Party Details"
+      },
+      {
+        "from": "A12",
+        "to": "A13",
+        "condition": null,
+        "evidence": "and posts it to the party"
+      },
+      {
+        "from": "A14",
+        "to": "A15",
+        "condition": null,
+        "evidence": "and prints the Physical Court File"
+      },
+      {
+        "from": "A13",
+        "to": "G3",
+        "condition": null,
+        "evidence": "posts it to the party"
+      },
+      {
+        "from": "A15",
+        "to": "G3",
+        "condition": null,
+        "evidence": "prints the Physical Court File"
+      },
+      {
+        "from": "G3",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "posts it to the party... prints the Physical Court File"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 4,
+    "num_activities": 15,
+    "num_gateways": 3,
+    "num_xor_gateways": 1,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 21,
+    "num_end_events": 2,
+    "graph_density": 0.05,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

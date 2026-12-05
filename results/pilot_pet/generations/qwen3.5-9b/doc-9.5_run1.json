@@ -1,0 +1,358 @@
+{
+  "process_id": "doc-9.5",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:07.413973+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469365-MIv0FBmYukJ1tuuck9Ln",
+  "latency_ms": 2290.9,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 913,
+    "completion_tokens": 2109,
+    "total_tokens": 3022,
+    "cost": 0.000333077,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000333077,
+      "upstream_inference_prompt_cost": 7.5779e-05,
+      "upstream_inference_completions_cost": 0.000257298
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-9.5\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Employee\",\n      \"evidence\": \"if the employee does not already have one\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"System\",\n      \"evidence\": \"a new account must be created\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Supervisor\",\n      \"evidence\": \"require approval of the supervisor\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Create Account\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"a new account must be created if the employee does not already have one\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Review Report\",\n      \"role_id\": \"null\",\n      \"evidence\": \"The report is then reviewed for automatic approval\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Auto Approve Small Amount\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Amounts under $200 are automatically approved\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Request Supervisor Approval\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"amounts equal to or over $200 require approval of the supervisor\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Send Rejection Notice\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the employee must receive a rejection notice by email\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Process Direct Deposit\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the reimbursement goes to the employees direct deposit bank account\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Send Progress Email\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the employee must receive an approval in progress email\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Stop Process and Send Cancellation\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the process is stopped and the employee receives an email cancellation notice\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Re-submit Expense Report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"must re-submit the expense report\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Account exists?\",\n      \"evidence\": \"if the employee does not already have one\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Amount < $200?\",\n      \"evidence\": \"Amounts under $200 are automatically approved, whereas amounts equal to or over $200\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"In case of rejection... Otherwise...\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": \"Time > 7 days AND Time <= 30 days\",\n      \"evidence\": \"If the request is not completed in 7 days... If the request is not finished within 30 days\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the request is not completed in 7 days... If the request is not finished within 30 days\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"START\",\n      \"exit_condition\": \"Expense Report Completed\",\n      \"body\": [\"A1\", \"A2\"],\n      \"evidence\": \"After the Expense Report is received... The report is then reviewed\"\n    },\n    {\n      \"id\": \"L2\",\n      \"entry\": \"A8\",\n      \"exit_condition\": \"Cancellation Sent\",\n      \"body\": [\"A9\"],\n      \"evidence\": \"must re-submit the expense report\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"After the Expense Report is received\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A1\",\n      \"condition\": \"No existing account\",\n      \"evidence\": \"if the employee does not already have one\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"G1\",\n      \"condition\": \"Existing account found\",\n      \"evidence\": \"if the employee does not already have one\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A2\",\n      \"condition\": \"Account exists\",\n      \"evidence\": \"The report is then reviewed\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"reviewed for automatic approval\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A3\",\n      \"condition\": \"Amount < $200\",\n      \"evidence\": \"Amounts under $200 are automatically approved\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"automatically approved\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A4\",\n      \"condition\": \"Amount >= $200\",\n      \"evidence\": \"whereas amounts equal to or over $200\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"require approval of the supervisor\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"END_1\",\n      \"condition\": \"Approved\",\n      \"evidence\": \"Otherwise, the reimbursement goes to the employees direct deposit bank account\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A5\",\n      \"condition\": \"Rejected\",\n      \"evidence\": \"In case of rejection\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"receive a rejection notice by email\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"In case of rejection\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A7\",\n      \"condition\": \"Days > 7 AND Days <= 30\",\n      \"evidence\": \"If the request is not completed in 7 days\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G5\",\n      \"condition\": null,\n      \"evidence\": \"employee must receive an approval in progress email\"\n    },\n    {\n      \"from\": \"G5\",\n      \"to\": \"END_3\",\n      \"condition\": null,\n      \"evidence\": \"approval in progress email\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A8\",\n      \"condition\": \"Days > 30\",\n      \"evidence\": \"If the request is not finished within 30 days\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"G5\",\n      \"condition\": null,\n      \"evidence\": \"process is stopped and the employee receives an email cancellation notice\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"and the employee receives an email cancellation notice\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"END_4\",\n      \"condition\": null,\n      \"evidence\": \"must re-submit the expense report\"\n    }\n  ],\n  \"end_events\": [\"END_1\", \"END_2\", \"END_3\", \"END_4\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-9.5",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Employee",
+        "evidence": "if the employee does not already have one"
+      },
+      {
+        "id": "R2",
+        "name": "System",
+        "evidence": "a new account must be created"
+      },
+      {
+        "id": "R3",
+        "name": "Supervisor",
+        "evidence": "require approval of the supervisor"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Create Account",
+        "role_id": "R2",
+        "evidence": "a new account must be created if the employee does not already have one"
+      },
+      {
+        "id": "A2",
+        "name": "Review Report",
+        "role_id": "null",
+        "evidence": "The report is then reviewed for automatic approval"
+      },
+      {
+        "id": "A3",
+        "name": "Auto Approve Small Amount",
+        "role_id": "R2",
+        "evidence": "Amounts under $200 are automatically approved"
+      },
+      {
+        "id": "A4",
+        "name": "Request Supervisor Approval",
+        "role_id": "R3",
+        "evidence": "amounts equal to or over $200 require approval of the supervisor"
+      },
+      {
+        "id": "A5",
+        "name": "Send Rejection Notice",
+        "role_id": "R2",
+        "evidence": "the employee must receive a rejection notice by email"
+      },
+      {
+        "id": "A6",
+        "name": "Process Direct Deposit",
+        "role_id": "R2",
+        "evidence": "the reimbursement goes to the employees direct deposit bank account"
+      },
+      {
+        "id": "A7",
+        "name": "Send Progress Email",
+        "role_id": "R2",
+        "evidence": "the employee must receive an approval in progress email"
+      },
+      {
+        "id": "A8",
+        "name": "Stop Process and Send Cancellation",
+        "role_id": "R2",
+        "evidence": "the process is stopped and the employee receives an email cancellation notice"
+      },
+      {
+        "id": "A9",
+        "name": "Re-submit Expense Report",
+        "role_id": "R1",
+        "evidence": "must re-submit the expense report"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Account exists?",
+        "evidence": "if the employee does not already have one"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Amount < $200?",
+        "evidence": "Amounts under $200 are automatically approved, whereas amounts equal to or over $200"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "In case of rejection... Otherwise..."
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "split",
+        "condition": "Time > 7 days AND Time <= 30 days",
+        "evidence": "If the request is not completed in 7 days... If the request is not finished within 30 days"
+      },
+      {
+        "id": "G5",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the request is not completed in 7 days... If the request is not finished within 30 days"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "START",
+        "exit_condition": "Expense Report Completed",
+        "body": [
+          "A1",
+          "A2"
+        ],
+        "evidence": "After the Expense Report is received... The report is then reviewed"
+      },
+      {
+        "id": "L2",
+        "entry": "A8",
+        "exit_condition": "Cancellation Sent",
+        "body": [
+          "A9"
+        ],
+        "evidence": "must re-submit the expense report"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "G1",
+        "condition": null,
+        "evidence": "After the Expense Report is received"
+      },
+      {
+        "from": "G1",
+        "to": "A1",
+        "condition": "No existing account",
+        "evidence": "if the employee does not already have one"
+      },
+      {
+        "from": "A1",
+        "to": "G1",
+        "condition": "Existing account found",
+        "evidence": "if the employee does not already have one"
+      },
+      {
+        "from": "G1",
+        "to": "A2",
+        "condition": "Account exists",
+        "evidence": "The report is then reviewed"
+      },
+      {
+        "from": "A2",
+        "to": "G2",
+        "condition": null,
+        "evidence": "reviewed for automatic approval"
+      },
+      {
+        "from": "G2",
+        "to": "A3",
+        "condition": "Amount < $200",
+        "evidence": "Amounts under $200 are automatically approved"
+      },
+      {
+        "from": "A3",
+        "to": "G3",
+        "condition": null,
+        "evidence": "automatically approved"
+      },
+      {
+        "from": "G2",
+        "to": "A4",
+        "condition": "Amount >= $200",
+        "evidence": "whereas amounts equal to or over $200"
+      },
+      {
+        "from": "A4",
+        "to": "G3",
+        "condition": null,
+        "evidence": "require approval of the supervisor"
+      },
+      {
+        "from": "G3",
+        "to": "END_1",
+        "condition": "Approved",
+        "evidence": "Otherwise, the reimbursement goes to the employees direct deposit bank account"
+      },
+      {
+        "from": "G3",
+        "to": "A5",
+        "condition": "Rejected",
+        "evidence": "In case of rejection"
+      },
+      {
+        "from": "A5",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "receive a rejection notice by email"
+      },
+      {
+        "from": "A5",
+        "to": "G4",
+        "condition": null,
+        "evidence": "In case of rejection"
+      },
+      {
+        "from": "G4",
+        "to": "A7",
+        "condition": "Days > 7 AND Days <= 30",
+        "evidence": "If the request is not completed in 7 days"
+      },
+      {
+        "from": "A7",
+        "to": "G5",
+        "condition": null,
+        "evidence": "employee must receive an approval in progress email"
+      },
+      {
+        "from": "G5",
+        "to": "END_3",
+        "condition": null,
+        "evidence": "approval in progress email"
+      },
+      {
+        "from": "G4",
+        "to": "A8",
+        "condition": "Days > 30",
+        "evidence": "If the request is not finished within 30 days"
+      },
+      {
+        "from": "A8",
+        "to": "G5",
+        "condition": null,
+        "evidence": "process is stopped and the employee receives an email cancellation notice"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "and the employee receives an email cancellation notice"
+      },
+      {
+        "from": "A9",
+        "to": "END_4",
+        "condition": null,
+        "evidence": "must re-submit the expense report"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2",
+      "END_3",
+      "END_4"
+    ]
+  },
+  "q1_validity": {
+    "passed": false,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": false,
+    "errors": [
+      "Activity A2 references unknown role_id null",
+      "loops[0] unknown entry=START"
+    ]
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A6"
+    ],
+    "unreachable_from_start": [
+      "A6"
+    ],
+    "cannot_reach_end": [
+      "A6"
+    ],
+    "gateway_degree_warnings": [],
+    "errors": [
+      "Isolated nodes: ['A6']",
+      "Unreachable from START: ['A6']",
+      "Cannot reach any end_event: ['A6']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 9,
+    "num_gateways": 5,
+    "num_xor_gateways": 3,
+    "num_and_gateways": 2,
+    "num_loops": 2,
+    "num_sequence_flows": 20,
+    "num_end_events": 4,
+    "graph_density": 0.0585,
+    "avg_gateway_degree": 3.4,
+    "avg_activity_label_words": 3.11,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

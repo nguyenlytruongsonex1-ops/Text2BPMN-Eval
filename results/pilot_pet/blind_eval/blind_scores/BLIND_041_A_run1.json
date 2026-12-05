@@ -1,0 +1,171 @@
+{
+  "blind_sample_id": "BLIND_041_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:41.136000+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 12743.1,
+  "usage": {
+    "prompt_tokens": 6202,
+    "completion_tokens": 1649,
+    "total_tokens": 7851,
+    "cost": 0.01083525,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01083525,
+      "upstream_inference_prompt_cost": 0.0046515,
+      "upstream_inference_completions_cost": 0.00618375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 833,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_041_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 2,
+      "s2_no_hallucination": 3,
+      "s3_conditions": 2,
+      "s4_roles": 3,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "Activity A2 ('Check Account Defaulter Table') is defined but completely disconnected from the sequence flow (A1 transitions directly to G1). Furthermore, gateway G1 routes 'no new records' to G3 which has zero outgoing flows (dead end), while routing 'new records found' to check the CRM system, inverting the business logic stated in the text."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity names and condition labels are descriptive, but structural disconnects (isolated nodes A2 and G12, dead-ended gateway G3, and an empty role name for R4) significantly hurt readability and structural coherence."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Execution halts entirely if no new records are found because G3 has no outgoing sequence flow. Additionally, A2 is unreachable, and sending an alert at A7 prematurely terminates the process at END_1 rather than proceeding to the afternoon checks described in the text."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 3
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE2",
+        "ir_location": "A2",
+        "text_evidence": "and then it is checked to see whether the Account Defaulter table has new records",
+        "explanation": "Activity A2 is defined but has no incoming or outgoing sequence flows; flow moves directly from A1 to G1, completely omitting A2 from process execution."
+      },
+      {
+        "code": "CE3",
+        "ir_location": "G1",
+        "text_evidence": "If no new records are found, then the process should check the CRM system to see whether new returns have been filed.",
+        "explanation": "G1 routes 'no new records' to G3 (which has no outgoing edges, dead-ending the process) and 'new records found' to A3, contradicting the text logic."
+      },
+      {
+        "code": "CE7",
+        "ir_location": "A7",
+        "text_evidence": "All of this must be completed by 2: 30 pm, if it is not, then an alert should be sent to the supervisor. Once the new defaulting account report has been completed, check the CRM system...",
+        "explanation": "A7 leads directly to END_1, terminating the process upon sending an alert instead of proceeding to subsequent checks."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Candidate IR**\n\nI'm currently reviewing the candidate IR, and some automated checks have flagged critical issues. Specifically, I've identified a referential integrity error related to role R4 having an empty string name. Additionally, there are isolated nodes A2 and G12, and G3 is also presenting problems.\n\n**Evaluating Process Logic**\n\nI'm diving deeper into the process logic now. It seems the branching at G1 has inverted conditions, leading to a deadlock on the \"no new records\" path, while G3 appears to be a dead end. A2 and G12 are also isolated nodes. Furthermore, the alert flow at A7 doesn't seem to correctly loop back to CRM checks as described.\n\n**Clarifying Logic Flaws**\n\nI'm zeroing in on specific logic flaws. Activities A2, G3, and G12 are problematic; A2 is unlinked, G3 is a dead end with inverted branching, and G12 is isolated. Additionally, role R4 possesses an empty name. Scores are being finalized based on these observations.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_041_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 2,\n    \"s2_no_hallucination\": 3,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 3,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"Activity A2 ('Check Account Defaulter Table') is defined but completely disconnected from the sequence flow (A1 transitions directly to G1). Furthermore, gateway G1 routes 'no new records' to G3 which has zero outgoing flows (dead end), while routing 'new records found' to check the CRM system, inverting the business logic stated in the text.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity names and condition labels are descriptive, but structural disconnects (isolated nodes A2 and G12, dead-ended gateway G3, and an empty role name for R4) significantly hurt readability and structural coherence.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Execution halts entirely if no new records are found because G3 has no outgoing sequence flow. Additionally, A2 is unreachable, and sending an alert at A7 prematurely terminates the process at END_1 rather than proceeding to the afternoon checks described in the text.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"A2\",\n      \"text_evidence\": \"and then it is checked to see whether the Account Defaulter table has new records\",\n      \"explanation\": \"Activity A2 is defined but has no incoming or outgoing sequence flows; flow moves directly from A1 to G1, completely omitting A2 from process execution.\"\n    },\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G1\",\n      \"text_evidence\": \"If no new records are found, then the process should check the CRM system to see whether new returns have been filed.\",\n      \"explanation\": \"G1 routes 'no new records' to G3 (which has no outgoing edges, dead-ending the process) and 'new records found' to A3, contradicting the text logic.\"\n    },\n    {\n      \"code\": \"CE7\",\n      \"ir_location\": \"A7\",\n      \"text_evidence\": \"All of this must be completed by 2: 30 pm, if it is not, then an alert should be sent to the supervisor. Once the new defaulting account report has been completed, check the CRM system...\",\n      \"explanation\": \"A7 leads directly to END_1, terminating the process upon sending an alert instead of proceeding to subsequent checks.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": false,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": false,
+      "referential_integrity_ok": false,
+      "errors": [
+        "roles[3] missing id or name",
+        "Activity A4 references unknown role_id R4"
+      ]
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "A2",
+        "G12"
+      ],
+      "unreachable_from_start": [
+        "A2",
+        "G12"
+      ],
+      "cannot_reach_end": [
+        "A2",
+        "G12",
+        "G3"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)",
+        "Split gateway G3 has out_degree=0 (<2)",
+        "Join gateway G4 has in_degree=1 (<2)",
+        "Join gateway G8 has in_degree=1 (<2)",
+        "Join gateway G10 has in_degree=1 (<2)",
+        "Join gateway G12 has in_degree=0 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['A2', 'G12']",
+        "Unreachable from START: ['A2', 'G12']",
+        "Cannot reach any end_event: ['A2', 'G12', 'G3']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 7,
+      "num_activities": 10,
+      "num_gateways": 12,
+      "num_xor_gateways": 12,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 26,
+      "num_end_events": 3,
+      "graph_density": 0.04,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 4.6,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

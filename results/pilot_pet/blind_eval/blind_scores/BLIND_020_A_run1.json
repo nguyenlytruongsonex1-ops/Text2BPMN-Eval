@@ -1,0 +1,161 @@
+{
+  "blind_sample_id": "BLIND_020_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:14.540627+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10118.7,
+  "usage": {
+    "prompt_tokens": 8793,
+    "completion_tokens": 1220,
+    "total_tokens": 10013,
+    "cost": 0.01116975,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01116975,
+      "upstream_inference_prompt_cost": 0.00659475,
+      "upstream_inference_completions_cost": 0.004575
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 419,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_020_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 3,
+      "s4_roles": 2,
+      "s5_sequence_alignment": 3,
+      "overall": 3,
+      "rationale": "Most activities from the text are captured, but several structural and semantic errors exist. 'Old Supplier' was omitted from the role list, causing Old Supplier activities (A22) to be misassigned to Grid Operator (CE8). Gateway G1 conflates error checking with customer existence, omitting the valid path where a customer already exists without errors. G8 is defined as an isolated join node without incoming or outgoing flows."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity names are concise and understandable. However, readability suffers from orphan nodes (G8 is completely isolated), dead-end activities (A23 has no outgoing sequence flow), and uncoordinated dual branching from A18 directly into an end event while continuing execution."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Multiple behavioral issues are present: A18 branches simultaneously to END_2 and A19 without a gateway, terminating the process prematurely on one path (CE7); A23 (Import Meter Data) is a dead end that never reaches an end event despite the text stating 'The process of winning a new customer ends here'; and G8 is disconnected."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 2
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE8",
+        "ir_location": "A22",
+        "text_evidence": "Likewise the old supplier creates and sends the final billing to the customer.",
+        "explanation": "The role for A22 is assigned to R3 (Grid Operator) instead of the Old Supplier, distorting performer responsibility."
+      },
+      {
+        "code": "CE7",
+        "ir_location": "sequence_flows[27]",
+        "text_evidence": "Depending on the customer's acceptance / rejection the process flow at customer service either ends (in case of withdrawal) or continues (in case of a confirmation).",
+        "explanation": "A18 has an outgoing flow leading directly to END_2 while simultaneously flowing to A19, incorrectly terminating the confirmation path immediately instead of continuing."
+      },
+      {
+        "code": "CE7",
+        "ir_location": "A23",
+        "text_evidence": "After receiving the meter data customer service imports the meter data to systems that require the information. The process of winning a new customer ends here.",
+        "explanation": "A23 has no outgoing flow to an end event, causing this process branch to hang and never terminate."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Candidate Issues**\n\nI'm currently focused on pinpointing specific problems within the candidate IR. It appears G8 is an isolated node, and A23 seems to be a dead-end, lacking any outgoing connections. I'm continuing to investigate A18 and other potential issues.\n\n**Identifying Process Flow Errors**\n\nI've identified a critical flow error at A18, where termination and continuation to A19 occur simultaneously without a split gateway. Additionally, I'm seeing a missing bypass in G1 for the \"customer exists\" scenario, and G2 is incorrectly configured as a join with only one incoming path. A23 remains a dead-end, and A22's role designation appears mismatched with its described activity.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_020_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 3,\n    \"s4_roles\": 2,\n    \"s5_sequence_alignment\": 3,\n    \"overall\": 3,\n    \"rationale\": \"Most activities from the text are captured, but several structural and semantic errors exist. 'Old Supplier' was omitted from the role list, causing Old Supplier activities (A22) to be misassigned to Grid Operator (CE8). Gateway G1 conflates error checking with customer existence, omitting the valid path where a customer already exists without errors. G8 is defined as an isolated join node without incoming or outgoing flows.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity names are concise and understandable. However, readability suffers from orphan nodes (G8 is completely isolated), dead-end activities (A23 has no outgoing sequence flow), and uncoordinated dual branching from A18 directly into an end event while continuing execution.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Multiple behavioral issues are present: A18 branches simultaneously to END_2 and A19 without a gateway, terminating the process prematurely on one path (CE7); A23 (Import Meter Data) is a dead end that never reaches an end event despite the text stating 'The process of winning a new customer ends here'; and G8 is disconnected.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\"present_in_text\": true, \"score\": 3},\n    \"xor\": {\"present_in_text\": true, \"score\": 3},\n    \"and\": {\"present_in_text\": true, \"score\": 3},\n    \"loop\": {\"present_in_text\": true, \"score\": 4},\n    \"multi_role\": {\"present_in_text\": true, \"score\": 2}\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE8\",\n      \"ir_location\": \"A22\",\n      \"text_evidence\": \"Likewise the old supplier creates and sends the final billing to the customer.\",\n      \"explanation\": \"The role for A22 is assigned to R3 (Grid Operator) instead of the Old Supplier, distorting performer responsibility.\"\n    },\n    {\n      \"code\": \"CE7\",\n      \"ir_location\": \"sequence_flows[27]\",\n      \"text_evidence\": \"Depending on the customer's acceptance / rejection the process flow at customer service either ends (in case of withdrawal) or continues (in case of a confirmation).\",\n      \"explanation\": \"A18 has an outgoing flow leading directly to END_2 while simultaneously flowing to A19, incorrectly terminating the confirmation path immediately instead of continuing.\"\n    },\n    {\n      \"code\": \"CE7\",\n      \"ir_location\": \"A23\",\n      \"text_evidence\": \"After receiving the meter data customer service imports the meter data to systems that require the information. The process of winning a new customer ends here.\",\n      \"explanation\": \"A23 has no outgoing flow to an end event, causing this process branch to hang and never terminate.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "G8"
+      ],
+      "unreachable_from_start": [
+        "G8"
+      ],
+      "cannot_reach_end": [
+        "A23",
+        "G8"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)",
+        "Join gateway G8 has in_degree=0 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['G8']",
+        "Unreachable from START: ['G8']",
+        "Cannot reach any end_event: ['A23', 'G8']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 23,
+      "num_gateways": 8,
+      "num_xor_gateways": 6,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 37,
+      "num_end_events": 3,
+      "graph_density": 0.0311,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 3.74,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

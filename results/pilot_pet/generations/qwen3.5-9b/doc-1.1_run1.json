@@ -1,0 +1,338 @@
+{
+  "process_id": "doc-1.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:13:52.521835+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796465629-jk7B1rOYWv2sy6H9AFo1",
+  "latency_ms": 2950.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 960,
+    "completion_tokens": 1868,
+    "total_tokens": 2828,
+    "cost": 0.0006302,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0006302,
+      "upstream_inference_prompt_cost": 0.0001632,
+      "upstream_inference_completions_cost": 0.000467
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-1.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Sales Department\",\n      \"evidence\": \"Whenever the sales department receives an order\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Storehouse\",\n      \"evidence\": \"The storehouse immediately processes the part list of the order\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Engineering Department\",\n      \"evidence\": \"the engineering department prepares everything for the assembling of the ordered bicycle\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Receive Order\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"receives an order\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Reject or Accept Order\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"a member of the sales department can then reject or accept the order\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Inform Storehouse and Engineering\",\n      \"role_id\": \"null\",\n      \"evidence\": \"the storehouse and the engineering department are informed\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Process Part List\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"processes the part list of the order\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Check Part Availability\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"checks the required quantity of each part\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Reserve Part\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"it is reserved\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Back-order Part\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"it is back-ordered\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Prepare Assembly\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the engineering department prepares everything for the assembling\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Assemble Bicycle\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the engineering department assembles the bicycle\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Ship Bicycle\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the sales department ships the bicycle to the customer\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Order Rejected vs Accepted\",\n      \"evidence\": \"reject or accept the order\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the storehouse has successfully reserved or back-ordered every item... and the preparation activity has finished\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": \"Part Available vs Not Available\",\n      \"evidence\": \"If the part is available in-house... If it is not available\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"This procedure is repeated for each item on the part list\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G4\",\n      \"exit_condition\": \"All items processed\",\n      \"body\": [\"A4\", \"A5\", \"G3\", \"A6/A7\"],\n      \"evidence\": \"This procedure is repeated for each item on the part list\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"new process instance is created\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"can then reject or accept the order\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"END_1\",\n      \"condition\": \"Rejected\",\n      \"evidence\": \"In the former case, the process instance is finished\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": \"Accepted\",\n      \"evidence\": \"In the latter case, the storehouse and the engineering department are informed\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"immediately processes the part list\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"checks the required quantity\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"If the part is available in-house\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A6\",\n      \"condition\": \"Available\",\n      \"evidence\": \"it is reserved\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A7\",\n      \"condition\": \"Not Available\",\n      \"evidence\": \"it is back-ordered\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"repeated for each item\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"repeated for each item\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A5\",\n      \"condition\": \"More Items\",\n      \"evidence\": \"repeated for each item\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"G2\",\n      \"condition\": \"All Items Done\",\n      \"evidence\": \"successfully reserved or back-ordered every item\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"in the meantime... prepares everything\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"G2\",\n      \"condition\": \"Preparation Finished\",\n      \"evidence\": \"preparation activity has finished\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"assembles the bicycle\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"ships the bicycle to the customer\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"finishes the process instance\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-1.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Sales Department",
+        "evidence": "Whenever the sales department receives an order"
+      },
+      {
+        "id": "R2",
+        "name": "Storehouse",
+        "evidence": "The storehouse immediately processes the part list of the order"
+      },
+      {
+        "id": "R3",
+        "name": "Engineering Department",
+        "evidence": "the engineering department prepares everything for the assembling of the ordered bicycle"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Receive Order",
+        "role_id": "R1",
+        "evidence": "receives an order"
+      },
+      {
+        "id": "A2",
+        "name": "Reject or Accept Order",
+        "role_id": "R1",
+        "evidence": "a member of the sales department can then reject or accept the order"
+      },
+      {
+        "id": "A3",
+        "name": "Inform Storehouse and Engineering",
+        "role_id": "null",
+        "evidence": "the storehouse and the engineering department are informed"
+      },
+      {
+        "id": "A4",
+        "name": "Process Part List",
+        "role_id": "R2",
+        "evidence": "processes the part list of the order"
+      },
+      {
+        "id": "A5",
+        "name": "Check Part Availability",
+        "role_id": "R2",
+        "evidence": "checks the required quantity of each part"
+      },
+      {
+        "id": "A6",
+        "name": "Reserve Part",
+        "role_id": "R2",
+        "evidence": "it is reserved"
+      },
+      {
+        "id": "A7",
+        "name": "Back-order Part",
+        "role_id": "R2",
+        "evidence": "it is back-ordered"
+      },
+      {
+        "id": "A8",
+        "name": "Prepare Assembly",
+        "role_id": "R3",
+        "evidence": "the engineering department prepares everything for the assembling"
+      },
+      {
+        "id": "A9",
+        "name": "Assemble Bicycle",
+        "role_id": "R3",
+        "evidence": "the engineering department assembles the bicycle"
+      },
+      {
+        "id": "A10",
+        "name": "Ship Bicycle",
+        "role_id": "R1",
+        "evidence": "the sales department ships the bicycle to the customer"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Order Rejected vs Accepted",
+        "evidence": "reject or accept the order"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the storehouse has successfully reserved or back-ordered every item... and the preparation activity has finished"
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "split",
+        "condition": "Part Available vs Not Available",
+        "evidence": "If the part is available in-house... If it is not available"
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "This procedure is repeated for each item on the part list"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G4",
+        "exit_condition": "All items processed",
+        "body": [
+          "A4",
+          "A5",
+          "G3",
+          "A6/A7"
+        ],
+        "evidence": "This procedure is repeated for each item on the part list"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "new process instance is created"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "can then reject or accept the order"
+      },
+      {
+        "from": "A2",
+        "to": "END_1",
+        "condition": "Rejected",
+        "evidence": "In the former case, the process instance is finished"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": "Accepted",
+        "evidence": "In the latter case, the storehouse and the engineering department are informed"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "immediately processes the part list"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "checks the required quantity"
+      },
+      {
+        "from": "A5",
+        "to": "G3",
+        "condition": null,
+        "evidence": "If the part is available in-house"
+      },
+      {
+        "from": "G3",
+        "to": "A6",
+        "condition": "Available",
+        "evidence": "it is reserved"
+      },
+      {
+        "from": "G3",
+        "to": "A7",
+        "condition": "Not Available",
+        "evidence": "it is back-ordered"
+      },
+      {
+        "from": "A6",
+        "to": "G4",
+        "condition": null,
+        "evidence": "repeated for each item"
+      },
+      {
+        "from": "A7",
+        "to": "G4",
+        "condition": null,
+        "evidence": "repeated for each item"
+      },
+      {
+        "from": "G4",
+        "to": "A5",
+        "condition": "More Items",
+        "evidence": "repeated for each item"
+      },
+      {
+        "from": "G4",
+        "to": "G2",
+        "condition": "All Items Done",
+        "evidence": "successfully reserved or back-ordered every item"
+      },
+      {
+        "from": "A3",
+        "to": "A8",
+        "condition": null,
+        "evidence": "in the meantime... prepares everything"
+      },
+      {
+        "from": "A8",
+        "to": "G2",
+        "condition": "Preparation Finished",
+        "evidence": "preparation activity has finished"
+      },
+      {
+        "from": "G2",
+        "to": "A9",
+        "condition": null,
+        "evidence": "assembles the bicycle"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "ships the bicycle to the customer"
+      },
+      {
+        "from": "A10",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "finishes the process instance"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": false,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": false,
+    "errors": [
+      "Activity A3 references unknown role_id null",
+      "loops[0] unknown body node=A6/A7"
+    ]
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "G1"
+    ],
+    "unreachable_from_start": [
+      "G1"
+    ],
+    "cannot_reach_end": [
+      "G1"
+    ],
+    "gateway_degree_warnings": [
+      "Split gateway G1 has out_degree=0 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['G1']",
+      "Unreachable from START: ['G1']",
+      "Cannot reach any end_event: ['G1']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 10,
+    "num_gateways": 4,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 2,
+    "num_loops": 1,
+    "num_sequence_flows": 18,
+    "num_end_events": 2,
+    "graph_density": 0.0662,
+    "avg_gateway_degree": 2.5,
+    "avg_activity_label_words": 2.6,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

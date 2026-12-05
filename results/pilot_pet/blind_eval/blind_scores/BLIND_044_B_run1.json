@@ -1,0 +1,139 @@
+{
+  "blind_sample_id": "BLIND_044_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:58.531308+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 12370.5,
+  "usage": {
+    "prompt_tokens": 3573,
+    "completion_tokens": 1535,
+    "total_tokens": 5108,
+    "cost": 0.008436,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008436,
+      "upstream_inference_prompt_cost": 0.00267975,
+      "upstream_inference_completions_cost": 0.00575625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1007,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_044_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 3,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "All core activities are accurately identified and sequenced. However, role assignment has minor issues: literal string 'null' was used instead of JSON null, and A6 was left unassigned despite the text explicitly naming 'the Support Office'."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Labels are concise, clear, and follow standard verb-noun formatting. The schema issue of using string 'null' for role_id slightly impairs data integrity."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The strictly sequential end-to-end execution flow precisely mirrors the narrative sequence described in the text."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": false,
+        "score": null
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE8",
+        "ir_location": "A6",
+        "text_evidence": "the Support Office then produces minutes including any Action Points for each Committee Member",
+        "explanation": "Activity A6 failed to assign the role to Support Office / Support Officer, leaving role_id as literal string 'null' despite an explicit performer in the text."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Considering Candidate IR Models**\n\nI'm currently analyzing candidate IR models, specifically focusing on doc-9.4. My current task involves processing text related to calendar and meeting folder updates by a Support Officer, once dates are finalized by the Coordination Unit.\n\n**Analyzing Task Dependencies**\n\nI'm currently mapping out the dependencies between identified activities. Specifically, I'm clarifying the roles and timing for minute production and QA checks, noting some ambiguities in the existing text. My focus is on ensuring these steps are accurately represented for our IR model.\n\n**Refining Activity Roles**\n\nI'm revisiting the activity definitions, particularly around \"null\" role assignments. It appears some activities, like A6 which states the \"Support Office then produces minutes,\" have a clearly identifiable actor that wasn't captured. I'm also questioning whether \"dates are finalized\" should be a trigger event rather than a full activity.\n\n**Mapping Support Office Roles**\n\nI'm refining the mapping of roles to activities, particularly focusing on how the \"Support Office\" is represented. I've noted that activity A6 explicitly states the Support Office produces minutes, but the model currently assigns a \"null\" role, which I believe constitutes a CE8 error as it changes business meaning. I'm also assessing whether \"Read related documents\" is a distinct activity or a precondition.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_044_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 3,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"All core activities are accurately identified and sequenced. However, role assignment has minor issues: literal string 'null' was used instead of JSON null, and A6 was left unassigned despite the text explicitly naming 'the Support Office'.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Labels are concise, clear, and follow standard verb-noun formatting. The schema issue of using string 'null' for role_id slightly impairs data integrity.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The strictly sequential end-to-end execution flow precisely mirrors the narrative sequence described in the text.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE8\",\n      \"ir_location\": \"A6\",\n      \"text_evidence\": \"the Support Office then produces minutes including any Action Points for each Committee Member\",\n      \"explanation\": \"Activity A6 failed to assign the role to Support Office / Support Officer, leaving role_id as literal string 'null' despite an explicit performer in the text.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": false,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": false,
+      "errors": [
+        "Activity A3 references unknown role_id null",
+        "Activity A6 references unknown role_id null",
+        "Activity A8 references unknown role_id null"
+      ]
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 9,
+      "num_gateways": 0,
+      "num_xor_gateways": 0,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 10,
+      "num_end_events": 1,
+      "graph_density": 0.0909,
+      "avg_gateway_degree": 0.0,
+      "avg_activity_label_words": 4.44,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "process_id": "doc-9.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:18:56.937647+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469512-Ul5qPoxHGFtsQ2srxbOw",
+  "latency_ms": 24151.6,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 952,
+    "completion_tokens": 2414,
+    "total_tokens": 3366,
+    "cost": 0.00978588,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00978588,
+      "upstream_inference_prompt_cost": 0.00037128,
+      "upstream_inference_completions_cost": 0.0094146
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-9.1\",\n  \"roles\": [],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Backup database\",\n      \"role_id\": null,\n      \"evidence\": \"the database is backed up\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Check Account Defaulter table for new records\",\n      \"role_id\": null,\n      \"evidence\": \"checked to see whether the Account Defaulter table has new records\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Check CRM system for new returns\",\n      \"role_id\": null,\n      \"evidence\": \"check the CRM system to see whether new returns have been filed\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Register defaulting accounts and customers\",\n      \"role_id\": null,\n      \"evidence\": \"register all defaulting accounts and customers\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Produce table of defaulting accounts\",\n      \"role_id\": null,\n      \"evidence\": \"produce another table of defaulting accounts\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Send table to account management\",\n      \"role_id\": null,\n      \"evidence\": \"send to account management\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Send alert to supervisor\",\n      \"role_id\": null,\n      \"evidence\": \"an alert should be sent to the supervisor\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Reconcile with existing account defaulters table\",\n      \"role_id\": null,\n      \"evidence\": \"reconcile with the existing account defaulters table\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Send message to supervisor\",\n      \"role_id\": null,\n      \"evidence\": \"a supervisor should be sent a message\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"whether the Account Defaulter table has new records\",\n      \"evidence\": \"If no new records are found\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"whether new returns have been filed\",\n      \"evidence\": \"If new returns exist\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"if the defaulting client codes have not been previously advised\",\n      \"evidence\": \"If the defaulting client codes have not been previously advised\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"All of this must be completed by 2: 30 pm\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"if it is not [completed by 2:30 pm]\",\n      \"evidence\": \"if it is not, then an alert should be sent to the supervisor\"\n    },\n    {\n      \"id\": \"G6\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"Once the new defaulting account report has been completed\"\n    },\n    {\n      \"id\": \"G7\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"whether new returns have been filed\",\n      \"evidence\": \"If new returns have been filed\"\n    },\n    {\n      \"id\": \"G8\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"This must be completed by 4: 0 pm\"\n    },\n    {\n      \"id\": \"G9\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"otherwise [not completed by 4:00 pm]\",\n      \"evidence\": \"otherwise a supervisor should be sent a message\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"Every weekday morning, the database is backed up\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"and then it is checked\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"checked to see whether the Account Defaulter table has new records\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"no new records\",\n      \"evidence\": \"If no new records are found\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"G4\",\n      \"condition\": \"new records found\",\n      \"evidence\": \"If no new records are found\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"see whether new returns have been filed\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A4\",\n      \"condition\": \"new returns exist\",\n      \"evidence\": \"If new returns exist\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"G4\",\n      \"condition\": \"no new returns\",\n      \"evidence\": \"If new returns exist\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"register all defaulting accounts and customers\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A5\",\n      \"condition\": \"codes not previously advised\",\n      \"evidence\": \"If the defaulting client codes have not been previously advised\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"G4\",\n      \"condition\": \"codes previously advised\",\n      \"evidence\": \"If the defaulting client codes have not been previously advised\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"produce another table of defaulting accounts and send to account management\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"send to account management\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"G5\",\n      \"condition\": null,\n      \"evidence\": \"All of this must be completed by 2: 30 pm\"\n    },\n    {\n      \"from\": \"G5\",\n      \"to\": \"A7\",\n      \"condition\": \"not completed by 2:30 pm\",\n      \"evidence\": \"if it is not, then an alert should be sent to the supervisor\"\n    },\n    {\n      \"from\": \"G5\",\n      \"to\": \"G6\",\n      \"condition\": \"completed by 2:30 pm\",\n      \"evidence\": \"if it is not, then an alert should be sent to the supervisor\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G6\",\n      \"condition\": null,\n      \"evidence\": \"an alert should be sent to the supervisor\"\n    },\n    {\n      \"from\": \"G6\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"Once the new defaulting account report has been completed, check the CRM system\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G7\",\n      \"condition\": null,\n      \"evidence\": \"check the CRM system to see whether new returns have been filed\"\n    },\n    {\n      \"from\": \"G7\",\n      \"to\": \"A8\",\n      \"condition\": \"new returns filed\",\n      \"evidence\": \"If new returns have been filed\"\n    },\n    {\n      \"from\": \"G7\",\n      \"to\": \"G8\",\n      \"condition\": \"no new returns filed\",\n      \"evidence\": \"If new returns have been filed\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"G8\",\n      \"condition\": null,\n      \"evidence\": \"reconcile with the existing account defaulters table\"\n    },\n    {\n      \"from\": \"G8\",\n      \"to\": \"G9\",\n      \"condition\": null,\n      \"evidence\": \"This must be completed by 4: 0 pm\"\n    },\n    {\n      \"from\": \"G9\",\n      \"to\": \"A9\",\n      \"condition\": \"not completed by 4:00 pm\",\n      \"evidence\": \"otherwise a supervisor should be sent a message\"\n    },\n    {\n      \"from\": \"G9\",\n      \"to\": \"END_1\",\n      \"condition\": \"completed by 4:00 pm\",\n      \"evidence\": \"otherwise a supervisor should be sent a message\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"a supervisor should be sent a message\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-9.1",
+    "roles": [],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Backup database",
+        "role_id": null,
+        "evidence": "the database is backed up"
+      },
+      {
+        "id": "A2",
+        "name": "Check Account Defaulter table for new records",
+        "role_id": null,
+        "evidence": "checked to see whether the Account Defaulter table has new records"
+      },
+      {
+        "id": "A3",
+        "name": "Check CRM system for new returns",
+        "role_id": null,
+        "evidence": "check the CRM system to see whether new returns have been filed"
+      },
+      {
+        "id": "A4",
+        "name": "Register defaulting accounts and customers",
+        "role_id": null,
+        "evidence": "register all defaulting accounts and customers"
+      },
+      {
+        "id": "A5",
+        "name": "Produce table of defaulting accounts",
+        "role_id": null,
+        "evidence": "produce another table of defaulting accounts"
+      },
+      {
+        "id": "A6",
+        "name": "Send table to account management",
+        "role_id": null,
+        "evidence": "send to account management"
+      },
+      {
+        "id": "A7",
+        "name": "Send alert to supervisor",
+        "role_id": null,
+        "evidence": "an alert should be sent to the supervisor"
+      },
+      {
+        "id": "A8",
+        "name": "Reconcile with existing account defaulters table",
+        "role_id": null,
+        "evidence": "reconcile with the existing account defaulters table"
+      },
+      {
+        "id": "A9",
+        "name": "Send message to supervisor",
+        "role_id": null,
+        "evidence": "a supervisor should be sent a message"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "whether the Account Defaulter table has new records",
+        "evidence": "If no new records are found"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "split",
+        "condition": "whether new returns have been filed",
+        "evidence": "If new returns exist"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "if the defaulting client codes have not been previously advised",
+        "evidence": "If the defaulting client codes have not been previously advised"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "All of this must be completed by 2: 30 pm"
+      },
+      {
+        "id": "G5",
+        "type": "XOR",
+        "role": "split",
+        "condition": "if it is not [completed by 2:30 pm]",
+        "evidence": "if it is not, then an alert should be sent to the supervisor"
+      },
+      {
+        "id": "G6",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "Once the new defaulting account report has been completed"
+      },
+      {
+        "id": "G7",
+        "type": "XOR",
+        "role": "split",
+        "condition": "whether new returns have been filed",
+        "evidence": "If new returns have been filed"
+      },
+      {
+        "id": "G8",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "This must be completed by 4: 0 pm"
+      },
+      {
+        "id": "G9",
+        "type": "XOR",
+        "role": "split",
+        "condition": "otherwise [not completed by 4:00 pm]",
+        "evidence": "otherwise a supervisor should be sent a message"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "Every weekday morning, the database is backed up"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "and then it is checked"
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "checked to see whether the Account Defaulter table has new records"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "no new records",
+        "evidence": "If no new records are found"
+      },
+      {
+        "from": "G1",
+        "to": "G4",
+        "condition": "new records found",
+        "evidence": "If no new records are found"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "see whether new returns have been filed"
+      },
+      {
+        "from": "G2",
+        "to": "A4",
+        "condition": "new returns exist",
+        "evidence": "If new returns exist"
+      },
+      {
+        "from": "G2",
+        "to": "G4",
+        "condition": "no new returns",
+        "evidence": "If new returns exist"
+      },
+      {
+        "from": "A4",
+        "to": "G3",
+        "condition": null,
+        "evidence": "register all defaulting accounts and customers"
+      },
+      {
+        "from": "G3",
+        "to": "A5",
+        "condition": "codes not previously advised",
+        "evidence": "If the defaulting client codes have not been previously advised"
+      },
+      {
+        "from": "G3",
+        "to": "G4",
+        "condition": "codes previously advised",
+        "evidence": "If the defaulting client codes have not been previously advised"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "produce another table of defaulting accounts and send to account management"
+      },
+      {
+        "from": "A6",
+        "to": "G4",
+        "condition": null,
+        "evidence": "send to account management"
+      },
+      {
+        "from": "G4",
+        "to": "G5",
+        "condition": null,
+        "evidence": "All of this must be completed by 2: 30 pm"
+      },
+      {
+        "from": "G5",
+        "to": "A7",
+        "condition": "not completed by 2:30 pm",
+        "evidence": "if it is not, then an alert should be sent to the supervisor"
+      },
+      {
+        "from": "G5",
+        "to": "G6",
+        "condition": "completed by 2:30 pm",
+        "evidence": "if it is not, then an alert should be sent to the supervisor"
+      },
+      {
+        "from": "A7",
+        "to": "G6",
+        "condition": null,
+        "evidence": "an alert should be sent to the supervisor"
+      },
+      {
+        "from": "G6",
+        "to": "A3",
+        "condition": null,
+        "evidence": "Once the new defaulting account report has been completed, check the CRM system"
+      },
+      {
+        "from": "A3",
+        "to": "G7",
+        "condition": null,
+        "evidence": "check the CRM system to see whether new returns have been filed"
+      },
+      {
+        "from": "G7",
+        "to": "A8",
+        "condition": "new returns filed",
+        "evidence": "If new returns have been filed"
+      },
+      {
+        "from": "G7",
+        "to": "G8",
+        "condition": "no new returns filed",
+        "evidence": "If new returns have been filed"
+      },
+      {
+        "from": "A8",
+        "to": "G8",
+        "condition": null,
+        "evidence": "reconcile with the existing account defaulters table"
+      },
+      {
+        "from": "G8",
+        "to": "G9",
+        "condition": null,
+        "evidence": "This must be completed by 4: 0 pm"
+      },
+      {
+        "from": "G9",
+        "to": "A9",
+        "condition": "not completed by 4:00 pm",
+        "evidence": "otherwise a supervisor should be sent a message"
+      },
+      {
+        "from": "G9",
+        "to": "END_1",
+        "condition": "completed by 4:00 pm",
+        "evidence": "otherwise a supervisor should be sent a message"
+      },
+      {
+        "from": "A9",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "a supervisor should be sent a message"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 0,
+    "num_activities": 9,
+    "num_gateways": 9,
+    "num_xor_gateways": 9,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 26,
+    "num_end_events": 1,
+    "graph_density": 0.0684,
+    "avg_gateway_degree": 3.22,
+    "avg_activity_label_words": 4.89,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

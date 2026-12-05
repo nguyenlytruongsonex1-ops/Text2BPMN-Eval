@@ -1,0 +1,330 @@
+{
+  "process_id": "doc-10.3",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:43.695071+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469341-xJquYStisMtsbX69LoyL",
+  "latency_ms": 2477.6,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 944,
+    "completion_tokens": 2103,
+    "total_tokens": 3047,
+    "cost": 0.000334918,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000334918,
+      "upstream_inference_prompt_cost": 7.8352e-05,
+      "upstream_inference_completions_cost": 0.000256566
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.3\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"MPOO\",\n      \"evidence\": \"The MPOO deregisters at the GO.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"GO\",\n      \"evidence\": \"The GO verifies the deregistration.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Deregister\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MPOO deregisters at the GO.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Verify Deregistration\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO verifies the deregistration.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Reject Deregistration\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO rejects the deregistration of the MPOO\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Preliminarily Confirm Deregistration\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"or the GO preliminarily confirms the deregistration of the MPOO.\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Prepare Readmission\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO prepares the readmission of the measuring point.\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Oblige to Continue Operations\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Optionally, the GO may oblige the MPOO to continue the operations.\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Confirm Continuation\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO.\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Perform Equipment Acquisition/Changes\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO performs the equipment acquisition and / or equipment changes.\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Assign GO as MPO\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO assigns the GO as MPO.\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Inform MPOO of Assignment Change\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO.\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Inform MSPO of Assignment\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO informs the MSPO about the assignment of the GO.\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Inform SP of Assignment\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The GO informs the SP about the assignment of the GO.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"Optionally, the GO may oblige the MPOO to continue the operations. If the GO binds the MPOO to continue the operation...\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"Optionally, the GO may oblige the MPOO to continue the operations.\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The GO performs the equipment acquisition and / or equipment changes.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The MPOO deregisters at the GO.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The GO verifies the deregistration.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"The GO rejects the deregistration of the MPOO\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"or the GO preliminarily confirms the deregistration of the MPOO.\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The GO rejects the deregistration of the MPOO\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"The GO prepares the readmission of the measuring point.\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"Optionally, the GO may oblige the MPOO to continue the operations.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"Optionally, the GO may oblige the MPOO to continue the operations.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"The GO performs the equipment acquisition and / or equipment changes.\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO.\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO.\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"The GO performs the equipment acquisition and / or equipment changes.\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"The GO assigns the GO as MPO.\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO.\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"A11\",\n      \"condition\": null,\n      \"evidence\": \"The GO informs the MSPO about the assignment of the GO.\"\n    },\n    {\n      \"from\": \"A11\",\n      \"to\": \"A12\",\n      \"condition\": null,\n      \"evidence\": \"The GO informs the SP about the assignment of the GO.\"\n    },\n    {\n      \"from\": \"A12\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"The GO informs the SP about the assignment of the GO.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.3",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MPOO",
+        "evidence": "The MPOO deregisters at the GO."
+      },
+      {
+        "id": "R2",
+        "name": "GO",
+        "evidence": "The GO verifies the deregistration."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Deregister",
+        "role_id": "R1",
+        "evidence": "The MPOO deregisters at the GO."
+      },
+      {
+        "id": "A2",
+        "name": "Verify Deregistration",
+        "role_id": "R2",
+        "evidence": "The GO verifies the deregistration."
+      },
+      {
+        "id": "A3",
+        "name": "Reject Deregistration",
+        "role_id": "R2",
+        "evidence": "The GO rejects the deregistration of the MPOO"
+      },
+      {
+        "id": "A4",
+        "name": "Preliminarily Confirm Deregistration",
+        "role_id": "R2",
+        "evidence": "or the GO preliminarily confirms the deregistration of the MPOO."
+      },
+      {
+        "id": "A5",
+        "name": "Prepare Readmission",
+        "role_id": "R2",
+        "evidence": "The GO prepares the readmission of the measuring point."
+      },
+      {
+        "id": "A6",
+        "name": "Oblige to Continue Operations",
+        "role_id": "R2",
+        "evidence": "Optionally, the GO may oblige the MPOO to continue the operations."
+      },
+      {
+        "id": "A7",
+        "name": "Confirm Continuation",
+        "role_id": "R1",
+        "evidence": "If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO."
+      },
+      {
+        "id": "A8",
+        "name": "Perform Equipment Acquisition/Changes",
+        "role_id": "R2",
+        "evidence": "The GO performs the equipment acquisition and / or equipment changes."
+      },
+      {
+        "id": "A9",
+        "name": "Assign GO as MPO",
+        "role_id": "R2",
+        "evidence": "The GO assigns the GO as MPO."
+      },
+      {
+        "id": "A10",
+        "name": "Inform MPOO of Assignment Change",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO."
+      },
+      {
+        "id": "A11",
+        "name": "Inform MSPO of Assignment",
+        "role_id": "R2",
+        "evidence": "The GO informs the MSPO about the assignment of the GO."
+      },
+      {
+        "id": "A12",
+        "name": "Inform SP of Assignment",
+        "role_id": "R2",
+        "evidence": "The GO informs the SP about the assignment of the GO."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO."
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "Optionally, the GO may oblige the MPOO to continue the operations. If the GO binds the MPOO to continue the operation..."
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "Optionally, the GO may oblige the MPOO to continue the operations."
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "The GO performs the equipment acquisition and / or equipment changes."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MPOO deregisters at the GO."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The GO verifies the deregistration."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MPOO or the GO preliminarily confirms the deregistration of the MPOO."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MPOO"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": null,
+        "evidence": "or the GO preliminarily confirms the deregistration of the MPOO."
+      },
+      {
+        "from": "A3",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MPOO"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "The GO prepares the readmission of the measuring point."
+      },
+      {
+        "from": "A5",
+        "to": "G2",
+        "condition": null,
+        "evidence": "Optionally, the GO may oblige the MPOO to continue the operations."
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": null,
+        "evidence": "Optionally, the GO may oblige the MPOO to continue the operations."
+      },
+      {
+        "from": "G2",
+        "to": "A8",
+        "condition": null,
+        "evidence": "The GO performs the equipment acquisition and / or equipment changes."
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO."
+      },
+      {
+        "from": "A7",
+        "to": "G2",
+        "condition": null,
+        "evidence": "If the GO binds the MPOO to continue the operation, the MPOO confirmes the continuation to the MPOO."
+      },
+      {
+        "from": "A8",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The GO performs the equipment acquisition and / or equipment changes."
+      },
+      {
+        "from": "G4",
+        "to": "A9",
+        "condition": null,
+        "evidence": "The GO assigns the GO as MPO."
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "The GO informs the MPOO about the end of the assignment of the MPOO and the beginning of the assignment of the GO."
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the assignment of the GO."
+      },
+      {
+        "from": "A11",
+        "to": "A12",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the GO."
+      },
+      {
+        "from": "A12",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the GO."
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "G3"
+    ],
+    "unreachable_from_start": [
+      "G3"
+    ],
+    "cannot_reach_end": [
+      "G3"
+    ],
+    "gateway_degree_warnings": [
+      "Split gateway G3 has out_degree=0 (<2)",
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['G3']",
+      "Unreachable from START: ['G3']",
+      "Cannot reach any end_event: ['G3']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 12,
+    "num_gateways": 4,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 18,
+    "num_end_events": 2,
+    "graph_density": 0.0526,
+    "avg_gateway_degree": 2.25,
+    "avg_activity_label_words": 3.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

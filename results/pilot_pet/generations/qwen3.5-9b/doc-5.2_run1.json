@@ -1,0 +1,237 @@
+{
+  "process_id": "doc-5.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:55.896923+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469353-2T0p2XJRptEg24X7NWw5",
+  "latency_ms": 2193.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 865,
+    "completion_tokens": 1169,
+    "total_tokens": 2034,
+    "cost": 0.000214413,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000214413,
+      "upstream_inference_prompt_cost": 7.1795e-05,
+      "upstream_inference_completions_cost": 0.000142618
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-5.2\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Employee\",\n      \"evidence\": \"any employee of the organization submits a vacation request\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Immediate Supervisor\",\n      \"evidence\": \"the request is received by the immediate supervisor of the employee requesting the vacation\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Human Resources Representative\",\n      \"evidence\": \"a notification is generated to the Human Resources Representative\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Submit Vacation Request\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"submits a vacation request\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Receive Request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the request is received by the immediate supervisor\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Approve or Reject Request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The supervisor must approve or reject the request\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Review Rejection Reasons\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"who can review the rejection reasons\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Generate Notification\",\n      \"role_id\": \"null\",\n      \"evidence\": \"a notification is generated\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Complete Management Procedures\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"who must complete the respective management procedures\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Request Status (Approved vs Rejected)\",\n      \"evidence\": \"If the request is rejected... If the request is approved\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"merged back into the flow after handling rejection or approval\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G2\",\n      \"exit_condition\": \"Request Approved\",\n      \"body\": [\"A4\"],\n      \"evidence\": \"the application is returned to the applicant / employee who can review the rejection reasons\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"Once the requirement is registered\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"the request is received by the immediate supervisor\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"The supervisor must approve or reject the request\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"If the request is rejected... If the request is approved\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"Rejected\",\n      \"evidence\": \"If the request is rejected, the application is returned to the applicant\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"review the rejection reasons\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"loop back for re-evaluation or finalization context implied by return\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A5\",\n      \"condition\": \"Approved\",\n      \"evidence\": \"If the request is approved a notification is generated\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"who must complete the respective management procedures\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"complete the respective management procedures\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-5.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Employee",
+        "evidence": "any employee of the organization submits a vacation request"
+      },
+      {
+        "id": "R2",
+        "name": "Immediate Supervisor",
+        "evidence": "the request is received by the immediate supervisor of the employee requesting the vacation"
+      },
+      {
+        "id": "R3",
+        "name": "Human Resources Representative",
+        "evidence": "a notification is generated to the Human Resources Representative"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Submit Vacation Request",
+        "role_id": "R1",
+        "evidence": "submits a vacation request"
+      },
+      {
+        "id": "A2",
+        "name": "Receive Request",
+        "role_id": "R2",
+        "evidence": "the request is received by the immediate supervisor"
+      },
+      {
+        "id": "A3",
+        "name": "Approve or Reject Request",
+        "role_id": "R2",
+        "evidence": "The supervisor must approve or reject the request"
+      },
+      {
+        "id": "A4",
+        "name": "Review Rejection Reasons",
+        "role_id": "R1",
+        "evidence": "who can review the rejection reasons"
+      },
+      {
+        "id": "A5",
+        "name": "Generate Notification",
+        "role_id": "null",
+        "evidence": "a notification is generated"
+      },
+      {
+        "id": "A6",
+        "name": "Complete Management Procedures",
+        "role_id": "R3",
+        "evidence": "who must complete the respective management procedures"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Request Status (Approved vs Rejected)",
+        "evidence": "If the request is rejected... If the request is approved"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "merged back into the flow after handling rejection or approval"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G2",
+        "exit_condition": "Request Approved",
+        "body": [
+          "A4"
+        ],
+        "evidence": "the application is returned to the applicant / employee who can review the rejection reasons"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "Once the requirement is registered"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "the request is received by the immediate supervisor"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "The supervisor must approve or reject the request"
+      },
+      {
+        "from": "A3",
+        "to": "G1",
+        "condition": null,
+        "evidence": "If the request is rejected... If the request is approved"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "Rejected",
+        "evidence": "If the request is rejected, the application is returned to the applicant"
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "review the rejection reasons"
+      },
+      {
+        "from": "G2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "loop back for re-evaluation or finalization context implied by return"
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "Approved",
+        "evidence": "If the request is approved a notification is generated"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "who must complete the respective management procedures"
+      },
+      {
+        "from": "A6",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "complete the respective management procedures"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": false,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": false,
+    "errors": [
+      "Activity A5 references unknown role_id null"
+    ]
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Join gateway G2 has in_degree=1 (<2)"
+    ],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 6,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 1,
+    "num_sequence_flows": 10,
+    "num_end_events": 1,
+    "graph_density": 0.1111,
+    "avg_gateway_degree": 2.5,
+    "avg_activity_label_words": 2.83,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

@@ -1,0 +1,588 @@
+{
+  "process_id": "doc-4.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:19:11.359811+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469441-9IyflqXEjP8neY6GhdRt",
+  "latency_ms": 109915.6,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1546,
+    "completion_tokens": 3405,
+    "total_tokens": 4951,
+    "cost": 0.00561327,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00561327,
+      "upstream_inference_prompt_cost": 0.00030147,
+      "upstream_inference_completions_cost": 0.0053118
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-4.1\",\n  \"roles\": [\n    {\"id\": \"R1\", \"name\": \"Family Doctor\", \"evidence\": \"notice is done by the family doctor\"},\n    {\"id\": \"R2\", \"name\": \"Secretarial Worker\", \"evidence\": \"The secretarial worker inquires after the name and residence\"},\n    {\"id\": \"R3\", \"name\": \"Nursing Officer\", \"evidence\": \"the doctor is put through to the nursing officer\"},\n    {\"id\": \"R4\", \"name\": \"Team Leader\", \"evidence\": \"the team-leader assigns all new patients\"},\n    {\"id\": \"R5\", \"name\": \"Social-Medical Worker\", \"evidence\": \"Each patient will be assigned to a social-medical worker, who will act as the first intaker\"},\n    {\"id\": \"R6\", \"name\": \"Physician\", \"evidence\": \"One of the physicians will act as the second intaker\"},\n    {\"id\": \"R7\", \"name\": \"Psychiatrist\", \"evidence\": \"together with the team-leader and the attending psychiatrist\"}\n  ],\n  \"activities\": [\n    {\"id\": \"A1\", \"name\": \"Notify intake by telephone\", \"role_id\": \"R1\", \"evidence\": \"starts with a notice by telephone... done by the family doctor\"},\n    {\"id\": \"A2\", \"name\": \"Inquire patient details\", \"role_id\": \"R2\", \"evidence\": \"The secretarial worker inquires after the name and residence\"},\n    {\"id\": \"A3\", \"name\": \"Connect to regional nursing officer\", \"role_id\": \"R2\", \"evidence\": \"the doctor is put through to the nursing officer responsible for the part of the region\"},\n    {\"id\": \"A4\", \"name\": \"Conduct full inquiry\", \"role_id\": \"R3\", \"evidence\": \"The nursing officer makes a full inquiry into the mental, health, and social state\"},\n    {\"id\": \"A5\", \"name\": \"Record information on form\", \"role_id\": \"R3\", \"evidence\": \"This information is recorded on a registration form\"},\n    {\"id\": \"A6\", \"name\": \"Submit form to secretariat\", \"role_id\": \"R3\", \"evidence\": \"this form is handed in at the secretarial office\"},\n    {\"id\": \"A7\", \"name\": \"Store and print form data\", \"role_id\": \"R2\", \"evidence\": \"the information on the form is stored in the information system and subsequently printed\"},\n    {\"id\": \"A8\", \"name\": \"Create patient file\", \"role_id\": \"R2\", \"evidence\": \"For new patients, a patient file is created\"},\n    {\"id\": \"A9\", \"name\": \"Store documents in file\", \"role_id\": \"R2\", \"evidence\": \"The registration form as well as the print from the information system are stored in the patient file\"},\n    {\"id\": \"A10\", \"name\": \"Produce registration cards\", \"role_id\": \"R2\", \"evidence\": \"two registration cards are produced for respectively the future first and second intaker\"},\n    {\"id\": \"A11\", \"name\": \"Add to new notices list\", \"role_id\": \"R2\", \"evidence\": \"The new patient is added on the list of new notices\"},\n    {\"id\": \"A12\", \"name\": \"Hold staff meeting\", \"role_id\": \"R4\", \"evidence\": \"a staff meeting of the entire medical team takes place\"},\n    {\"id\": \"A13\", \"name\": \"Assign intakers\", \"role_id\": \"R4\", \"evidence\": \"the team-leader assigns all new patients on the list of new notices to members of the team\"},\n    {\"id\": \"A14\", \"name\": \"Record assignments\", \"role_id\": \"R4\", \"evidence\": \"The assignments are recorded on an assignment list\"},\n    {\"id\": \"A15\", \"name\": \"Determine medical file requirement\", \"role_id\": \"R4\", \"evidence\": \"it is also determined whether the medical file of the patient is required\"},\n    {\"id\": \"A16\", \"name\": \"Hand assignment list to secretariat\", \"role_id\": \"R4\", \"evidence\": \"which is handed to the secretarial office\"},\n    {\"id\": \"A17\", \"name\": \"Store assignment in system\", \"role_id\": \"R2\", \"evidence\": \"The secretarial office stores the assignment of each patient... in the information system\"},\n    {\"id\": \"A18\", \"name\": \"Pass registration cards to intakers\", \"role_id\": \"R2\", \"evidence\": \"It passes the produced registration cards to the first and second intaker\"},\n    {\"id\": \"A19\", \"name\": \"Request medical file copy\", \"role_id\": \"R2\", \"evidence\": \"the secretarial office prepares and sends a letter to the family doctor... requesting for a copy\"},\n    {\"id\": \"A20\", \"name\": \"Receive medical file copy\", \"role_id\": \"R1\", \"evidence\": \"As soon as this copy is received\"},\n    {\"id\": \"A21\", \"name\": \"Inform second intaker\", \"role_id\": \"R2\", \"evidence\": \"the secretarial office will inform the second intaker\"},\n    {\"id\": \"A22\", \"name\": \"Add copy to patient file\", \"role_id\": \"R2\", \"evidence\": \"and add the copy to the patient file\"},\n    {\"id\": \"A23\", \"name\": \"Plan first meeting\", \"role_id\": \"R5\", \"evidence\": \"The first intaker plans a meeting with the patient\"},\n    {\"id\": \"A24\", \"name\": \"Examine patient with checklist\", \"role_id\": \"R5\", \"evidence\": \"the patient is examined using a standard checklist which is filled out\"},\n    {\"id\": \"A25\", \"name\": \"Register observations\", \"role_id\": \"R5\", \"evidence\": \"Additional observations are registered in a personal notebook\"},\n    {\"id\": \"A26\", \"name\": \"File notes and checklist\", \"role_id\": \"R5\", \"evidence\": \"puts a copy of these notes in the file... The standard checklist is also added\"},\n    {\"id\": \"A27\", \"name\": \"Plan second meeting\", \"role_id\": \"R6\", \"evidence\": \"The second intaker plans the first meeting only after the medical information... has been received\"},\n    {\"id\": \"A28\", \"name\": \"Record observations via dictaphone\", \"role_id\": \"R6\", \"evidence\": \"Physicians use dictaphones to record their observations\"},\n    {\"id\": \"A29\", \"name\": \"Type and file dictaphone notes\", \"role_id\": \"R2\", \"evidence\": \"The secretarial office types out these tapes, after which the information is added to the patient file\"},\n    {\"id\": \"A30\", \"name\": \"Update status list\", \"role_id\": \"R2\", \"evidence\": \"the secretarial office puts the patient on the list of patients that reach this status\"},\n    {\"id\": \"A31\", \"name\": \"Provide completed list to team leader\", \"role_id\": \"R2\", \"evidence\": \"they provide the team-leader with a list of these patients\"},\n    {\"id\": \"A32\", \"name\": \"Formulate treatment plan\", \"role_id\": \"R5\", \"evidence\": \"the first and second intaker together with the team-leader and the attending psychiatrist formulate a treatment plan\"}\n  ],\n  \"gateways\": [\n    {\"id\": \"G1\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"medical file required?\", \"evidence\": \"whether the medical file of the patient is required\"},\n    {\"id\": \"G2\", \"type\": \"XOR\", \"role\": \"join\", \"condition\": null, \"evidence\": \"As soon as this copy is received\"},\n    {\"id\": \"G3\", \"type\": \"AND\", \"role\": \"split\", \"condition\": null, \"evidence\": \"meetings of the first and second intaker with the patient have taken place\"},\n    {\"id\": \"G4\", \"type\": \"AND\", \"role\": \"join\", \"condition\": null, \"evidence\": \"As soon as the meetings of the first and second intaker with the patient have taken place\"}\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"The intake workflow starts with a notice by telephone\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"The secretarial worker inquires after the name and residence\"},\n    {\"from\": \"A2\", \"to\": \"A3\", \"condition\": null, \"evidence\": \"On the basis of this information, the doctor is put through to the nursing officer\"},\n    {\"from\": \"A3\", \"to\": \"A4\", \"condition\": null, \"evidence\": \"The nursing officer makes a full inquiry\"},\n    {\"from\": \"A4\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"This information is recorded on a registration form\"},\n    {\"from\": \"A5\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"At the end of the conversation, this form is handed in\"},\n    {\"from\": \"A6\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"Here, the information on the form is stored... and subsequently printed\"},\n    {\"from\": \"A7\", \"to\": \"A8\", \"condition\": null, \"evidence\": \"For new patients, a patient file is created\"},\n    {\"from\": \"A8\", \"to\": \"A9\", \"condition\": null, \"evidence\": \"The registration form as well as the print... are stored in the patient file\"},\n    {\"from\": \"A9\", \"to\": \"A10\", \"condition\": null, \"evidence\": \"two registration cards are produced\"},\n    {\"from\": \"A10\", \"to\": \"A11\", \"condition\": null, \"evidence\": \"The new patient is added on the list of new notices\"},\n    {\"from\": \"A11\", \"to\": \"A12\", \"condition\": null, \"evidence\": \"Halfway the week, at Wednesday, a staff meeting... takes place\"},\n    {\"from\": \"A12\", \"to\": \"A13\", \"condition\": null, \"evidence\": \"the team-leader assigns all new patients\"},\n    {\"from\": \"A13\", \"to\": \"A14\", \"condition\": null, \"evidence\": \"The assignments are recorded on an assignment list\"},\n    {\"from\": \"A14\", \"to\": \"A15\", \"condition\": null, \"evidence\": \"For each new assignment, it is also determined whether the medical file... is required\"},\n    {\"from\": \"A15\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"whether the medical file of the patient is required\"},\n    {\"from\": \"G1\", \"to\": \"A16\", \"condition\": \"file not required\", \"evidence\": \"This information is added to the assignment list\"},\n    {\"from\": \"G1\", \"to\": \"A19\", \"condition\": \"file required\", \"evidence\": \"For each patient for which the medical file is required, the secretarial office prepares and sends a letter\"},\n    {\"from\": \"A19\", \"to\": \"A20\", \"condition\": null, \"evidence\": \"requesting for a copy of the medical file\"},\n    {\"from\": \"A20\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"As soon as this copy is received\"},\n    {\"from\": \"A16\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"which is handed to the secretarial office\"},\n    {\"from\": \"G2\", \"to\": \"A17\", \"condition\": null, \"evidence\": \"The secretarial office stores the assignment... in the information system\"},\n    {\"from\": \"A17\", \"to\": \"A18\", \"condition\": null, \"evidence\": \"It passes the produced registration cards to the first and second intaker\"},\n    {\"from\": \"A18\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"An intaker keeps this registration...\"},\n    {\"from\": \"G3\", \"to\": \"A23\", \"condition\": null, \"evidence\": \"The first intaker plans a meeting with the patient\"},\n    {\"from\": \"G3\", \"to\": \"A27\", \"condition\": null, \"evidence\": \"The second intaker plans the first meeting only after the medical information... has been received\"},\n    {\"from\": \"A23\", \"to\": \"A24\", \"condition\": null, \"evidence\": \"During the first meeting, the patient is examined\"},\n    {\"from\": \"A24\", \"to\": \"A25\", \"condition\": null, \"evidence\": \"Additional observations are registered\"},\n    {\"from\": \"A25\", \"to\": \"A26\", \"condition\": null, \"evidence\": \"After a visit, the first intaker puts a copy of these notes in the file\"},\n    {\"from\": \"A27\", \"to\": \"A28\", \"condition\": null, \"evidence\": \"Physicians use dictaphones to record their observations\"},\n    {\"from\": \"A28\", \"to\": \"A29\", \"condition\": null, \"evidence\": \"The secretarial office types out these tapes\"},\n    {\"from\": \"A26\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"The standard checklist is also added to the patient's file\"},\n    {\"from\": \"A29\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"after which the information is added to the patient file\"},\n    {\"from\": \"G4\", \"to\": \"A30\", \"condition\": null, \"evidence\": \"As soon as the meetings of the first and second intaker with the patient have taken place\"},\n    {\"from\": \"A30\", \"to\": \"A31\", \"condition\": null, \"evidence\": \"For the staff meeting on Wednesday, they provide the team-leader with a list\"},\n    {\"from\": \"A31\", \"to\": \"A32\", \"condition\": null, \"evidence\": \"For each of these patients... formulate a treatment plan\"},\n    {\"from\": \"A32\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"This treatment plan formally ends the intake procedure\"}\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-4.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Family Doctor",
+        "evidence": "notice is done by the family doctor"
+      },
+      {
+        "id": "R2",
+        "name": "Secretarial Worker",
+        "evidence": "The secretarial worker inquires after the name and residence"
+      },
+      {
+        "id": "R3",
+        "name": "Nursing Officer",
+        "evidence": "the doctor is put through to the nursing officer"
+      },
+      {
+        "id": "R4",
+        "name": "Team Leader",
+        "evidence": "the team-leader assigns all new patients"
+      },
+      {
+        "id": "R5",
+        "name": "Social-Medical Worker",
+        "evidence": "Each patient will be assigned to a social-medical worker, who will act as the first intaker"
+      },
+      {
+        "id": "R6",
+        "name": "Physician",
+        "evidence": "One of the physicians will act as the second intaker"
+      },
+      {
+        "id": "R7",
+        "name": "Psychiatrist",
+        "evidence": "together with the team-leader and the attending psychiatrist"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Notify intake by telephone",
+        "role_id": "R1",
+        "evidence": "starts with a notice by telephone... done by the family doctor"
+      },
+      {
+        "id": "A2",
+        "name": "Inquire patient details",
+        "role_id": "R2",
+        "evidence": "The secretarial worker inquires after the name and residence"
+      },
+      {
+        "id": "A3",
+        "name": "Connect to regional nursing officer",
+        "role_id": "R2",
+        "evidence": "the doctor is put through to the nursing officer responsible for the part of the region"
+      },
+      {
+        "id": "A4",
+        "name": "Conduct full inquiry",
+        "role_id": "R3",
+        "evidence": "The nursing officer makes a full inquiry into the mental, health, and social state"
+      },
+      {
+        "id": "A5",
+        "name": "Record information on form",
+        "role_id": "R3",
+        "evidence": "This information is recorded on a registration form"
+      },
+      {
+        "id": "A6",
+        "name": "Submit form to secretariat",
+        "role_id": "R3",
+        "evidence": "this form is handed in at the secretarial office"
+      },
+      {
+        "id": "A7",
+        "name": "Store and print form data",
+        "role_id": "R2",
+        "evidence": "the information on the form is stored in the information system and subsequently printed"
+      },
+      {
+        "id": "A8",
+        "name": "Create patient file",
+        "role_id": "R2",
+        "evidence": "For new patients, a patient file is created"
+      },
+      {
+        "id": "A9",
+        "name": "Store documents in file",
+        "role_id": "R2",
+        "evidence": "The registration form as well as the print from the information system are stored in the patient file"
+      },
+      {
+        "id": "A10",
+        "name": "Produce registration cards",
+        "role_id": "R2",
+        "evidence": "two registration cards are produced for respectively the future first and second intaker"
+      },
+      {
+        "id": "A11",
+        "name": "Add to new notices list",
+        "role_id": "R2",
+        "evidence": "The new patient is added on the list of new notices"
+      },
+      {
+        "id": "A12",
+        "name": "Hold staff meeting",
+        "role_id": "R4",
+        "evidence": "a staff meeting of the entire medical team takes place"
+      },
+      {
+        "id": "A13",
+        "name": "Assign intakers",
+        "role_id": "R4",
+        "evidence": "the team-leader assigns all new patients on the list of new notices to members of the team"
+      },
+      {
+        "id": "A14",
+        "name": "Record assignments",
+        "role_id": "R4",
+        "evidence": "The assignments are recorded on an assignment list"
+      },
+      {
+        "id": "A15",
+        "name": "Determine medical file requirement",
+        "role_id": "R4",
+        "evidence": "it is also determined whether the medical file of the patient is required"
+      },
+      {
+        "id": "A16",
+        "name": "Hand assignment list to secretariat",
+        "role_id": "R4",
+        "evidence": "which is handed to the secretarial office"
+      },
+      {
+        "id": "A17",
+        "name": "Store assignment in system",
+        "role_id": "R2",
+        "evidence": "The secretarial office stores the assignment of each patient... in the information system"
+      },
+      {
+        "id": "A18",
+        "name": "Pass registration cards to intakers",
+        "role_id": "R2",
+        "evidence": "It passes the produced registration cards to the first and second intaker"
+      },
+      {
+        "id": "A19",
+        "name": "Request medical file copy",
+        "role_id": "R2",
+        "evidence": "the secretarial office prepares and sends a letter to the family doctor... requesting for a copy"
+      },
+      {
+        "id": "A20",
+        "name": "Receive medical file copy",
+        "role_id": "R1",
+        "evidence": "As soon as this copy is received"
+      },
+      {
+        "id": "A21",
+        "name": "Inform second intaker",
+        "role_id": "R2",
+        "evidence": "the secretarial office will inform the second intaker"
+      },
+      {
+        "id": "A22",
+        "name": "Add copy to patient file",
+        "role_id": "R2",
+        "evidence": "and add the copy to the patient file"
+      },
+      {
+        "id": "A23",
+        "name": "Plan first meeting",
+        "role_id": "R5",
+        "evidence": "The first intaker plans a meeting with the patient"
+      },
+      {
+        "id": "A24",
+        "name": "Examine patient with checklist",
+        "role_id": "R5",
+        "evidence": "the patient is examined using a standard checklist which is filled out"
+      },
+      {
+        "id": "A25",
+        "name": "Register observations",
+        "role_id": "R5",
+        "evidence": "Additional observations are registered in a personal notebook"
+      },
+      {
+        "id": "A26",
+        "name": "File notes and checklist",
+        "role_id": "R5",
+        "evidence": "puts a copy of these notes in the file... The standard checklist is also added"
+      },
+      {
+        "id": "A27",
+        "name": "Plan second meeting",
+        "role_id": "R6",
+        "evidence": "The second intaker plans the first meeting only after the medical information... has been received"
+      },
+      {
+        "id": "A28",
+        "name": "Record observations via dictaphone",
+        "role_id": "R6",
+        "evidence": "Physicians use dictaphones to record their observations"
+      },
+      {
+        "id": "A29",
+        "name": "Type and file dictaphone notes",
+        "role_id": "R2",
+        "evidence": "The secretarial office types out these tapes, after which the information is added to the patient file"
+      },
+      {
+        "id": "A30",
+        "name": "Update status list",
+        "role_id": "R2",
+        "evidence": "the secretarial office puts the patient on the list of patients that reach this status"
+      },
+      {
+        "id": "A31",
+        "name": "Provide completed list to team leader",
+        "role_id": "R2",
+        "evidence": "they provide the team-leader with a list of these patients"
+      },
+      {
+        "id": "A32",
+        "name": "Formulate treatment plan",
+        "role_id": "R5",
+        "evidence": "the first and second intaker together with the team-leader and the attending psychiatrist formulate a treatment plan"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "medical file required?",
+        "evidence": "whether the medical file of the patient is required"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "As soon as this copy is received"
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "meetings of the first and second intaker with the patient have taken place"
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "As soon as the meetings of the first and second intaker with the patient have taken place"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The intake workflow starts with a notice by telephone"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The secretarial worker inquires after the name and residence"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "On the basis of this information, the doctor is put through to the nursing officer"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "The nursing officer makes a full inquiry"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "This information is recorded on a registration form"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "At the end of the conversation, this form is handed in"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "Here, the information on the form is stored... and subsequently printed"
+      },
+      {
+        "from": "A7",
+        "to": "A8",
+        "condition": null,
+        "evidence": "For new patients, a patient file is created"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "The registration form as well as the print... are stored in the patient file"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "two registration cards are produced"
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "condition": null,
+        "evidence": "The new patient is added on the list of new notices"
+      },
+      {
+        "from": "A11",
+        "to": "A12",
+        "condition": null,
+        "evidence": "Halfway the week, at Wednesday, a staff meeting... takes place"
+      },
+      {
+        "from": "A12",
+        "to": "A13",
+        "condition": null,
+        "evidence": "the team-leader assigns all new patients"
+      },
+      {
+        "from": "A13",
+        "to": "A14",
+        "condition": null,
+        "evidence": "The assignments are recorded on an assignment list"
+      },
+      {
+        "from": "A14",
+        "to": "A15",
+        "condition": null,
+        "evidence": "For each new assignment, it is also determined whether the medical file... is required"
+      },
+      {
+        "from": "A15",
+        "to": "G1",
+        "condition": null,
+        "evidence": "whether the medical file of the patient is required"
+      },
+      {
+        "from": "G1",
+        "to": "A16",
+        "condition": "file not required",
+        "evidence": "This information is added to the assignment list"
+      },
+      {
+        "from": "G1",
+        "to": "A19",
+        "condition": "file required",
+        "evidence": "For each patient for which the medical file is required, the secretarial office prepares and sends a letter"
+      },
+      {
+        "from": "A19",
+        "to": "A20",
+        "condition": null,
+        "evidence": "requesting for a copy of the medical file"
+      },
+      {
+        "from": "A20",
+        "to": "G2",
+        "condition": null,
+        "evidence": "As soon as this copy is received"
+      },
+      {
+        "from": "A16",
+        "to": "G2",
+        "condition": null,
+        "evidence": "which is handed to the secretarial office"
+      },
+      {
+        "from": "G2",
+        "to": "A17",
+        "condition": null,
+        "evidence": "The secretarial office stores the assignment... in the information system"
+      },
+      {
+        "from": "A17",
+        "to": "A18",
+        "condition": null,
+        "evidence": "It passes the produced registration cards to the first and second intaker"
+      },
+      {
+        "from": "A18",
+        "to": "G3",
+        "condition": null,
+        "evidence": "An intaker keeps this registration..."
+      },
+      {
+        "from": "G3",
+        "to": "A23",
+        "condition": null,
+        "evidence": "The first intaker plans a meeting with the patient"
+      },
+      {
+        "from": "G3",
+        "to": "A27",
+        "condition": null,
+        "evidence": "The second intaker plans the first meeting only after the medical information... has been received"
+      },
+      {
+        "from": "A23",
+        "to": "A24",
+        "condition": null,
+        "evidence": "During the first meeting, the patient is examined"
+      },
+      {
+        "from": "A24",
+        "to": "A25",
+        "condition": null,
+        "evidence": "Additional observations are registered"
+      },
+      {
+        "from": "A25",
+        "to": "A26",
+        "condition": null,
+        "evidence": "After a visit, the first intaker puts a copy of these notes in the file"
+      },
+      {
+        "from": "A27",
+        "to": "A28",
+        "condition": null,
+        "evidence": "Physicians use dictaphones to record their observations"
+      },
+      {
+        "from": "A28",
+        "to": "A29",
+        "condition": null,
+        "evidence": "The secretarial office types out these tapes"
+      },
+      {
+        "from": "A26",
+        "to": "G4",
+        "condition": null,
+        "evidence": "The standard checklist is also added to the patient's file"
+      },
+      {
+        "from": "A29",
+        "to": "G4",
+        "condition": null,
+        "evidence": "after which the information is added to the patient file"
+      },
+      {
+        "from": "G4",
+        "to": "A30",
+        "condition": null,
+        "evidence": "As soon as the meetings of the first and second intaker with the patient have taken place"
+      },
+      {
+        "from": "A30",
+        "to": "A31",
+        "condition": null,
+        "evidence": "For the staff meeting on Wednesday, they provide the team-leader with a list"
+      },
+      {
+        "from": "A31",
+        "to": "A32",
+        "condition": null,
+        "evidence": "For each of these patients... formulate a treatment plan"
+      },
+      {
+        "from": "A32",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "This treatment plan formally ends the intake procedure"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A21",
+      "A22"
+    ],
+    "unreachable_from_start": [
+      "A21",
+      "A22"
+    ],
+    "cannot_reach_end": [
+      "A21",
+      "A22"
+    ],
+    "gateway_degree_warnings": [],
+    "errors": [
+      "Isolated nodes: ['A21', 'A22']",
+      "Unreachable from START: ['A21', 'A22']",
+      "Cannot reach any end_event: ['A21', 'A22']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 7,
+    "num_activities": 32,
+    "num_gateways": 4,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 37,
+    "num_end_events": 1,
+    "graph_density": 0.0263,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.78,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_008_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:22:27.770078+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 7708.8,
+  "usage": {
+    "prompt_tokens": 3249,
+    "completion_tokens": 1000,
+    "total_tokens": 4249,
+    "cost": 0.00618675,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00618675,
+      "upstream_inference_prompt_cost": 0.00243675,
+      "upstream_inference_completions_cost": 0.00375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 590,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_008_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "The candidate captures all activities, roles, and logical branching from the source text completely and accurately with no omissions or hallucinations."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity names follow standard verb-object naming conventions, conditions are clearly expressed, and the structure is clean and easy to follow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The execution behavior perfectly reflects the linear sequence followed by the mutually exclusive XOR decision and proper join to termination."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing the BPMN JSON**\n\nI'm currently dissecting the provided BPMN JSON IR to understand the flow of the \"master data change\" business process. My focus is on identifying the roles and their interactions as described in the initial prompt.\n\n**Refining the Process Model**\n\nI've successfully mapped the \"master data change\" process based on the BPMN JSON. The roles (EC, INQ, IP) and their activities, including conditional paths via XOR gateways, align perfectly with the provided details. The IR structure is clean and valid.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_008_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"The candidate captures all activities, roles, and logical branching from the source text completely and accurately with no omissions or hallucinations.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity names follow standard verb-object naming conventions, conditions are clearly expressed, and the structure is clean and easy to follow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The execution behavior perfectly reflects the linear sequence followed by the mutually exclusive XOR decision and proper join to termination.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 5,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 9,
+      "num_end_events": 1,
+      "graph_density": 0.125,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 3.8,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

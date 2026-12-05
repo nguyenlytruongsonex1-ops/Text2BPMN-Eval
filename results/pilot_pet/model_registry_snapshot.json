@@ -1,0 +1,47 @@
+{
+  "experiment_name": "Text2BPMN_SLM_Eval_RQ1",
+  "protocol_version": "1.0.0",
+  "config_sha256": "e7b9af67d5e8b3f22bfc11612b22252cd82e651755f328bc15b5054197d6554b",
+  "ir_generation_prompt_sha256": "8b7165ec9fa617ab93f58eb454c49b3023d36660b19504bbfb18ec52d6656229",
+  "ir_schema_sha256": "36d5fc6205ac53852be1f1adbb4368014125da030e540e61fef408a741fd3527",
+  "judge_prompt_sha256": "093528b4729fba4b14471c95c0d67ba4a6100579f954fbdde6c6e6b64ddfe4d6",
+  "generation_models": {
+    "qwen3.5-9b": {
+      "role": "primary_slm",
+      "model_id": "qwen/qwen3.5-9b",
+      "context_length": 262144
+    },
+    "qwen3.5-27b": {
+      "role": "same_family_control",
+      "model_id": "qwen/qwen3.5-27b",
+      "context_length": 262144
+    }
+  },
+  "generation_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "judge_model": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "recorded_at_utc": "2026-12-05T11:15:41.213850+00:00",
+  "dataset_key": "pilot_pet",
+  "num_documents_scheduled": 45
+}

@@ -1,0 +1,347 @@
+{
+  "process_id": "doc-3.6",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:53.441535+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469350-xOPFHdB1STV7i7PiAGTe",
+  "latency_ms": 3330.0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 897,
+    "completion_tokens": 2011,
+    "total_tokens": 2908,
+    "cost": 0.000319793,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000319793,
+      "upstream_inference_prompt_cost": 7.4451e-05,
+      "upstream_inference_completions_cost": 0.000245342
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-3.6\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Claims Processor\",\n      \"evidence\": \"When a claim is received, it is first checked whether the claimant is insured by the organization.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Claimant\",\n      \"evidence\": \"Otherwise, the claimant is informed that the claim must be rejected.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Check Insurance Status\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"it is first checked whether the claimant is insured by the organization\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Inform Rejection\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the claimant is informed that the claim must be rejected\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Evaluate Severity\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the severity of the claim is evaluated\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Send Forms\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"relevant forms are sent to the claimant\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Receive Forms\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Once the forms are returned\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Check Completeness\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"they are checked for completeness\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Register Claim\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the claim is registered in the Claims Management system\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Request Update\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the claimant is informed to update the forms\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Re-check Updated Forms\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Upon reception of the updated forms, they are checked again\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Is claimant insured?\",\n      \"evidence\": \"checked whether the claimant is insured by the organization\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If not... Otherwise\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Forms complete?\",\n      \"evidence\": \"If the forms provide all relevant details... Otherwise\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the forms provide all relevant details... Otherwise\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"reception of the updated forms\"\n    },\n    {\n      \"id\": \"G6\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"they are checked again\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"A8\",\n      \"exit_condition\": \"Updated forms provided and complete\",\n      \"body\": [\"A9\"],\n      \"evidence\": \"Upon reception of the updated forms, they are checked again\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"When a claim is received\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"checked whether the claimant is insured\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A2\",\n      \"condition\": \"Not Insured\",\n      \"evidence\": \"If not, the claimant is informed that the claim must be rejected\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"claim must be rejected\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"G2\",\n      \"condition\": \"Insured\",\n      \"evidence\": \"Otherwise\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"severity of the claim is evaluated\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"Based on the outcome (simple or complex claims), relevant forms are sent\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"Once the forms are returned\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"they are checked for completeness\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"If the forms provide all relevant details\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A7\",\n      \"condition\": \"Complete\",\n      \"evidence\": \"the claim is registered in the Claims Management system\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"ends the Claims Notification process\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"G4\",\n      \"condition\": \"Incomplete\",\n      \"evidence\": \"Otherwise\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"the claimant is informed to update the forms\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"Upon reception of the updated forms, they are checked again\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"G5\",\n      \"condition\": null,\n      \"evidence\": \"check again implies re-evaluation leading to final decision\"\n    },\n    {\n      \"from\": \"G5\",\n      \"to\": \"A6\",\n      \"condition\": \"Still Incomplete\",\n      \"evidence\": \"checked again\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G6\",\n      \"condition\": null,\n      \"evidence\": \"checked again\"\n    },\n    {\n      \"from\": \"G6\",\n      \"to\": \"A8\",\n      \"condition\": \"Still Incomplete\",\n      \"evidence\": \"implied loop back to request update if still incomplete\"\n    },\n    {\n      \"from\": \"G6\",\n      \"to\": \"A7\",\n      \"condition\": \"Now Complete\",\n      \"evidence\": \"implied completion after re-check\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"END_3\",\n      \"condition\": null,\n      \"evidence\": \"registered in the Claims Management system\"\n    }\n  ],\n  \"end_events\": [\"END_1\", \"END_2\", \"END_3\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-3.6",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Claims Processor",
+        "evidence": "When a claim is received, it is first checked whether the claimant is insured by the organization."
+      },
+      {
+        "id": "R2",
+        "name": "Claimant",
+        "evidence": "Otherwise, the claimant is informed that the claim must be rejected."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Check Insurance Status",
+        "role_id": "R1",
+        "evidence": "it is first checked whether the claimant is insured by the organization"
+      },
+      {
+        "id": "A2",
+        "name": "Inform Rejection",
+        "role_id": "R2",
+        "evidence": "the claimant is informed that the claim must be rejected"
+      },
+      {
+        "id": "A3",
+        "name": "Evaluate Severity",
+        "role_id": "R1",
+        "evidence": "the severity of the claim is evaluated"
+      },
+      {
+        "id": "A4",
+        "name": "Send Forms",
+        "role_id": "R1",
+        "evidence": "relevant forms are sent to the claimant"
+      },
+      {
+        "id": "A5",
+        "name": "Receive Forms",
+        "role_id": "R1",
+        "evidence": "Once the forms are returned"
+      },
+      {
+        "id": "A6",
+        "name": "Check Completeness",
+        "role_id": "R1",
+        "evidence": "they are checked for completeness"
+      },
+      {
+        "id": "A7",
+        "name": "Register Claim",
+        "role_id": "R1",
+        "evidence": "the claim is registered in the Claims Management system"
+      },
+      {
+        "id": "A8",
+        "name": "Request Update",
+        "role_id": "R1",
+        "evidence": "the claimant is informed to update the forms"
+      },
+      {
+        "id": "A9",
+        "name": "Re-check Updated Forms",
+        "role_id": "R1",
+        "evidence": "Upon reception of the updated forms, they are checked again"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Is claimant insured?",
+        "evidence": "checked whether the claimant is insured by the organization"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If not... Otherwise"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Forms complete?",
+        "evidence": "If the forms provide all relevant details... Otherwise"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the forms provide all relevant details... Otherwise"
+      },
+      {
+        "id": "G5",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "reception of the updated forms"
+      },
+      {
+        "id": "G6",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "they are checked again"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "A8",
+        "exit_condition": "Updated forms provided and complete",
+        "body": [
+          "A9"
+        ],
+        "evidence": "Upon reception of the updated forms, they are checked again"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "When a claim is received"
+      },
+      {
+        "from": "A1",
+        "to": "G1",
+        "condition": null,
+        "evidence": "checked whether the claimant is insured"
+      },
+      {
+        "from": "G1",
+        "to": "A2",
+        "condition": "Not Insured",
+        "evidence": "If not, the claimant is informed that the claim must be rejected"
+      },
+      {
+        "from": "A2",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "claim must be rejected"
+      },
+      {
+        "from": "G1",
+        "to": "G2",
+        "condition": "Insured",
+        "evidence": "Otherwise"
+      },
+      {
+        "from": "G2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "severity of the claim is evaluated"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "Based on the outcome (simple or complex claims), relevant forms are sent"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "Once the forms are returned"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "they are checked for completeness"
+      },
+      {
+        "from": "A6",
+        "to": "G3",
+        "condition": null,
+        "evidence": "If the forms provide all relevant details"
+      },
+      {
+        "from": "G3",
+        "to": "A7",
+        "condition": "Complete",
+        "evidence": "the claim is registered in the Claims Management system"
+      },
+      {
+        "from": "A7",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "ends the Claims Notification process"
+      },
+      {
+        "from": "G3",
+        "to": "G4",
+        "condition": "Incomplete",
+        "evidence": "Otherwise"
+      },
+      {
+        "from": "G4",
+        "to": "A8",
+        "condition": null,
+        "evidence": "the claimant is informed to update the forms"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "Upon reception of the updated forms, they are checked again"
+      },
+      {
+        "from": "A9",
+        "to": "G5",
+        "condition": null,
+        "evidence": "check again implies re-evaluation leading to final decision"
+      },
+      {
+        "from": "G5",
+        "to": "A6",
+        "condition": "Still Incomplete",
+        "evidence": "checked again"
+      },
+      {
+        "from": "A6",
+        "to": "G6",
+        "condition": null,
+        "evidence": "checked again"
+      },
+      {
+        "from": "G6",
+        "to": "A8",
+        "condition": "Still Incomplete",
+        "evidence": "implied loop back to request update if still incomplete"
+      },
+      {
+        "from": "G6",
+        "to": "A7",
+        "condition": "Now Complete",
+        "evidence": "implied completion after re-check"
+      },
+      {
+        "from": "A7",
+        "to": "END_3",
+        "condition": null,
+        "evidence": "registered in the Claims Management system"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2",
+      "END_3"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Join gateway G2 has in_degree=1 (<2)",
+      "Join gateway G4 has in_degree=1 (<2)",
+      "Split gateway G5 has out_degree=1 (<2)",
+      "Join gateway G6 has in_degree=1 (<2)"
+    ],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 9,
+    "num_gateways": 6,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 2,
+    "num_loops": 1,
+    "num_sequence_flows": 21,
+    "num_end_events": 3,
+    "graph_density": 0.0614,
+    "avg_gateway_degree": 2.5,
+    "avg_activity_label_words": 2.22,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

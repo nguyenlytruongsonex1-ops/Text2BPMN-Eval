@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_033_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:11.236494+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 13325.7,
+  "usage": {
+    "prompt_tokens": 7009,
+    "completion_tokens": 1906,
+    "total_tokens": 8915,
+    "cost": 0.01240425,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01240425,
+      "upstream_inference_prompt_cost": 0.00525675,
+      "upstream_inference_completions_cost": 0.0071475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1205,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_033_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 4,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 4,
+      "rationale": "All key activities and roles from the text are present and correctly mapped. However, from A7 ('Clarify with Vendor') to A8 ('Consult Cost Center Manager'), there is an outgoing conditional flow 'if necessary' without an alternate bypass flow if consultation is not necessary, leaving the process path partially underspecified."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "The labels are clear, concise, and standard business English. The JSON structure is clean and well-organized with comprehensive textual evidence."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 4,
+      "rationale": "Execution behavior follows the text closely, including the iterative review loop across cost center managers and the Board threshold check. The handling of commercial audit complaints bypassing payment approval directly to payment instructions is a slight simplification, but reflects the text's direct progression to completion."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE5",
+        "ir_location": "sequence_flows[9]",
+        "text_evidence": "she will proceede with the clarification with the vendor, but, if necessary, she consults the cost center managers by telephone or e-mail again.",
+        "explanation": "Flow from A7 to A8 is conditioned on 'if necessary', but there is no alternate sequence flow to proceed directly to G2 if consultation is not necessary, creating an incomplete decision branch."
+      }
+    ],
+    "uncertain_cases": [
+      {
+        "ir_location": "G5",
+        "text_evidence": "Should there be a complaint during the commercial audit, it will be resolved by the accounting employee with the supplier. After the commercial audit is successfully completed, the accounting employee gives payment instructions",
+        "reason": "The text does not explicitly clarify whether resolving a complaint requires re-submitting to the commercial manager for approval before payment instructions or if resolution directly leads to completion."
+      }
+    ]
+  },
+  "judge_reasoning": "**Analyzing ACME AG Invoices**\n\nI'm currently dissecting the candidate JSON IR, specifically scrutinizing its representation of ACME AG's invoice processing. My focus is on aligning this IR with the provided source text, starting with the initial receipt and visual inspection of paper or fax invoices by the Secretariat.\n\n**Refining Invoice Flow Logic**\n\nI'm encountering a logical gap. After clarification with the vendor, if consultation with a cost center manager isn't needed, there's no direct path back to the main flow. I'm working to establish a bypass from clarification directly to the next stage.\n\n**Mapping Commercial Audit**\n\nI'm tracing the path through the commercial audit phase, noting an unexpected characteristic of gateway G2. It functions as both an XOR join and a split, a deviation from standard BPMN, yet it passes syntactic checks. I'm also examining the order of operations within this section.\n\n**Resolving Invoice Complaint Paths**\n\nI'm revisiting the complaint handling. The existing IR suggests complaint resolution leads directly to payment instructions, but the source text implies the commercial audit must *still* be successfully completed *after* the complaint resolution. I'm investigating how to correctly represent this dependency, ensuring the audit’s completion is a prerequisite for payment even if a complaint arose.\n\n**Revising Complaint Pathways**\n\nI'm refining how complaints during commercial audits are handled. The current IR inaccurately bypasses critical approval steps after complaint resolution. I'm adjusting the flow to ensure the commercial audit must be successfully completed *after* a complaint is resolved, before payment instructions are issued, aligning with the source text. I'm also addressing a missing alternate path in the approval process.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_033_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 4,\n    \"rationale\": \"All key activities and roles from the text are present and correctly mapped. However, from A7 ('Clarify with Vendor') to A8 ('Consult Cost Center Manager'), there is an outgoing conditional flow 'if necessary' without an alternate bypass flow if consultation is not necessary, leaving the process path partially underspecified.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"The labels are clear, concise, and standard business English. The JSON structure is clean and well-organized with comprehensive textual evidence.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 4,\n    \"rationale\": \"Execution behavior follows the text closely, including the iterative review loop across cost center managers and the Board threshold check. The handling of commercial audit complaints bypassing payment approval directly to payment instructions is a slight simplification, but reflects the text's direct progression to completion.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE5\",\n      \"ir_location\": \"sequence_flows[9]\",\n      \"text_evidence\": \"she will proceede with the clarification with the vendor, but, if necessary, she consults the cost center managers by telephone or e-mail again.\",\n      \"explanation\": \"Flow from A7 to A8 is conditioned on 'if necessary', but there is no alternate sequence flow to proceed directly to G2 if consultation is not necessary, creating an incomplete decision branch.\"\n    }\n  ],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"G5\",\n      \"text_evidence\": \"Should there be a complaint during the commercial audit, it will be resolved by the accounting employee with the supplier. After the commercial audit is successfully completed, the accounting employee gives payment instructions\",\n      \"reason\": \"The text does not explicitly clarify whether resolving a complaint requires re-submitting to the commercial manager for approval before payment instructions or if resolution directly leads to completion.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 5,
+      "num_activities": 14,
+      "num_gateways": 6,
+      "num_xor_gateways": 6,
+      "num_and_gateways": 0,
+      "num_loops": 1,
+      "num_sequence_flows": 25,
+      "num_end_events": 1,
+      "graph_density": 0.0541,
+      "avg_gateway_degree": 3.17,
+      "avg_activity_label_words": 2.71,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "blind_sample_id": "BLIND_002_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:21:48.879455+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10844.1,
+  "usage": {
+    "prompt_tokens": 4383,
+    "completion_tokens": 1191,
+    "total_tokens": 5574,
+    "cost": 0.0077535,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0077535,
+      "upstream_inference_prompt_cost": 0.00328725,
+      "upstream_inference_completions_cost": 0.00446625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 474,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_002_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 4,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 3,
+      "overall": 3,
+      "rationale": "The initial activity of bringing in the defective computer is omitted. Furthermore, the source text explicitly specifies that testing occurs 'after each of these activities', but the model synchronizes both repair activities via an AND-join and tests functionality only once at the end."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity and gateway labels are clear and concise, with good evidence grounding. However, gateway G5 acts as a redundant single-input join gateway before process termination."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "Modeling 'arbitrary order' via an AND split/join is a standard BPMN approximation, but placing 'Test system functionality' strictly after the AND join violates 'after each of these activities, the proper system functionality is tested'. The loop re-testing logic after re-repair is otherwise soundly represented."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "A customer brings in a defective computer",
+        "explanation": "The initial customer activity 'bring in defective computer' is completely omitted from the activities list and sequence flow."
+      },
+      {
+        "code": "CE4",
+        "ir_location": "G3",
+        "text_evidence": "After each of these activities, the proper system functionality is tested.",
+        "explanation": "Joining hardware and software activities into an AND-join prior to a single testing activity fails to model testing after each activity."
+      }
+    ],
+    "uncertain_cases": [
+      {
+        "ir_location": "G2",
+        "text_evidence": "The ongoing repair consists of two activities, which are executed, in an arbitrary order.",
+        "explanation": "Standard BPMN 2.0 does not have a native interleaved/arbitrary-order operator, making an AND parallel split an acceptable pragmatic representation."
+      }
+    ]
+  },
+  "judge_reasoning": "**Updating Internal Representation**\n\nI'm focusing on refining the JSON IR to accurately reflect the repair process, particularly how customer actions like \"bringing in a defective computer\" are handled. My current iteration abstracts this by directly moving to the \"Check defect\" stage.\n\n**Refining Process Logic**\n\nI'm adjusting the process model to better capture the \"arbitrary order\" of activities. My current thinking suggests that the described testing after each distinct repair phase implies a more sequential structure than initially modeled, requiring careful consideration of the join and split gateways.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_002_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 3,\n    \"overall\": 3,\n    \"rationale\": \"The initial activity of bringing in the defective computer is omitted. Furthermore, the source text explicitly specifies that testing occurs 'after each of these activities', but the model synchronizes both repair activities via an AND-join and tests functionality only once at the end.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity and gateway labels are clear and concise, with good evidence grounding. However, gateway G5 acts as a redundant single-input join gateway before process termination.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"Modeling 'arbitrary order' via an AND split/join is a standard BPMN approximation, but placing 'Test system functionality' strictly after the AND join violates 'after each of these activities, the proper system functionality is tested'. The loop re-testing logic after re-repair is otherwise soundly represented.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"A customer brings in a defective computer\",\n      \"explanation\": \"The initial customer activity 'bring in defective computer' is completely omitted from the activities list and sequence flow.\"\n    },\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"G3\",\n      \"text_evidence\": \"After each of these activities, the proper system functionality is tested.\",\n      \"explanation\": \"Joining hardware and software activities into an AND-join prior to a single testing activity fails to model testing after each activity.\"\n    }\n  ],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"G2\",\n      \"text_evidence\": \"The ongoing repair consists of two activities, which are executed, in an arbitrary order.\",\n      \"explanation\": \"Standard BPMN 2.0 does not have a native interleaved/arbitrary-order operator, making an AND parallel split an acceptable pragmatic representation.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [
+        "Join gateway G5 has in_degree=1 (<2)"
+      ],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 8,
+      "num_gateways": 5,
+      "num_xor_gateways": 3,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 17,
+      "num_end_events": 2,
+      "graph_density": 0.0708,
+      "avg_gateway_degree": 2.8,
+      "avg_activity_label_words": 3.88,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

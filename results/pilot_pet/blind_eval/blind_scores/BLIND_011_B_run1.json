@@ -1,0 +1,191 @@
+{
+  "blind_sample_id": "BLIND_011_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:20:38.791184+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 8880.5,
+  "usage": {
+    "prompt_tokens": 7460,
+    "completion_tokens": 1088,
+    "total_tokens": 8548,
+    "cost": 0.009675,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009675,
+      "upstream_inference_prompt_cost": 0.005595,
+      "upstream_inference_completions_cost": 0.00408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 274,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_011_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 2,
+      "s3_conditions": 2,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "The model completely misses the timer/deadline activity ('The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO'). It also hallucinates a loop construct (L1) not present in the text, connects non-existent gateway G6, leaves A7 completely isolated, and disconnects A17 from the control flow."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 2,
+      "rationale": "While activity and role labels are readable, the structural diagram logic is broken: sequence flows reference undefined gateway 'G6' and loop node 'L1', activity A7 is an isolated island, and A17 has no incoming flow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Execution behavior is fundamentally flawed due to unreferenced nodes (L1, G6) breaking the sequence flow from start to end, an isolated activity (A7), and the invention of an arbitrary loop mechanism spanning unrelated activities."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.",
+        "explanation": "The candidate failed to model the activity and branch for informing the MPON about transaction failure due to the deadline/timeout."
+      },
+      {
+        "code": "CE6",
+        "ir_location": "L1",
+        "text_evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes. The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process.",
+        "explanation": "A loop construct L1 was fabricated over non-iterative activities, and routed directly as a sequence flow node, distorting the process behavior."
+      },
+      {
+        "code": "CE2",
+        "ir_location": "A7",
+        "text_evidence": "The MPON and the MPOO perform the equipment acquisition and / or equipment changes.",
+        "explanation": "Activity A7 is completely isolated without any incoming or outgoing sequence flows, failing to execute in the process sequence."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Assessing Structural Integrity**\n\nI'm currently examining the candidate IR, and it appears there are significant structural and referential integrity problems. Specifically, sequence flows are referencing an undefined node `L1`, which is causing broken references.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_011_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 2,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"The model completely misses the timer/deadline activity ('The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO'). It also hallucinates a loop construct (L1) not present in the text, connects non-existent gateway G6, leaves A7 completely isolated, and disconnects A17 from the control flow.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 2,\n    \"rationale\": \"While activity and role labels are readable, the structural diagram logic is broken: sequence flows reference undefined gateway 'G6' and loop node 'L1', activity A7 is an isolated island, and A17 has no incoming flow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Execution behavior is fundamentally flawed due to unreferenced nodes (L1, G6) breaking the sequence flow from start to end, an isolated activity (A7), and the invention of an arbitrary loop mechanism spanning unrelated activities.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.\",\n      \"explanation\": \"The candidate failed to model the activity and branch for informing the MPON about transaction failure due to the deadline/timeout.\"\n    },\n    {\n      \"code\": \"CE6\",\n      \"ir_location\": \"L1\",\n      \"text_evidence\": \"The MPON and the MPOO perform the equipment acquisition and / or equipment changes. The MPON informs the GO about the failure of the entire process or the MPON informs the GO about the successful completion of the entire process.\",\n      \"explanation\": \"A loop construct L1 was fabricated over non-iterative activities, and routed directly as a sequence flow node, distorting the process behavior.\"\n    },\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"A7\",\n      \"text_evidence\": \"The MPON and the MPOO perform the equipment acquisition and / or equipment changes.\",\n      \"explanation\": \"Activity A7 is completely isolated without any incoming or outgoing sequence flows, failing to execute in the process sequence.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": false,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": false,
+      "errors": [
+        "sequence_flows[9] unknown to=L1",
+        "sequence_flows[10] unknown to=L1",
+        "sequence_flows[11] unknown from=L1",
+        "sequence_flows[25] unknown to=G6",
+        "sequence_flows[26] unknown to=G6",
+        "sequence_flows[27] unknown to=G6",
+        "sequence_flows[28] unknown from=G6"
+      ]
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "A7"
+      ],
+      "unreachable_from_start": [
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A7",
+        "A8",
+        "A9",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "cannot_reach_end": [
+        "A11",
+        "A14",
+        "A16",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A9",
+        "G2",
+        "G5"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)",
+        "Join gateway G4 has in_degree=1 (<2)",
+        "Join gateway G5 has in_degree=1 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['A7']",
+        "Unreachable from START: ['A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A7', 'A8', 'A9', 'G3', 'G4', 'G5']",
+        "Cannot reach any end_event: ['A11', 'A14', 'A16', 'A4', 'A5', 'A6', 'A7', 'A9', 'G2', 'G5']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 5,
+      "num_activities": 17,
+      "num_gateways": 5,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 3,
+      "num_loops": 1,
+      "num_sequence_flows": 31,
+      "num_end_events": 6,
+      "graph_density": 0.0382,
+      "avg_gateway_degree": 3.2,
+      "avg_activity_label_words": 3.41,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

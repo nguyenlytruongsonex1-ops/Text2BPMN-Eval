@@ -47,7 +47,7 @@ Text2BPMN/
 | :--- | :--- | :--- |
 | **Mô hình nhỏ (chính)** | `qwen/qwen3.5-9b` | `temperature=0.2`, `top_p=0.9`, `repetition_penalty=1.05`, `seed=42`, `reasoning=false`, `max_tokens=8192`, không tinh chỉnh |
 | **Đối chứng cùng họ** | `qwen/qwen3.5-27b` | Giống hệt `qwen/qwen3.5-9b` |
-| **Mô hình chấm điểm ẩn danh** | `google/gemini-3.8-flash` | `reasoning.effort="high"`, `temperature=0.0`, `seed=42`, `max_tokens=24000` |
+| **Mô hình chấm điểm ẩn danh** | `google/gemini-3.8-flash` | `reasoning.effort="medium"`, `temperature=0.0`, `seed=42`, `max_tokens=24000` |
 
 > **Tách biệt mối quan tâm:** Khung đánh giá chấm trực tiếp trên **cấu trúc JSON trung gian (IR)** (`Q1–Q5`). Bộ chuyển đổi xác định `JSON IR → BPMN 2.0 XML` ([src/ir_to_bpmn.py](src/ir_to_bpmn.py)) là mô-đun mã độc lập được kiểm chứng riêng bằng `unittest` ([tests/test_pipeline.py](tests/test_pipeline.py)).
 

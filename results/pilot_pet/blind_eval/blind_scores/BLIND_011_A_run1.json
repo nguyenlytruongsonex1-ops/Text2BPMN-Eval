@@ -1,0 +1,141 @@
+{
+  "blind_sample_id": "BLIND_011_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:20:49.031285+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 19120.8,
+  "usage": {
+    "prompt_tokens": 7551,
+    "completion_tokens": 2535,
+    "total_tokens": 10086,
+    "cost": 0.0151695,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0151695,
+      "upstream_inference_prompt_cost": 0.00566325,
+      "upstream_inference_completions_cost": 0.00950625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1747,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_011_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 2,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 2,
+      "overall": 3,
+      "rationale": "All 18 activities and 5 roles are identified accurately from the text. However, there are significant semantic and sequencing flaws in the latter half: the model merges the success and failure reporting paths at G6 only to immediately re-split them at G5 alongside a timeout condition, and routes the failure confirmation activity (A11) directly into confirming the assignment (A13)."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Node labels and conditions are concise, well-phrased, and mapped cleanly to text evidence. Readability is good despite underlying structural routing flaws."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Execution semantics are broken around G4-G6-G5 and A11-A13. A message must already be sent (A8 or A9) before reaching G5, making the 'timeout' branch downstream logically impossible. Furthermore, executing 'Confirm failure of assignment' (A11) unconditionally leads into 'Confirm assignment to MPON' (A13)."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "G5",
+        "text_evidence": "The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.",
+        "explanation": "The XOR split G5 places the timeout branch downstream of G6 (which joins A8 and A9), meaning the timeout can only be evaluated after a failure or success message has already been sent by the MPON."
+      },
+      {
+        "code": "CE2",
+        "ir_location": "sequence_flows[22]",
+        "text_evidence": "If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON. If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON. The GO confirms the assignment to the MPON.",
+        "explanation": "Sequence flow connects A11 ('Confirm failure of assignment') to A13 ('Confirm assignment to MPON'), causing the failure path to proceed directly into confirming the assignment."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Reported Data**\n\nI'm currently sifting through the candidate IR models, specifically focusing on doc-10.2. My current task involves dissecting the interactions between MPON, GO, and other entities like MPOO and MSPO, charting the flow of meter operation reports, examination, and confirmation processes.\n\n**Detailing Process Flows**\n\nI'm currently mapping the detailed flow for meter operation reports. My focus is on the interaction points between ON, MPOO, MPON, and GO, especially concerning acquisition, failure notifications, and successful completions. I'm also analyzing a candidate structure for representing these sequential and conditional events.\n\n**Questioning Model Logic**\n\nI've identified a significant logical inconsistency. The model's proposed flow suggests a timeout can occur after the MPON has already reported success or failure. This contradicts the intended meaning of a timeout, which implies a lack of communication. This seems like a critical behavioral flaw (CE3/CE2).\n\n**Challenging Sequence Logic**\n\nI'm encountering a curious discrepancy. The logic suggests confirming an assignment after receiving a failure report, which seems counterintuitive. I'm digging into how failure is communicated and if it correctly branches to subsequent notifications or if the flow is misinterpreting assignment confirmation post-failure.\n\n**Finding Logic Errors**\n\nI've discovered a critical sequence error where a failure report is incorrectly leading to an assignment confirmation. Additionally, the model's handling of parallel notifications after a failure seems syntactically valid but semantically problematic, as failure is merged into the assignment confirmation activity.\n\n**Addressing Behavior Gaps**\n\nI'm actively investigating how failure reports are processed, noticing that \"Confirm assignment to MPON\" currently executes even after a failure. This leads to an illogical branching at G7/G8, randomly selecting either failure or assignment. I'm also examining timeouts, which are modeled incorrectly as occurring after MPON messages, rather than as an alternative to them.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_011_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 3,\n    \"rationale\": \"All 18 activities and 5 roles are identified accurately from the text. However, there are significant semantic and sequencing flaws in the latter half: the model merges the success and failure reporting paths at G6 only to immediately re-split them at G5 alongside a timeout condition, and routes the failure confirmation activity (A11) directly into confirming the assignment (A13).\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Node labels and conditions are concise, well-phrased, and mapped cleanly to text evidence. Readability is good despite underlying structural routing flaws.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Execution semantics are broken around G4-G6-G5 and A11-A13. A message must already be sent (A8 or A9) before reaching G5, making the 'timeout' branch downstream logically impossible. Furthermore, executing 'Confirm failure of assignment' (A11) unconditionally leads into 'Confirm assignment to MPON' (A13).\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G5\",\n      \"text_evidence\": \"The GO informs the MPON about the failure of the overall transaction by deadline if after a maximum time limit no message of the MPON is present at the GO.\",\n      \"explanation\": \"The XOR split G5 places the timeout branch downstream of G6 (which joins A8 and A9), meaning the timeout can only be evaluated after a failure or success message has already been sent by the MPON.\"\n    },\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"sequence_flows[22]\",\n      \"text_evidence\": \"If the MPON informs the GO about the failure of the entire process, the GO confirms the failure of the assignment to the MPON. If the MPON informs the GO about the successful completion of the overall process, the GO assigns the MPON. The GO confirms the assignment to the MPON.\",\n      \"explanation\": \"Sequence flow connects A11 ('Confirm failure of assignment') to A13 ('Confirm assignment to MPON'), causing the failure path to proceed directly into confirming the assignment.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 5,
+      "num_activities": 18,
+      "num_gateways": 9,
+      "num_xor_gateways": 6,
+      "num_and_gateways": 3,
+      "num_loops": 0,
+      "num_sequence_flows": 37,
+      "num_end_events": 3,
+      "graph_density": 0.0398,
+      "avg_gateway_degree": 3.44,
+      "avg_activity_label_words": 4.06,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

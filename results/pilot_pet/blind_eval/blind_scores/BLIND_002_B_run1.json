@@ -1,0 +1,160 @@
+{
+  "blind_sample_id": "BLIND_002_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:21:50.900832+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 12865.4,
+  "usage": {
+    "prompt_tokens": 4496,
+    "completion_tokens": 1393,
+    "total_tokens": 5889,
+    "cost": 0.00859575,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00859575,
+      "upstream_inference_prompt_cost": 0.003372,
+      "upstream_inference_completions_cost": 0.00522375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 550,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_002_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 4,
+      "s4_roles": 3,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "Activity A2 is defined in the activity list but completely omitted from the control flow (isolated node). The sequence flow directly routes G1 to END_1, dropping 'she takes her computer home unrepaired'. Furthermore, most repair/test activities have role_id null despite being performed by the CRS."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 2,
+      "rationale": "The model has an isolated activity (A2), ill-formed gateways (G3 and G5 are declared as AND joins but each have an in-degree of 1), and structurally convergent flows without proper gateway discipline (A3 and A4 both point directly to A5)."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Multiple behavioral breakdowns: 1) A3 and A4 both flow directly into A5 without joining or without separate test instances for each activity ('After each of these activities, the proper system functionality is tested'). 2) The loop after repair activity A6 flows to G5 and back to G4 ('error detected?') without re-testing functionality (A5), creating an illogical decision loop. 3) A2 is completely disconnected from execution."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 2
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "A2",
+        "text_evidence": "otherwise she takes her computer home unrepaired",
+        "explanation": "Activity A2 ('Accept costs or take home') is defined as an entity but completely omitted from sequence flows (isolated node), causing the 'take home' action to never actually execute before END_1."
+      },
+      {
+        "code": "CE4",
+        "ir_location": "A5",
+        "text_evidence": "After each of these activities, the proper system functionality is tested.",
+        "explanation": "Both parallel branches A3 and A4 converge directly into a single task A5 with implicit XOR join behavior, violating the requirement that system functionality is tested after each activity and creating structural race/multiple activation issues."
+      },
+      {
+        "code": "CE6",
+        "ir_location": "sequence_flows[14]",
+        "text_evidence": "If an error is detected another arbitrary repair activity is executed, otherwise the repair is finished.",
+        "explanation": "The loop returns from repair activity A6 via G5 directly to G4 ('error detected?'), bypassing re-testing (A5), so the error condition can never be re-evaluated against a test."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Connections**\n\nI'm currently examining the flow logic, specifically focusing on disconnected nodes and redundant paths. I've identified an isolated node `A2` and noted that both `A3` and `A4` converge directly into `A5`, which seems inefficient.\n\n**Refining Join Logic**\n\nI'm reconsidering the join types, particularly where a node has only one incoming flow but is marked as an AND join. I'm also scrutinizing the loop condition and its implication on re-testing, as the current flow doesn't seem to facilitate that. The isolated node `A2` still requires attention.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_002_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 3,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"Activity A2 is defined in the activity list but completely omitted from the control flow (isolated node). The sequence flow directly routes G1 to END_1, dropping 'she takes her computer home unrepaired'. Furthermore, most repair/test activities have role_id null despite being performed by the CRS.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 2,\n    \"rationale\": \"The model has an isolated activity (A2), ill-formed gateways (G3 and G5 are declared as AND joins but each have an in-degree of 1), and structurally convergent flows without proper gateway discipline (A3 and A4 both point directly to A5).\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Multiple behavioral breakdowns: 1) A3 and A4 both flow directly into A5 without joining or without separate test instances for each activity ('After each of these activities, the proper system functionality is tested'). 2) The loop after repair activity A6 flows to G5 and back to G4 ('error detected?') without re-testing functionality (A5), creating an illogical decision loop. 3) A2 is completely disconnected from execution.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"A2\",\n      \"text_evidence\": \"otherwise she takes her computer home unrepaired\",\n      \"explanation\": \"Activity A2 ('Accept costs or take home') is defined as an entity but completely omitted from sequence flows (isolated node), causing the 'take home' action to never actually execute before END_1.\"\n    },\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"A5\",\n      \"text_evidence\": \"After each of these activities, the proper system functionality is tested.\",\n      \"explanation\": \"Both parallel branches A3 and A4 converge directly into a single task A5 with implicit XOR join behavior, violating the requirement that system functionality is tested after each activity and creating structural race/multiple activation issues.\"\n    },\n    {\n      \"code\": \"CE6\",\n      \"ir_location\": \"sequence_flows[14]\",\n      \"text_evidence\": \"If an error is detected another arbitrary repair activity is executed, otherwise the repair is finished.\",\n      \"explanation\": \"The loop returns from repair activity A6 via G5 directly to G4 ('error detected?'), bypassing re-testing (A5), so the error condition can never be re-evaluated against a test.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "A2"
+      ],
+      "unreachable_from_start": [
+        "A2"
+      ],
+      "cannot_reach_end": [
+        "A2"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G3 has in_degree=1 (<2)",
+        "Join gateway G5 has in_degree=1 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['A2']",
+        "Unreachable from START: ['A2']",
+        "Cannot reach any end_event: ['A2']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 7,
+      "num_gateways": 5,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 3,
+      "num_loops": 1,
+      "num_sequence_flows": 15,
+      "num_end_events": 2,
+      "graph_density": 0.0714,
+      "avg_gateway_degree": 2.8,
+      "avg_activity_label_words": 4.0,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

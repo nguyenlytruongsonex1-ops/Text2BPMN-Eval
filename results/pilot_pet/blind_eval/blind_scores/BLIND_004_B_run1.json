@@ -1,0 +1,162 @@
+{
+  "blind_sample_id": "BLIND_004_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T10:22:09.531047+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 14397.7,
+  "usage": {
+    "prompt_tokens": 4828,
+    "completion_tokens": 1778,
+    "total_tokens": 6606,
+    "cost": 0.0102885,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0102885,
+      "upstream_inference_prompt_cost": 0.003621,
+      "upstream_inference_completions_cost": 0.0066675
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 839,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_004_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 3,
+      "s3_conditions": 2,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 1,
+      "overall": 2,
+      "rationale": "Activities A3, A4, and A6 are completely disconnected from upstream flows with no incoming sequence flows, causing the process flow to break. Furthermore, 'While awaiting approval' is misinterpreted as an XOR gateway terminating the process if clearance is not yet received, rather than concurrent waiting/preparation."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 2,
+      "rationale": "The model leaves multiple activities floating with no incoming flows (A3, A4, A6) and leaves the final activity (A11) hanging with no path to an end event, making the diagram unreadable as an executable or coherent business workflow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 1,
+      "rationale": "The process cannot execute: G2 is an AND-join requiring tokens from unreachable activities A3 and A4, causing a guaranteed deadlock. Similarly, G5 waits for unreachable activity A6. Additionally, G3 incorrectly branches to process termination (END_2) if clearance is not yet received, and A11 has no transition to an end event."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 1
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE4",
+        "ir_location": "G2",
+        "text_evidence": "Usually they play a triple role: First they provide the company with procedural and financial advice, then they buy the issue, and finally they resell it to the public.",
+        "explanation": "G2 is modeled as an AND-join receiving flows from A2, A3, and A4, but A3 and A4 have no incoming flows from START or any previous node, deadlocking the join."
+      },
+      {
+        "code": "CE2",
+        "ir_location": "A6",
+        "text_evidence": "In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws of each state",
+        "explanation": "Activity A6 has no incoming sequence flow, leaving it unreachable from START and deadlocking AND-join G5."
+      },
+      {
+        "code": "CE3",
+        "ir_location": "G3",
+        "text_evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price. They arrange a road show to talk to potential investors. Immediately after they receive clearance from the SEC, underwriters fix the issue price.",
+        "explanation": "G3 creates an XOR split where not receiving clearance immediately leads to process termination (END_2), distorting the temporal concurrence/wait into an abnormal process termination."
+      },
+      {
+        "code": "CE7",
+        "ir_location": "A11",
+        "text_evidence": "and then offer it to the public, when they haven ’ t still found any reason not to do it.",
+        "explanation": "Activity A11 has no outgoing sequence flow to any end event, leaving the normal successful execution path incomplete."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Structural Issues**\n\nI'm currently delving into the structural integrity of the candidate IR. It appears there are some significant issues with unreachable activities, specifically A3, A4, and A6, stemming from their disconnection in sequence flows. I'm tracing the paths to understand the root cause of these isolated nodes.\n\n**Identifying Process Bottlenecks**\n\nI've uncovered critical deadlocks at G2 and G5 due to A3, A4, and A6 lacking preceding activities. Furthermore, A11 is an unreachable end state. I'm now examining the described underwriter roles to reconcile these structural discrepancies.\n\n**Revising Sequence Logic**\n\nI'm focusing on the sequence flow, noticing that A3 and A4 are treated as parallel inputs to G2 without a proper start connection. Similarly, A6 is isolated. I'm also addressing A11 as an unreachable end state.\n\n**Assessing Model Performance**\n\nI've evaluated the candidate's Q3 scores, noting strengths in activity completeness and role assignment, but significant weaknesses in branching conditions, hallucination, and sequence alignment, leading to an overall Q3 score of 2. My next step is assessing pragmatic clarity.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_004_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 3,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 1,\n    \"overall\": 2,\n    \"rationale\": \"Activities A3, A4, and A6 are completely disconnected from upstream flows with no incoming sequence flows, causing the process flow to break. Furthermore, 'While awaiting approval' is misinterpreted as an XOR gateway terminating the process if clearance is not yet received, rather than concurrent waiting/preparation.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 2,\n    \"rationale\": \"The model leaves multiple activities floating with no incoming flows (A3, A4, A6) and leaves the final activity (A11) hanging with no path to an end event, making the diagram unreadable as an executable or coherent business workflow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 1,\n    \"rationale\": \"The process cannot execute: G2 is an AND-join requiring tokens from unreachable activities A3 and A4, causing a guaranteed deadlock. Similarly, G5 waits for unreachable activity A6. Additionally, G3 incorrectly branches to process termination (END_2) if clearance is not yet received, and A11 has no transition to an end event.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 1\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"G2\",\n      \"text_evidence\": \"Usually they play a triple role: First they provide the company with procedural and financial advice, then they buy the issue, and finally they resell it to the public.\",\n      \"explanation\": \"G2 is modeled as an AND-join receiving flows from A2, A3, and A4, but A3 and A4 have no incoming flows from START or any previous node, deadlocking the join.\"\n    },\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"A6\",\n      \"text_evidence\": \"In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws of each state\",\n      \"explanation\": \"Activity A6 has no incoming sequence flow, leaving it unreachable from START and deadlocking AND-join G5.\"\n    },\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G3\",\n      \"text_evidence\": \"While the registration statement is awaiting approval, underwriters begin to firm up the issue price. They arrange a road show to talk to potential investors. Immediately after they receive clearance from the SEC, underwriters fix the issue price.\",\n      \"explanation\": \"G3 creates an XOR split where not receiving clearance immediately leads to process termination (END_2), distorting the temporal concurrence/wait into an abnormal process termination.\"\n    },\n    {\n      \"code\": \"CE7\",\n      \"ir_location\": \"A11\",\n      \"text_evidence\": \"and then offer it to the public, when they haven ’ t still found any reason not to do it.\",\n      \"explanation\": \"Activity A11 has no outgoing sequence flow to any end event, leaving the normal successful execution path incomplete.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [
+        "A3",
+        "A4",
+        "A6"
+      ],
+      "cannot_reach_end": [
+        "A11"
+      ],
+      "gateway_degree_warnings": [],
+      "errors": [
+        "Unreachable from START: ['A3', 'A4', 'A6']",
+        "Cannot reach any end_event: ['A11']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 11,
+      "num_gateways": 5,
+      "num_xor_gateways": 3,
+      "num_and_gateways": 2,
+      "num_loops": 0,
+      "num_sequence_flows": 19,
+      "num_end_events": 3,
+      "graph_density": 0.05,
+      "avg_gateway_degree": 3.2,
+      "avg_activity_label_words": 3.45,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

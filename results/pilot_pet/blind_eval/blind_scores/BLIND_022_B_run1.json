@@ -1,0 +1,135 @@
+{
+  "blind_sample_id": "BLIND_022_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:25.869812+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11328.7,
+  "usage": {
+    "prompt_tokens": 3214,
+    "completion_tokens": 1415,
+    "total_tokens": 4629,
+    "cost": 0.00771675,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00771675,
+      "upstream_inference_prompt_cost": 0.0024105,
+      "upstream_inference_completions_cost": 0.00530625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 823,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_022_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 3,
+      "overall": 3,
+      "rationale": "All required activities and XOR branching conditions are present and accurately extracted. However, the model linearizes concurrent activities ('meantime the Judgeis Lawlist is distributed') into a strict sequence (A4 -> A5) instead of modeling parallel execution."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity names are concise, intuitive, and properly mapped to text evidence. The graph structure is simple and easy to follow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "Behavioral fidelity is impaired by omitting the AND split/join. In the source text, handing files to the Associate and distributing the Lawlist occur concurrently in the 'meantime' before directions hearings are conducted, whereas the IR forces them into a sequential dependency."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 1
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": false,
+        "score": null
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE4",
+        "ir_location": "sequence_flows",
+        "text_evidence": "Once all the files are ready, these are handed to the Associate, and meantime the Judgeis Lawlist is distributed to the relevant people.",
+        "explanation": "The text specifies that handing the files to the Associate and distributing the Judge's Lawlist occur concurrently ('and meantime'). The candidate IR models this as a strictly sequential flow (G2 -> A4 -> A5 -> A6) without an AND gateway construct."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Reviewing Court File Workflow**\n\nI'm dissecting the JSON IR, focusing on the court files process. My current activity involves mapping out the distinct stages, from checking existing files for hearings to tracking their physical location. I'm also clarifying the role of the Associate as a recipient of these files.\n\n**Identifying Parallel Logic**\n\nI've refined my understanding of the court file workflow by identifying a missed opportunity for parallel processing. Specifically, the distribution of the Judge's Lawlist occurs concurrently with the handover of files to the Associate, rather than strictly sequentially as initially modeled. I'm now investigating this semantic divergence.\n\n**Clarifying Parallel Activities**\n\nI'm currently refining the model to accurately represent parallel execution. The evidence indicates the distribution of the Judge's Lawlist happens concurrently with handing files to the Associate, not sequentially as previously modeled. I'm examining how to best incorporate an AND gateway to reflect this.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_022_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 3,\n    \"overall\": 3,\n    \"rationale\": \"All required activities and XOR branching conditions are present and accurately extracted. However, the model linearizes concurrent activities ('meantime the Judgeis Lawlist is distributed') into a strict sequence (A4 -> A5) instead of modeling parallel execution.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity names are concise, intuitive, and properly mapped to text evidence. The graph structure is simple and easy to follow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"Behavioral fidelity is impaired by omitting the AND split/join. In the source text, handing files to the Associate and distributing the Lawlist occur concurrently in the 'meantime' before directions hearings are conducted, whereas the IR forces them into a sequential dependency.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 1\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": false,\n      \"score\": null\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"sequence_flows\",\n      \"text_evidence\": \"Once all the files are ready, these are handed to the Associate, and meantime the Judgeis Lawlist is distributed to the relevant people.\",\n      \"explanation\": \"The text specifies that handing the files to the Associate and distributing the Judge's Lawlist occur concurrently ('and meantime'). The candidate IR models this as a strictly sequential flow (G2 -> A4 -> A5 -> A6) without an AND gateway construct.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 1,
+      "num_activities": 6,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 10,
+      "num_end_events": 1,
+      "graph_density": 0.1111,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 3.67,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

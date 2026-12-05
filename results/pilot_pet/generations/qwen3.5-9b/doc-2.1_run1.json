@@ -1,0 +1,572 @@
+{
+  "process_id": "doc-2.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:48.039402+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469343-9gwM0K4QLiNJtFPMX42g",
+  "latency_ms": 4343.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1571,
+    "completion_tokens": 3426,
+    "total_tokens": 4997,
+    "cost": 0.00112357,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00112357,
+      "upstream_inference_prompt_cost": 0.00026707,
+      "upstream_inference_completions_cost": 0.0008565
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-2.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Customer Service\",\n      \"evidence\": \"sent to the Customer Service department of TELECO\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Service Management\",\n      \"evidence\": \"The detailed problem report is then sent to Service Management\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Resource Provisioning\",\n      \"evidence\": \"whether the problem may be located at Resource Provisioning\"\n    },\n    {\n      \"id\": \"R4\",\n      \"name\": \"Billing & Collections\",\n      \"evidence\": \"an SLA violation rebate is reported to Billing & Collections\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Enter problem report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"At the customer service an employee enters... a problem report into system T.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Compare report to SLA\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Then the problem report is compared to the customer SLA\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Determine counter measures\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Based on this, the necessary counter measures are determined\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Determine customer significance\",\n      \"role_id\": \"null\",\n      \"evidence\": \"An electronic service then determines the significance of the customer\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Re-prioritize measures\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the process goes back to re-prioritize these measures\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Create detailed problem report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"a detailed problem report is created\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Investigate analyzability\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Service management investigates whether the problem is analyzable\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Perform analysis\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"If Service Management is sure they can analyze it, they perform the analysis\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Check for problems\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"it is checked whether there are any possible problems\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Create normal execution notification\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"a notification about the normal service execution is created\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Analyze detected problem\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"If a problem is detected this will be analyzed by Resource Provisioning\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Prepare final status report\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Service Management then prepares the final status report\"\n    },\n    {\n      \"id\": \"A13\",\n      \"name\": \"Send actual service performance\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the actual service performance is sent back to the Customer Service\"\n    },\n    {\n      \"id\": \"A14\",\n      \"name\": \"Undertake corrective actions\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Service Management will undertake corrective actions by themselves\"\n    },\n    {\n      \"id\": \"A15\",\n      \"name\": \"Create problem resolution report (Path II)\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Subsequently, the problem resolution report is created\"\n    },\n    {\n      \"id\": \"A16\",\n      \"name\": \"Create restoration request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Service Management must create a request for automatic resource restoration\"\n    },\n    {\n      \"id\": \"A17\",\n      \"name\": \"Track errors\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"all possible errors are tracked\"\n    },\n    {\n      \"id\": \"A18\",\n      \"name\": \"Undertake corrective actions (Restoration)\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"all necessary corrective actions are undertaken by Resource Provisioning\"\n    },\n    {\n      \"id\": \"A19\",\n      \"name\": \"Create trouble-shooting report\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Then a trouble-shooting report is created\"\n    },\n    {\n      \"id\": \"A20\",\n      \"name\": \"Create problem resolution report (Path III)\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"this information goes then into the creation of the problem resolution report\"\n    },\n    {\n      \"id\": \"A21\",\n      \"name\": \"Create customer report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"a report is created for the customer which details the current service performance and the resolution of the problem\"\n    },\n    {\n      \"id\": \"A22\",\n      \"name\": \"Report SLA violation rebate\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"an SLA violation rebate is reported to Billing & Collections\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"customer is premium\",\n      \"evidence\": \"In case the customer is premium, the process will link to an extra problem fix process\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"link to an extra problem fix process\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"significance affects counter measures\",\n      \"evidence\": \"In case the customer is of certain significance which would affect the counter measures previously decided upon\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"otherwise the process continues\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"problem analyzable by Service Management\",\n      \"evidence\": \"investigates whether the problem is analyzable at the level of their department or whether the problem may be located at Resource Provisioning\"\n    },\n    {\n      \"id\": \"G6\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"not analyzable by themselves\"\n    },\n    {\n      \"id\": \"G7\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"problems detected\",\n      \"evidence\": \"checked whether there are any possible problems\"\n    },\n    {\n      \"id\": \"G8\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"Either trouble report or the normal execution notification\"\n    },\n    {\n      \"id\": \"G9\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"no problem detected\",\n      \"evidence\": \"For the case that no problem was detected at all\"\n    },\n    {\n      \"id\": \"G10\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"minor corrective actions are required\"\n    },\n    {\n      \"id\": \"G11\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"automatic resource restoration required\",\n      \"evidence\": \"For the case that automatic resource restoration from Resource Provisioning is required\"\n    },\n    {\n      \"id\": \"G12\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"After all three activities are completed\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G3\",\n      \"exit_condition\": \"significance does not affect counter measures\",\n      \"body\": [\"A5\"],\n      \"evidence\": \"the process goes back to re-prioritize these measures otherwise the process continues\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"At the beginning the customer perceives that her subscribed service has degraded\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"Then the problem report is compared to the customer SLA\"},\n    {\"from\": \"A2\", \"to\": \"A3\", \"condition\": null, \"evidence\": \"Based on this, the necessary counter measures are determined\"},\n    {\"from\": \"A3\", \"to\": \"A4\", \"condition\": null, \"evidence\": \"An electronic service then determines the significance of the customer\"},\n    {\"from\": \"A4\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"In case the customer is premium\"},\n    {\"from\": \"G1\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"link to an extra problem fix process\"},\n    {\"from\": \"G2\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"re-prioritize these measures\"},\n    {\"from\": \"A5\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"a detailed problem report is created\"},\n    {\"from\": \"A6\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"Service management investigates whether the problem is analyzable\"},\n    {\"from\": \"A7\", \"to\": \"G5\", \"condition\": null, \"evidence\": \"analyzable at the level of their department or whether the problem may be located at Resource Provisioning\"},\n    {\"from\": \"G5\", \"to\": \"A8\", \"condition\": \"analyzable\", \"evidence\": \"If Service Management is sure they can analyze it\"},\n    {\"from\": \"A8\", \"to\": \"A9\", \"condition\": null, \"evidence\": \"it is checked whether there are any possible problems\"},\n    {\"from\": \"A9\", \"to\": \"G7\", \"condition\": null, \"evidence\": \"checked whether there are any possible problems\"},\n    {\"from\": \"G7\", \"to\": \"A10\", \"condition\": \"no problems\", \"evidence\": \"a notification about the normal service execution is created\"},\n    {\"from\": \"A10\", \"to\": \"G8\", \"condition\": null, \"evidence\": \"normal execution notification\"},\n    {\"from\": \"G7\", \"to\": \"A11\", \"condition\": \"problems detected\", \"evidence\": \"If a problem is detected this will be analyzed by Resource Provisioning\"},\n    {\"from\": \"A11\", \"to\": \"G8\", \"condition\": null, \"evidence\": \"trouble report\"},\n    {\"from\": \"G8\", \"to\": \"A12\", \"condition\": null, \"evidence\": \"Service Management then prepares the final status report\"},\n    {\"from\": \"A12\", \"to\": \"G9\", \"condition\": null, \"evidence\": \"depending on the information in the final status report\"},\n    {\"from\": \"G9\", \"to\": \"A13\", \"condition\": \"no problem detected\", \"evidence\": \"For the case that no problem was detected at all\"},\n    {\"from\": \"A13\", \"to\": \"G10\", \"condition\": null, \"evidence\": \"actual service performance is sent back\"},\n    {\"from\": \"G9\", \"to\": \"A14\", \"condition\": \"minor corrective actions\", \"evidence\": \"Service Management will undertake corrective actions by themselves\"},\n    {\"from\": \"A14\", \"to\": \"A15\", \"condition\": null, \"evidence\": \"Subsequently, the problem resolution report is created\"},\n    {\"from\": \"A15\", \"to\": \"G10\", \"condition\": null, \"evidence\": \"sent out to Customer Service\"},\n    {\"from\": \"G9\", \"to\": \"A16\", \"condition\": \"restoration required\", \"evidence\": \"Service Management must create a request for automatic resource restoration\"},\n    {\"from\": \"A16\", \"to\": \"A17\", \"condition\": null, \"evidence\": \"all possible errors are tracked\"},\n    {\"from\": \"A17\", \"to\": \"A18\", \"condition\": null, \"evidence\": \"all necessary corrective actions are undertaken\"},\n    {\"from\": \"A18\", \"to\": \"A19\", \"condition\": null, \"evidence\": \"Then a trouble-shooting report is created\"},\n    {\"from\": \"A19\", \"to\": \"G10\", \"condition\": null, \"evidence\": \"This report is sent out to Service Management\"},\n    {\"from\": \"G10\", \"to\": \"A20\", \"condition\": null, \"evidence\": \"creation of the problem resolution report just as described for ii\"},\n    {\"from\": \"A20\", \"to\": \"G12\", \"condition\": null, \"evidence\": \"After all three activities are completed\"},\n    {\"from\": \"G12\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"the process ends within Customer Service\"}\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-2.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Customer Service",
+        "evidence": "sent to the Customer Service department of TELECO"
+      },
+      {
+        "id": "R2",
+        "name": "Service Management",
+        "evidence": "The detailed problem report is then sent to Service Management"
+      },
+      {
+        "id": "R3",
+        "name": "Resource Provisioning",
+        "evidence": "whether the problem may be located at Resource Provisioning"
+      },
+      {
+        "id": "R4",
+        "name": "Billing & Collections",
+        "evidence": "an SLA violation rebate is reported to Billing & Collections"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Enter problem report",
+        "role_id": "R1",
+        "evidence": "At the customer service an employee enters... a problem report into system T."
+      },
+      {
+        "id": "A2",
+        "name": "Compare report to SLA",
+        "role_id": "R1",
+        "evidence": "Then the problem report is compared to the customer SLA"
+      },
+      {
+        "id": "A3",
+        "name": "Determine counter measures",
+        "role_id": "R1",
+        "evidence": "Based on this, the necessary counter measures are determined"
+      },
+      {
+        "id": "A4",
+        "name": "Determine customer significance",
+        "role_id": "null",
+        "evidence": "An electronic service then determines the significance of the customer"
+      },
+      {
+        "id": "A5",
+        "name": "Re-prioritize measures",
+        "role_id": "R1",
+        "evidence": "the process goes back to re-prioritize these measures"
+      },
+      {
+        "id": "A6",
+        "name": "Create detailed problem report",
+        "role_id": "R1",
+        "evidence": "a detailed problem report is created"
+      },
+      {
+        "id": "A7",
+        "name": "Investigate analyzability",
+        "role_id": "R2",
+        "evidence": "Service management investigates whether the problem is analyzable"
+      },
+      {
+        "id": "A8",
+        "name": "Perform analysis",
+        "role_id": "R2",
+        "evidence": "If Service Management is sure they can analyze it, they perform the analysis"
+      },
+      {
+        "id": "A9",
+        "name": "Check for problems",
+        "role_id": "R3",
+        "evidence": "it is checked whether there are any possible problems"
+      },
+      {
+        "id": "A10",
+        "name": "Create normal execution notification",
+        "role_id": "R3",
+        "evidence": "a notification about the normal service execution is created"
+      },
+      {
+        "id": "A11",
+        "name": "Analyze detected problem",
+        "role_id": "R3",
+        "evidence": "If a problem is detected this will be analyzed by Resource Provisioning"
+      },
+      {
+        "id": "A12",
+        "name": "Prepare final status report",
+        "role_id": "R2",
+        "evidence": "Service Management then prepares the final status report"
+      },
+      {
+        "id": "A13",
+        "name": "Send actual service performance",
+        "role_id": "R2",
+        "evidence": "the actual service performance is sent back to the Customer Service"
+      },
+      {
+        "id": "A14",
+        "name": "Undertake corrective actions",
+        "role_id": "R2",
+        "evidence": "Service Management will undertake corrective actions by themselves"
+      },
+      {
+        "id": "A15",
+        "name": "Create problem resolution report (Path II)",
+        "role_id": "R2",
+        "evidence": "Subsequently, the problem resolution report is created"
+      },
+      {
+        "id": "A16",
+        "name": "Create restoration request",
+        "role_id": "R2",
+        "evidence": "Service Management must create a request for automatic resource restoration"
+      },
+      {
+        "id": "A17",
+        "name": "Track errors",
+        "role_id": "R3",
+        "evidence": "all possible errors are tracked"
+      },
+      {
+        "id": "A18",
+        "name": "Undertake corrective actions (Restoration)",
+        "role_id": "R3",
+        "evidence": "all necessary corrective actions are undertaken by Resource Provisioning"
+      },
+      {
+        "id": "A19",
+        "name": "Create trouble-shooting report",
+        "role_id": "R3",
+        "evidence": "Then a trouble-shooting report is created"
+      },
+      {
+        "id": "A20",
+        "name": "Create problem resolution report (Path III)",
+        "role_id": "R2",
+        "evidence": "this information goes then into the creation of the problem resolution report"
+      },
+      {
+        "id": "A21",
+        "name": "Create customer report",
+        "role_id": "R1",
+        "evidence": "a report is created for the customer which details the current service performance and the resolution of the problem"
+      },
+      {
+        "id": "A22",
+        "name": "Report SLA violation rebate",
+        "role_id": "R1",
+        "evidence": "an SLA violation rebate is reported to Billing & Collections"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "customer is premium",
+        "evidence": "In case the customer is premium, the process will link to an extra problem fix process"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "link to an extra problem fix process"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "significance affects counter measures",
+        "evidence": "In case the customer is of certain significance which would affect the counter measures previously decided upon"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "otherwise the process continues"
+      },
+      {
+        "id": "G5",
+        "type": "XOR",
+        "role": "split",
+        "condition": "problem analyzable by Service Management",
+        "evidence": "investigates whether the problem is analyzable at the level of their department or whether the problem may be located at Resource Provisioning"
+      },
+      {
+        "id": "G6",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "not analyzable by themselves"
+      },
+      {
+        "id": "G7",
+        "type": "XOR",
+        "role": "split",
+        "condition": "problems detected",
+        "evidence": "checked whether there are any possible problems"
+      },
+      {
+        "id": "G8",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "Either trouble report or the normal execution notification"
+      },
+      {
+        "id": "G9",
+        "type": "XOR",
+        "role": "split",
+        "condition": "no problem detected",
+        "evidence": "For the case that no problem was detected at all"
+      },
+      {
+        "id": "G10",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "minor corrective actions are required"
+      },
+      {
+        "id": "G11",
+        "type": "XOR",
+        "role": "split",
+        "condition": "automatic resource restoration required",
+        "evidence": "For the case that automatic resource restoration from Resource Provisioning is required"
+      },
+      {
+        "id": "G12",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "After all three activities are completed"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G3",
+        "exit_condition": "significance does not affect counter measures",
+        "body": [
+          "A5"
+        ],
+        "evidence": "the process goes back to re-prioritize these measures otherwise the process continues"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "At the beginning the customer perceives that her subscribed service has degraded"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Then the problem report is compared to the customer SLA"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "Based on this, the necessary counter measures are determined"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "An electronic service then determines the significance of the customer"
+      },
+      {
+        "from": "A4",
+        "to": "G1",
+        "condition": null,
+        "evidence": "In case the customer is premium"
+      },
+      {
+        "from": "G1",
+        "to": "G2",
+        "condition": null,
+        "evidence": "link to an extra problem fix process"
+      },
+      {
+        "from": "G2",
+        "to": "A5",
+        "condition": null,
+        "evidence": "re-prioritize these measures"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "a detailed problem report is created"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "Service management investigates whether the problem is analyzable"
+      },
+      {
+        "from": "A7",
+        "to": "G5",
+        "condition": null,
+        "evidence": "analyzable at the level of their department or whether the problem may be located at Resource Provisioning"
+      },
+      {
+        "from": "G5",
+        "to": "A8",
+        "condition": "analyzable",
+        "evidence": "If Service Management is sure they can analyze it"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "it is checked whether there are any possible problems"
+      },
+      {
+        "from": "A9",
+        "to": "G7",
+        "condition": null,
+        "evidence": "checked whether there are any possible problems"
+      },
+      {
+        "from": "G7",
+        "to": "A10",
+        "condition": "no problems",
+        "evidence": "a notification about the normal service execution is created"
+      },
+      {
+        "from": "A10",
+        "to": "G8",
+        "condition": null,
+        "evidence": "normal execution notification"
+      },
+      {
+        "from": "G7",
+        "to": "A11",
+        "condition": "problems detected",
+        "evidence": "If a problem is detected this will be analyzed by Resource Provisioning"
+      },
+      {
+        "from": "A11",
+        "to": "G8",
+        "condition": null,
+        "evidence": "trouble report"
+      },
+      {
+        "from": "G8",
+        "to": "A12",
+        "condition": null,
+        "evidence": "Service Management then prepares the final status report"
+      },
+      {
+        "from": "A12",
+        "to": "G9",
+        "condition": null,
+        "evidence": "depending on the information in the final status report"
+      },
+      {
+        "from": "G9",
+        "to": "A13",
+        "condition": "no problem detected",
+        "evidence": "For the case that no problem was detected at all"
+      },
+      {
+        "from": "A13",
+        "to": "G10",
+        "condition": null,
+        "evidence": "actual service performance is sent back"
+      },
+      {
+        "from": "G9",
+        "to": "A14",
+        "condition": "minor corrective actions",
+        "evidence": "Service Management will undertake corrective actions by themselves"
+      },
+      {
+        "from": "A14",
+        "to": "A15",
+        "condition": null,
+        "evidence": "Subsequently, the problem resolution report is created"
+      },
+      {
+        "from": "A15",
+        "to": "G10",
+        "condition": null,
+        "evidence": "sent out to Customer Service"
+      },
+      {
+        "from": "G9",
+        "to": "A16",
+        "condition": "restoration required",
+        "evidence": "Service Management must create a request for automatic resource restoration"
+      },
+      {
+        "from": "A16",
+        "to": "A17",
+        "condition": null,
+        "evidence": "all possible errors are tracked"
+      },
+      {
+        "from": "A17",
+        "to": "A18",
+        "condition": null,
+        "evidence": "all necessary corrective actions are undertaken"
+      },
+      {
+        "from": "A18",
+        "to": "A19",
+        "condition": null,
+        "evidence": "Then a trouble-shooting report is created"
+      },
+      {
+        "from": "A19",
+        "to": "G10",
+        "condition": null,
+        "evidence": "This report is sent out to Service Management"
+      },
+      {
+        "from": "G10",
+        "to": "A20",
+        "condition": null,
+        "evidence": "creation of the problem resolution report just as described for ii"
+      },
+      {
+        "from": "A20",
+        "to": "G12",
+        "condition": null,
+        "evidence": "After all three activities are completed"
+      },
+      {
+        "from": "G12",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "the process ends within Customer Service"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": false,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": false,
+    "errors": [
+      "Activity A4 references unknown role_id null"
+    ]
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A21",
+      "A22",
+      "G11",
+      "G3",
+      "G4",
+      "G6"
+    ],
+    "unreachable_from_start": [
+      "A21",
+      "A22",
+      "G11",
+      "G3",
+      "G4",
+      "G6"
+    ],
+    "cannot_reach_end": [
+      "A21",
+      "A22",
+      "G11",
+      "G3",
+      "G4",
+      "G6"
+    ],
+    "gateway_degree_warnings": [
+      "Split gateway G1 has out_degree=1 (<2)",
+      "Join gateway G2 has in_degree=1 (<2)",
+      "Split gateway G3 has out_degree=0 (<2)",
+      "Join gateway G4 has in_degree=0 (<2)",
+      "Split gateway G5 has out_degree=1 (<2)",
+      "Join gateway G6 has in_degree=0 (<2)",
+      "Split gateway G11 has out_degree=0 (<2)",
+      "Join gateway G12 has in_degree=1 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['A21', 'A22', 'G11', 'G3', 'G4', 'G6']",
+      "Unreachable from START: ['A21', 'A22', 'G11', 'G3', 'G4', 'G6']",
+      "Cannot reach any end_event: ['A21', 'A22', 'G11', 'G3', 'G4', 'G6']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 4,
+    "num_activities": 22,
+    "num_gateways": 12,
+    "num_xor_gateways": 12,
+    "num_and_gateways": 0,
+    "num_loops": 1,
+    "num_sequence_flows": 32,
+    "num_end_events": 1,
+    "graph_density": 0.0254,
+    "avg_gateway_degree": 1.83,
+    "avg_activity_label_words": 3.41,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "blind_sample_id": "BLIND_045_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:57.018983+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10387.5,
+  "usage": {
+    "prompt_tokens": 5407,
+    "completion_tokens": 1300,
+    "total_tokens": 6707,
+    "cost": 0.00893025,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00893025,
+      "upstream_inference_prompt_cost": 0.00405525,
+      "upstream_inference_completions_cost": 0.004875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 663,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_045_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 3,
+      "s3_conditions": 3,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "The model includes the main activities, but it invents an isolated dummy activity 'A2 (Check Account Existence)' and an isolated gateway 'G8'. More critically, it places the 7-day and 30-day escalation checks after the reimbursement payment (A8), and treats automatically approved amounts as still subject to rejection gateway G4."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 2,
+      "rationale": "The graph contains isolated, unreachable nodes ('A2', 'G8') with syntax degree violations. Flow semantics are confusing because timer/escalation checks occur downstream of direct deposit completion."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Execution behavior is severely flawed: the process pays out reimbursement ('Process Direct Deposit') before evaluating whether the request was completed in 7 days or expired after 30 days. Furthermore, isolated nodes cause structural defects."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE2",
+        "ir_location": "sequence_flows[15]",
+        "text_evidence": "If the request is not completed in 7 days, then the employee must receive an approval in progress email. If the request is not finished within 30 days, then the process is stopped and the employee receives an email cancellation notice and must re-submit the expense report.",
+        "explanation": "Timeout and escalation flows (7-day approval notice and 30-day cancellation/re-submit) are sequenced after 'A8: Process Direct Deposit', meaning payment occurs before approval expiration can trigger."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Unconnected Elements**\n\nI'm currently dissecting the IR, specifically targeting isolated nodes like \"Check Account Existence\" and the XOR gateway. My focus is on understanding their isolation by tracing their sequence flows. I've identified that the flow begins with START, moves to A1, then G1, and proceeds to A3 if an employee lacks an existing account.\n\n**Evaluating Temporal Discrepancies**\n\nI'm re-evaluating the IR, specifically the placement of timer events. It appears the 7 and 30-day conditions, which should influence the approval workflow, are incorrectly positioned after the \"Process Direct Deposit\" task. This sequencing seems illogical as the request would already be considered complete.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_045_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 3,\n    \"s3_conditions\": 3,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"The model includes the main activities, but it invents an isolated dummy activity 'A2 (Check Account Existence)' and an isolated gateway 'G8'. More critically, it places the 7-day and 30-day escalation checks after the reimbursement payment (A8), and treats automatically approved amounts as still subject to rejection gateway G4.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 2,\n    \"rationale\": \"The graph contains isolated, unreachable nodes ('A2', 'G8') with syntax degree violations. Flow semantics are confusing because timer/escalation checks occur downstream of direct deposit completion.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Execution behavior is severely flawed: the process pays out reimbursement ('Process Direct Deposit') before evaluating whether the request was completed in 7 days or expired after 30 days. Furthermore, isolated nodes cause structural defects.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE2\",\n      \"ir_location\": \"sequence_flows[15]\",\n      \"text_evidence\": \"If the request is not completed in 7 days, then the employee must receive an approval in progress email. If the request is not finished within 30 days, then the process is stopped and the employee receives an email cancellation notice and must re-submit the expense report.\",\n      \"explanation\": \"Timeout and escalation flows (7-day approval notice and 30-day cancellation/re-submit) are sequenced after 'A8: Process Direct Deposit', meaning payment occurs before approval expiration can trigger.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "A2",
+        "G8"
+      ],
+      "unreachable_from_start": [
+        "A2",
+        "G8"
+      ],
+      "cannot_reach_end": [
+        "A2",
+        "G8"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G5 has in_degree=1 (<2)",
+        "Join gateway G8 has in_degree=0 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['A2', 'G8']",
+        "Unreachable from START: ['A2', 'G8']",
+        "Cannot reach any end_event: ['A2', 'G8']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 11,
+      "num_gateways": 8,
+      "num_xor_gateways": 8,
+      "num_and_gateways": 0,
+      "num_loops": 1,
+      "num_sequence_flows": 23,
+      "num_end_events": 2,
+      "graph_density": 0.0498,
+      "avg_gateway_degree": 2.75,
+      "avg_activity_label_words": 3.36,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

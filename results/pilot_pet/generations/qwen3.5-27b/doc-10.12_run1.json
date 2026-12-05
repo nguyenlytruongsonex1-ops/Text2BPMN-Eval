@@ -1,0 +1,211 @@
+{
+  "process_id": "doc-10.12",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:20:25.613815+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796466006-2f2c7s4WXpMU086FADVI",
+  "latency_ms": 18889.8,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 835,
+    "completion_tokens": 1145,
+    "total_tokens": 1980,
+    "cost": 0.0031941,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0031941,
+      "upstream_inference_prompt_cost": 0.0002171,
+      "upstream_inference_completions_cost": 0.002977
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.12\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"EC\",\n      \"evidence\": \"The EC tells the INQ about the change of his master data.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"INQ\",\n      \"evidence\": \"The INQ notifies the IP of the change.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"IP\",\n      \"evidence\": \"The IP checks whether the master data can be changed at the desired time.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Tell INQ about master data change\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The EC tells the INQ about the change of his master data.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Notify IP of change\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The INQ notifies the IP of the change.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Check master data change feasibility\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"The IP checks whether the master data can be changed at the desired time.\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Confirm changes\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"The IP confirmes the changes of the INQ\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Reject changes\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the IP rejectes the changes of the INQ\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"whether the master data can be changed at the desired time\",\n      \"evidence\": \"The IP checks whether the master data can be changed at the desired time. The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ.\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The EC tells the INQ about the change of his master data.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The EC tells the INQ about the change of his master data. The INQ notifies the IP of the change.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"The INQ notifies the IP of the change. The IP checks whether the master data can be changed at the desired time.\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The IP checks whether the master data can be changed at the desired time.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"master data can be changed\",\n      \"evidence\": \"The IP confirmes the changes of the INQ\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A5\",\n      \"condition\": \"master data cannot be changed\",\n      \"evidence\": \"the IP rejectes the changes of the INQ\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The IP confirmes the changes of the INQ\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"the IP rejectes the changes of the INQ\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.12",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "EC",
+        "evidence": "The EC tells the INQ about the change of his master data."
+      },
+      {
+        "id": "R2",
+        "name": "INQ",
+        "evidence": "The INQ notifies the IP of the change."
+      },
+      {
+        "id": "R3",
+        "name": "IP",
+        "evidence": "The IP checks whether the master data can be changed at the desired time."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Tell INQ about master data change",
+        "role_id": "R1",
+        "evidence": "The EC tells the INQ about the change of his master data."
+      },
+      {
+        "id": "A2",
+        "name": "Notify IP of change",
+        "role_id": "R2",
+        "evidence": "The INQ notifies the IP of the change."
+      },
+      {
+        "id": "A3",
+        "name": "Check master data change feasibility",
+        "role_id": "R3",
+        "evidence": "The IP checks whether the master data can be changed at the desired time."
+      },
+      {
+        "id": "A4",
+        "name": "Confirm changes",
+        "role_id": "R3",
+        "evidence": "The IP confirmes the changes of the INQ"
+      },
+      {
+        "id": "A5",
+        "name": "Reject changes",
+        "role_id": "R3",
+        "evidence": "the IP rejectes the changes of the INQ"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "whether the master data can be changed at the desired time",
+        "evidence": "The IP checks whether the master data can be changed at the desired time. The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ."
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The EC tells the INQ about the change of his master data."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The EC tells the INQ about the change of his master data. The INQ notifies the IP of the change."
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "The INQ notifies the IP of the change. The IP checks whether the master data can be changed at the desired time."
+      },
+      {
+        "from": "A3",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The IP checks whether the master data can be changed at the desired time."
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "master data can be changed",
+        "evidence": "The IP confirmes the changes of the INQ"
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "master data cannot be changed",
+        "evidence": "the IP rejectes the changes of the INQ"
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The IP confirmes the changes of the INQ"
+      },
+      {
+        "from": "A5",
+        "to": "G2",
+        "condition": null,
+        "evidence": "the IP rejectes the changes of the INQ"
+      },
+      {
+        "from": "G2",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The IP confirmes the changes of the INQ or the IP rejectes the changes of the INQ."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 5,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 9,
+    "num_end_events": 1,
+    "graph_density": 0.125,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.8,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

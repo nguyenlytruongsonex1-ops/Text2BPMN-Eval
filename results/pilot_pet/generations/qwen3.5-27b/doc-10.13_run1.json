@@ -1,0 +1,194 @@
+{
+  "process_id": "doc-10.13",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:20:28.531401+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796466011-po82EKO1TraPSLeDjkiG",
+  "latency_ms": 16656.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 823,
+    "completion_tokens": 945,
+    "total_tokens": 1768,
+    "cost": 0.00267098,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00267098,
+      "upstream_inference_prompt_cost": 0.00021398,
+      "upstream_inference_completions_cost": 0.002457
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.13\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"INQ\",\n      \"evidence\": \"The INQ transmits the transaction data request to the IP.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"IP\",\n      \"evidence\": \"The IP checks the request of the INQ.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Transmit transaction data request\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The INQ transmits the transaction data request to the IP.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Check request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The IP checks the request of the INQ.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Transmit data\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Transmission of data\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Reject request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"rejection\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"depending on the outcome of the examination\",\n      \"evidence\": \"depending on the outcome of the examination, i.e. Transmission of data or rejection\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection.\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The INQ transmits the transaction data request to the IP.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The INQ transmits the transaction data request to the IP. The IP checks the request of the INQ.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The IP checks the request of the INQ.\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"Transmission of data\",\n      \"evidence\": \"Transmission of data\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"rejection\",\n      \"evidence\": \"rejection\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection.\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection.\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection.\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.13",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "INQ",
+        "evidence": "The INQ transmits the transaction data request to the IP."
+      },
+      {
+        "id": "R2",
+        "name": "IP",
+        "evidence": "The IP checks the request of the INQ."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Transmit transaction data request",
+        "role_id": "R1",
+        "evidence": "The INQ transmits the transaction data request to the IP."
+      },
+      {
+        "id": "A2",
+        "name": "Check request",
+        "role_id": "R2",
+        "evidence": "The IP checks the request of the INQ."
+      },
+      {
+        "id": "A3",
+        "name": "Transmit data",
+        "role_id": "R2",
+        "evidence": "Transmission of data"
+      },
+      {
+        "id": "A4",
+        "name": "Reject request",
+        "role_id": "R2",
+        "evidence": "rejection"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "depending on the outcome of the examination",
+        "evidence": "depending on the outcome of the examination, i.e. Transmission of data or rejection"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The INQ transmits the transaction data request to the IP."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The INQ transmits the transaction data request to the IP. The IP checks the request of the INQ."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The IP checks the request of the INQ."
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "Transmission of data",
+        "evidence": "Transmission of data"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "rejection",
+        "evidence": "rejection"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection."
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection."
+      },
+      {
+        "from": "G2",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "The IP answers the question of the INQ depending on the outcome of the examination, i.e. Transmission of data or rejection."
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 4,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 8,
+    "num_end_events": 1,
+    "graph_density": 0.1429,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 2.5,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "process_id": "doc-8.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:18:42.543311+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469503-IrG7FZxJ7x7aPgdlNiSP",
+  "latency_ms": 19203.1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 873,
+    "completion_tokens": 1429,
+    "total_tokens": 2302,
+    "cost": 0.00394238,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00394238,
+      "upstream_inference_prompt_cost": 0.00022698,
+      "upstream_inference_completions_cost": 0.0037154
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-8.2\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"HR clerk\",\n      \"evidence\": \"I am the HR clerk.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Receive vacancy report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"When a vacancy is reported to me\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Create job description\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"I create a job description from the information\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Ask Department for clarification\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"then I must ask the Department again\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Submit job description for consideration\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"I am submitting the job description for consideration\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Wait for approval\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"waiting for the approval\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Correct job description\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Then I correct the description\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Post job\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"I post the job\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"confusion in the message\",\n      \"evidence\": \"Sometimes there is still confusion in the message\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"Sometimes there is still confusion in the message\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"department does not approve it\",\n      \"evidence\": \"But, it can also happen that the department does not approve it, but rejects it\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"If the description is finally approved\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G3\",\n      \"exit_condition\": \"description is finally approved\",\n      \"body\": [\n        \"A6\",\n        \"A4\",\n        \"A5\"\n      ],\n      \"evidence\": \"Then I correct the description and submit it again for consideration\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"When a vacancy is reported to me\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"I create a job description from the information\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"Sometimes there is still confusion in the message\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": \"confusion exists\",\n      \"evidence\": \"then I must ask the Department again\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"ask the Department again\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"G2\",\n      \"condition\": \"no confusion\",\n      \"evidence\": \"Sometimes there is still confusion in the message\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"I am submitting the job description for consideration\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"waiting for the approval\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"it can also happen that the department does not approve it\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A6\",\n      \"condition\": \"rejected\",\n      \"evidence\": \"rejects it, and requests a correction\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"submit it again for consideration\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"G4\",\n      \"condition\": \"approved\",\n      \"evidence\": \"If the description is finally approved\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"I post the job\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"I post the job\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-8.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "HR clerk",
+        "evidence": "I am the HR clerk."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Receive vacancy report",
+        "role_id": "R1",
+        "evidence": "When a vacancy is reported to me"
+      },
+      {
+        "id": "A2",
+        "name": "Create job description",
+        "role_id": "R1",
+        "evidence": "I create a job description from the information"
+      },
+      {
+        "id": "A3",
+        "name": "Ask Department for clarification",
+        "role_id": "R1",
+        "evidence": "then I must ask the Department again"
+      },
+      {
+        "id": "A4",
+        "name": "Submit job description for consideration",
+        "role_id": "R1",
+        "evidence": "I am submitting the job description for consideration"
+      },
+      {
+        "id": "A5",
+        "name": "Wait for approval",
+        "role_id": "R1",
+        "evidence": "waiting for the approval"
+      },
+      {
+        "id": "A6",
+        "name": "Correct job description",
+        "role_id": "R1",
+        "evidence": "Then I correct the description"
+      },
+      {
+        "id": "A7",
+        "name": "Post job",
+        "role_id": "R1",
+        "evidence": "I post the job"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "confusion in the message",
+        "evidence": "Sometimes there is still confusion in the message"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "Sometimes there is still confusion in the message"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "department does not approve it",
+        "evidence": "But, it can also happen that the department does not approve it, but rejects it"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the description is finally approved"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G3",
+        "exit_condition": "description is finally approved",
+        "body": [
+          "A6",
+          "A4",
+          "A5"
+        ],
+        "evidence": "Then I correct the description and submit it again for consideration"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "When a vacancy is reported to me"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "I create a job description from the information"
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "Sometimes there is still confusion in the message"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "confusion exists",
+        "evidence": "then I must ask the Department again"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "ask the Department again"
+      },
+      {
+        "from": "G1",
+        "to": "G2",
+        "condition": "no confusion",
+        "evidence": "Sometimes there is still confusion in the message"
+      },
+      {
+        "from": "G2",
+        "to": "A4",
+        "condition": null,
+        "evidence": "I am submitting the job description for consideration"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "waiting for the approval"
+      },
+      {
+        "from": "A5",
+        "to": "G3",
+        "condition": null,
+        "evidence": "it can also happen that the department does not approve it"
+      },
+      {
+        "from": "G3",
+        "to": "A6",
+        "condition": "rejected",
+        "evidence": "rejects it, and requests a correction"
+      },
+      {
+        "from": "A6",
+        "to": "A4",
+        "condition": null,
+        "evidence": "submit it again for consideration"
+      },
+      {
+        "from": "G3",
+        "to": "G4",
+        "condition": "approved",
+        "evidence": "If the description is finally approved"
+      },
+      {
+        "from": "G4",
+        "to": "A7",
+        "condition": null,
+        "evidence": "I post the job"
+      },
+      {
+        "from": "A7",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "I post the job"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 1,
+    "num_activities": 7,
+    "num_gateways": 4,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 0,
+    "num_loops": 1,
+    "num_sequence_flows": 14,
+    "num_end_events": 1,
+    "graph_density": 0.0897,
+    "avg_gateway_degree": 2.75,
+    "avg_activity_label_words": 3.29,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

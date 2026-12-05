@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_021_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:16.460768+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10178.8,
+  "usage": {
+    "prompt_tokens": 3519,
+    "completion_tokens": 1303,
+    "total_tokens": 4822,
+    "cost": 0.0075255,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0075255,
+      "upstream_inference_prompt_cost": 0.00263925,
+      "upstream_inference_completions_cost": 0.00488625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 854,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_021_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "The process flow accurately captures all stages described in the source text. Minor granularity choice in A2 merges receiving the request and retrieving the file into a single task. Roles for 'The party' and 'MC internal staff' were left null rather than explicitly instantiated as roles, though no incorrect actor was assigned."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "The IR is very clean, well-structured, with concise and natural activity labels that follow standard verb-object conventions."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The text describes a strictly sequential business process, which is correctly and faithfully reflected by an end-to-end linear flow."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": false,
+        "score": null
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Investigating Document Types**\n\nI'm currently focusing on identifying and categorizing specific document types within the provided text. My current investigation centers on the \"warrant possession request\" and its associated workflow, particularly how it's handled by the Client Service Back Office within Small Claims Registry Operations.\n\n**Refining Process Flow**\n\nI'm now detailing the specific steps after the warrant possession request is initiated, focusing on the Back Office's role in retrieving files and managing physical documents as they await and receive police reports, then preparing them for internal transfer.\n\n**Analyzing Role Assignments**\n\nI'm scrutinizing the role assignments for specific activities, particularly noting when roles are left null despite textual specifications. My focus is on ensuring all actors and their defined roles are accurately captured to avoid losing crucial information, differentiating this from misassignments that alter business meaning.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_021_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"The process flow accurately captures all stages described in the source text. Minor granularity choice in A2 merges receiving the request and retrieving the file into a single task. Roles for 'The party' and 'MC internal staff' were left null rather than explicitly instantiated as roles, though no incorrect actor was assigned.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"The IR is very clean, well-structured, with concise and natural activity labels that follow standard verb-object conventions.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The text describes a strictly sequential business process, which is correctly and faithfully reflected by an end-to-end linear flow.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 8,
+      "num_gateways": 0,
+      "num_xor_gateways": 0,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 9,
+      "num_end_events": 1,
+      "graph_density": 0.1,
+      "avg_gateway_degree": 0.0,
+      "avg_activity_label_words": 4.62,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "blind_sample_id": "BLIND_028_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:48.202379+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 10515.8,
+  "usage": {
+    "prompt_tokens": 9395,
+    "completion_tokens": 1410,
+    "total_tokens": 10805,
+    "cost": 0.01233375,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01233375,
+      "upstream_inference_prompt_cost": 0.00704625,
+      "upstream_inference_completions_cost": 0.0052875
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 636,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_028_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 3,
+      "s3_conditions": 2,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "The IR defines activities A21 ('Inform second intaker') and A22 ('Add copy to patient file') in the activity list but completely omits them from the sequence flow network, leaving them isolated and unexecutable. Furthermore, the XOR gateway G1 creates a false dichotomy where handing the assignment list to the secretariat (A16) only happens if the file is 'not required', whereas in the text the assignment list is always handed to the secretariat and requesting a file occurs subsequently for relevant cases."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity and gateway labels are clear and concise. However, having completely orphan/isolated activities (A21, A22) in the IR heavily impairs clarity and execution integrity."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Activities A21 and A22 are entirely unreachable and cannot reach the end event. Additionally, the branching at G1 incorrectly skips assignment list delivery (A16) if medical files are required, leading to broken process behavior."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "A21",
+        "text_evidence": "the secretarial office will inform the second intaker and add the copy to the patient file",
+        "explanation": "Activities A21 and A22 are defined in the activities array but have no incoming or outgoing sequence flows in the graph, making them isolated and effectively missing from the process execution."
+      },
+      {
+        "code": "CE3",
+        "ir_location": "G1",
+        "text_evidence": "The assignments are recorded on an assignment list which is handed to the secretarial office. For each new assignment, it is also determined whether the medical file of the patient is required. This information is added to the assignment list.",
+        "explanation": "G1 splits into either handing over the assignment list (A16) if not required, or requesting the medical file copy (A19) if required. In the text, handing over the assignment list is universal and contains the medical file requirement determination; it is not mutually exclusive with requesting the file."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Isolating Unconnected Activities**\n\nI've successfully identified two activities, A21 and A22, that are completely isolated within the sequence flows. This isolation means they aren't connected to any incoming or outgoing processes, leading to disconnected execution behavior.\n\n**Refining Sequence Logic**\n\nI'm noticing some discrepancies in the sequence logic. Specifically, it appears the file copy receipt (A20) directly proceeds to G2, skipping crucial steps like informing the second intake and adding the copy to the patient file. Additionally, the branching at G1 and the subsequent handling of A16 and A19, related to file requirements, need clarification based on the provided text.\n\n**Correcting Flow Discrepancies**\n\nI've identified issues with the actor assigned to A20 and found that A21 and A22 are isolated nodes, indicating significant flow errors. The current modeling also bypasses or vaguely handles dependencies related to the second intake's meeting scheduling.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_028_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 3,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"The IR defines activities A21 ('Inform second intaker') and A22 ('Add copy to patient file') in the activity list but completely omits them from the sequence flow network, leaving them isolated and unexecutable. Furthermore, the XOR gateway G1 creates a false dichotomy where handing the assignment list to the secretariat (A16) only happens if the file is 'not required', whereas in the text the assignment list is always handed to the secretariat and requesting a file occurs subsequently for relevant cases.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity and gateway labels are clear and concise. However, having completely orphan/isolated activities (A21, A22) in the IR heavily impairs clarity and execution integrity.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Activities A21 and A22 are entirely unreachable and cannot reach the end event. Additionally, the branching at G1 incorrectly skips assignment list delivery (A16) if medical files are required, leading to broken process behavior.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"A21\",\n      \"text_evidence\": \"the secretarial office will inform the second intaker and add the copy to the patient file\",\n      \"explanation\": \"Activities A21 and A22 are defined in the activities array but have no incoming or outgoing sequence flows in the graph, making them isolated and effectively missing from the process execution.\"\n    },\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G1\",\n      \"text_evidence\": \"The assignments are recorded on an assignment list which is handed to the secretarial office. For each new assignment, it is also determined whether the medical file of the patient is required. This information is added to the assignment list.\",\n      \"explanation\": \"G1 splits into either handing over the assignment list (A16) if not required, or requesting the medical file copy (A19) if required. In the text, handing over the assignment list is universal and contains the medical file requirement determination; it is not mutually exclusive with requesting the file.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "A21",
+        "A22"
+      ],
+      "unreachable_from_start": [
+        "A21",
+        "A22"
+      ],
+      "cannot_reach_end": [
+        "A21",
+        "A22"
+      ],
+      "gateway_degree_warnings": [],
+      "errors": [
+        "Isolated nodes: ['A21', 'A22']",
+        "Unreachable from START: ['A21', 'A22']",
+        "Cannot reach any end_event: ['A21', 'A22']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 7,
+      "num_activities": 32,
+      "num_gateways": 4,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 2,
+      "num_loops": 0,
+      "num_sequence_flows": 37,
+      "num_end_events": 1,
+      "graph_density": 0.0263,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 3.78,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

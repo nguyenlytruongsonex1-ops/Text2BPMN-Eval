@@ -1,0 +1,542 @@
+{
+  "BLIND_001_A_run1": {
+    "process_id": "doc-1.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_001_B_run1": {
+    "process_id": "doc-1.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_002_A_run1": {
+    "process_id": "doc-1.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_002_B_run1": {
+    "process_id": "doc-1.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_003_A_run1": {
+    "process_id": "doc-1.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_003_B_run1": {
+    "process_id": "doc-1.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_004_A_run1": {
+    "process_id": "doc-1.4",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_004_B_run1": {
+    "process_id": "doc-1.4",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_005_A_run1": {
+    "process_id": "doc-10.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_005_B_run1": {
+    "process_id": "doc-10.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_006_A_run1": {
+    "process_id": "doc-10.10",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_006_B_run1": {
+    "process_id": "doc-10.10",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_007_A_run1": {
+    "process_id": "doc-10.11",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_007_B_run1": {
+    "process_id": "doc-10.11",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_008_A_run1": {
+    "process_id": "doc-10.12",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_008_B_run1": {
+    "process_id": "doc-10.12",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_009_A_run1": {
+    "process_id": "doc-10.13",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_009_B_run1": {
+    "process_id": "doc-10.13",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_010_A_run1": {
+    "process_id": "doc-10.14",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_010_B_run1": {
+    "process_id": "doc-10.14",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_011_A_run1": {
+    "process_id": "doc-10.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_011_B_run1": {
+    "process_id": "doc-10.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_012_A_run1": {
+    "process_id": "doc-10.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_012_B_run1": {
+    "process_id": "doc-10.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_013_A_run1": {
+    "process_id": "doc-10.4",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_013_B_run1": {
+    "process_id": "doc-10.4",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_014_A_run1": {
+    "process_id": "doc-10.5",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_014_B_run1": {
+    "process_id": "doc-10.5",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_015_A_run1": {
+    "process_id": "doc-10.6",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_015_B_run1": {
+    "process_id": "doc-10.6",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_016_A_run1": {
+    "process_id": "doc-10.7",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_016_B_run1": {
+    "process_id": "doc-10.7",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_017_A_run1": {
+    "process_id": "doc-10.8",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_017_B_run1": {
+    "process_id": "doc-10.8",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_018_A_run1": {
+    "process_id": "doc-10.9",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_018_B_run1": {
+    "process_id": "doc-10.9",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_019_A_run1": {
+    "process_id": "doc-2.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_019_B_run1": {
+    "process_id": "doc-2.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_020_A_run1": {
+    "process_id": "doc-2.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_020_B_run1": {
+    "process_id": "doc-2.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_021_A_run1": {
+    "process_id": "doc-3.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_021_B_run1": {
+    "process_id": "doc-3.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_022_A_run1": {
+    "process_id": "doc-3.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_022_B_run1": {
+    "process_id": "doc-3.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_023_A_run1": {
+    "process_id": "doc-3.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_023_B_run1": {
+    "process_id": "doc-3.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_024_A_run1": {
+    "process_id": "doc-3.5",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_024_B_run1": {
+    "process_id": "doc-3.5",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_025_A_run1": {
+    "process_id": "doc-3.6",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_025_B_run1": {
+    "process_id": "doc-3.6",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_026_A_run1": {
+    "process_id": "doc-3.7",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_026_B_run1": {
+    "process_id": "doc-3.7",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_027_A_run1": {
+    "process_id": "doc-3.8",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_027_B_run1": {
+    "process_id": "doc-3.8",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_028_A_run1": {
+    "process_id": "doc-4.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_028_B_run1": {
+    "process_id": "doc-4.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_029_A_run1": {
+    "process_id": "doc-5.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_029_B_run1": {
+    "process_id": "doc-5.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_030_A_run1": {
+    "process_id": "doc-5.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_030_B_run1": {
+    "process_id": "doc-5.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_031_A_run1": {
+    "process_id": "doc-5.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_031_B_run1": {
+    "process_id": "doc-5.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_032_A_run1": {
+    "process_id": "doc-5.4",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_032_B_run1": {
+    "process_id": "doc-5.4",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_033_A_run1": {
+    "process_id": "doc-6.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_033_B_run1": {
+    "process_id": "doc-6.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_034_A_run1": {
+    "process_id": "doc-6.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_034_B_run1": {
+    "process_id": "doc-6.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_035_A_run1": {
+    "process_id": "doc-6.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_035_B_run1": {
+    "process_id": "doc-6.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_036_A_run1": {
+    "process_id": "doc-6.4",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_036_B_run1": {
+    "process_id": "doc-6.4",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_037_A_run1": {
+    "process_id": "doc-7.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_037_B_run1": {
+    "process_id": "doc-7.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_038_A_run1": {
+    "process_id": "doc-8.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_038_B_run1": {
+    "process_id": "doc-8.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_039_A_run1": {
+    "process_id": "doc-8.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_039_B_run1": {
+    "process_id": "doc-8.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_040_A_run1": {
+    "process_id": "doc-8.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_040_B_run1": {
+    "process_id": "doc-8.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_041_A_run1": {
+    "process_id": "doc-9.1",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_041_B_run1": {
+    "process_id": "doc-9.1",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_042_A_run1": {
+    "process_id": "doc-9.2",
+    "model_alias": "qwen3.5-9b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_042_B_run1": {
+    "process_id": "doc-9.2",
+    "model_alias": "qwen3.5-27b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_043_A_run1": {
+    "process_id": "doc-9.3",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_043_B_run1": {
+    "process_id": "doc-9.3",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_044_A_run1": {
+    "process_id": "doc-9.4",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_044_B_run1": {
+    "process_id": "doc-9.4",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  },
+  "BLIND_045_A_run1": {
+    "process_id": "doc-9.5",
+    "model_alias": "qwen3.5-27b",
+    "slot": "A",
+    "run_index": "1"
+  },
+  "BLIND_045_B_run1": {
+    "process_id": "doc-9.5",
+    "model_alias": "qwen3.5-9b",
+    "slot": "B",
+    "run_index": "1"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "process_id": "doc-5.3",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:18:15.267139+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469451-zJ8NZODHsJLV4nE20uOf",
+  "latency_ms": 43838.4,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 1330,
+    "total_tokens": 2317,
+    "cost": 0.002267265,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002267265,
+      "upstream_inference_prompt_cost": 0.000192465,
+      "upstream_inference_completions_cost": 0.0020748
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-5.3\",\n  \"roles\": [\n    {\"id\": \"R1\", \"name\": \"Employee\", \"evidence\": \"any employee of the organization submits an office supply request\"},\n    {\"id\": \"R2\", \"name\": \"Supervisor\", \"evidence\": \"request is received by the immediate supervisor\"},\n    {\"id\": \"R3\", \"name\": \"Purchase Department\", \"evidence\": \"go to the purchase department\"}\n  ],\n  \"activities\": [\n    {\"id\": \"A1\", \"name\": \"Submit Office Supply Request\", \"role_id\": \"R1\", \"evidence\": \"submits an office supply request\"},\n    {\"id\": \"A2\", \"name\": \"Review and Decide on Request\", \"role_id\": \"R2\", \"evidence\": \"supervisor must approve or ask for a change, or reject the request\"},\n    {\"id\": \"A3\", \"name\": \"Review Change Comments\", \"role_id\": \"R1\", \"evidence\": \"returned to the petitioner / employee who can review the comments\"},\n    {\"id\": \"A4\", \"name\": \"Make Quotations and Select Vendor\", \"role_id\": \"R3\", \"evidence\": \"purchase department that will be in charge of making quotations... and select a vendor\"},\n    {\"id\": \"A5\", \"name\": \"Select Different Vendor\", \"role_id\": \"R3\", \"evidence\": \"choose a different vendor\"},\n    {\"id\": \"A6\", \"name\": \"Generate Purchase Order and Wait for Delivery\", \"role_id\": null, \"evidence\": \"system will generate and send a purchase order and wait for the product to be delivered\"},\n    {\"id\": \"A7\", \"name\": \"Send Notification to User\", \"role_id\": null, \"evidence\": \"system will send a notification to let the user know what the result was\"}\n  ],\n  \"gateways\": [\n    {\"id\": \"G1\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"approve, change, or reject\", \"evidence\": \"approve or ask for a change, or reject the request\"},\n    {\"id\": \"G2\", \"type\": \"XOR\", \"role\": \"join\", \"condition\": null, \"evidence\": \"If the request is rejected... If the request is asked to make a change... If the request is approved\"},\n    {\"id\": \"G3\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"vendor valid or not\", \"evidence\": \"If the vendor is not valid in the system\"},\n    {\"id\": \"G4\", \"type\": \"XOR\", \"role\": \"join\", \"condition\": null, \"evidence\": \"After a vendor is selected and confirmed\"},\n    {\"id\": \"G5\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": \"rejection path vs approval/change path\", \"evidence\": \"In any case the system will send a notification... In any of the cases, approval, rejection or change required\"}\n  ],\n  \"loops\": [\n    {\"id\": \"L1\", \"entry\": \"A2\", \"exit_condition\": \"Request Approved or Rejected\", \"body\": [\"A3\"], \"evidence\": \"ask for a change then it is returned to the petitioner / employee who can review the comments\"},\n    {\"id\": \"L2\", \"entry\": \"A4\", \"exit_condition\": \"Vendor Valid\", \"body\": [\"A5\"], \"evidence\": \"If the vendor is not valid in the system the purchase department will have to choose a different vendor\"}\n  ],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"starts when any employee... submits an office supply request\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"Once the requirement is registered, the request is received by the immediate supervisor\"},\n    {\"from\": \"A2\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"supervisor must approve or ask for a change, or reject the request\"},\n    {\"from\": \"G1\", \"to\": \"END_1\", \"condition\": \"rejected\", \"evidence\": \"If the request is rejected the process will end\"},\n    {\"from\": \"G1\", \"to\": \"A3\", \"condition\": \"change requested\", \"evidence\": \"If the request is asked to make a change then it is returned to the petitioner\"},\n    {\"from\": \"A3\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"review the comments for the change request\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"approved\", \"evidence\": \"If the request is approved it will go to the purchase department\"},\n    {\"from\": \"A4\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"select a vendor\"},\n    {\"from\": \"G3\", \"to\": \"A5\", \"condition\": \"vendor not valid\", \"evidence\": \"If the vendor is not valid in the system\"},\n    {\"from\": \"A5\", \"to\": \"A4\", \"condition\": null, \"evidence\": \"choose a different vendor\"},\n    {\"from\": \"G3\", \"to\": \"A6\", \"condition\": \"vendor valid\", \"evidence\": \"After a vendor is selected and confirmed\"},\n    {\"from\": \"A6\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"wait for the product to be delivered and the invoice received\"},\n    {\"from\": \"A7\", \"to\": \"END_2\", \"condition\": null, \"evidence\": \"system will send a notification to let the user know what the result was\"}\n  ],\n  \"end_events\": [\"END_1\", \"END_2\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-5.3",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Employee",
+        "evidence": "any employee of the organization submits an office supply request"
+      },
+      {
+        "id": "R2",
+        "name": "Supervisor",
+        "evidence": "request is received by the immediate supervisor"
+      },
+      {
+        "id": "R3",
+        "name": "Purchase Department",
+        "evidence": "go to the purchase department"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Submit Office Supply Request",
+        "role_id": "R1",
+        "evidence": "submits an office supply request"
+      },
+      {
+        "id": "A2",
+        "name": "Review and Decide on Request",
+        "role_id": "R2",
+        "evidence": "supervisor must approve or ask for a change, or reject the request"
+      },
+      {
+        "id": "A3",
+        "name": "Review Change Comments",
+        "role_id": "R1",
+        "evidence": "returned to the petitioner / employee who can review the comments"
+      },
+      {
+        "id": "A4",
+        "name": "Make Quotations and Select Vendor",
+        "role_id": "R3",
+        "evidence": "purchase department that will be in charge of making quotations... and select a vendor"
+      },
+      {
+        "id": "A5",
+        "name": "Select Different Vendor",
+        "role_id": "R3",
+        "evidence": "choose a different vendor"
+      },
+      {
+        "id": "A6",
+        "name": "Generate Purchase Order and Wait for Delivery",
+        "role_id": null,
+        "evidence": "system will generate and send a purchase order and wait for the product to be delivered"
+      },
+      {
+        "id": "A7",
+        "name": "Send Notification to User",
+        "role_id": null,
+        "evidence": "system will send a notification to let the user know what the result was"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "approve, change, or reject",
+        "evidence": "approve or ask for a change, or reject the request"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "If the request is rejected... If the request is asked to make a change... If the request is approved"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "vendor valid or not",
+        "evidence": "If the vendor is not valid in the system"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "After a vendor is selected and confirmed"
+      },
+      {
+        "id": "G5",
+        "type": "XOR",
+        "role": "split",
+        "condition": "rejection path vs approval/change path",
+        "evidence": "In any case the system will send a notification... In any of the cases, approval, rejection or change required"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "A2",
+        "exit_condition": "Request Approved or Rejected",
+        "body": [
+          "A3"
+        ],
+        "evidence": "ask for a change then it is returned to the petitioner / employee who can review the comments"
+      },
+      {
+        "id": "L2",
+        "entry": "A4",
+        "exit_condition": "Vendor Valid",
+        "body": [
+          "A5"
+        ],
+        "evidence": "If the vendor is not valid in the system the purchase department will have to choose a different vendor"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "starts when any employee... submits an office supply request"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Once the requirement is registered, the request is received by the immediate supervisor"
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "supervisor must approve or ask for a change, or reject the request"
+      },
+      {
+        "from": "G1",
+        "to": "END_1",
+        "condition": "rejected",
+        "evidence": "If the request is rejected the process will end"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": "change requested",
+        "evidence": "If the request is asked to make a change then it is returned to the petitioner"
+      },
+      {
+        "from": "A3",
+        "to": "A2",
+        "condition": null,
+        "evidence": "review the comments for the change request"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "approved",
+        "evidence": "If the request is approved it will go to the purchase department"
+      },
+      {
+        "from": "A4",
+        "to": "G3",
+        "condition": null,
+        "evidence": "select a vendor"
+      },
+      {
+        "from": "G3",
+        "to": "A5",
+        "condition": "vendor not valid",
+        "evidence": "If the vendor is not valid in the system"
+      },
+      {
+        "from": "A5",
+        "to": "A4",
+        "condition": null,
+        "evidence": "choose a different vendor"
+      },
+      {
+        "from": "G3",
+        "to": "A6",
+        "condition": "vendor valid",
+        "evidence": "After a vendor is selected and confirmed"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "wait for the product to be delivered and the invoice received"
+      },
+      {
+        "from": "A7",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "system will send a notification to let the user know what the result was"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "G2",
+      "G4",
+      "G5"
+    ],
+    "unreachable_from_start": [
+      "G2",
+      "G4",
+      "G5"
+    ],
+    "cannot_reach_end": [
+      "G2",
+      "G4",
+      "G5"
+    ],
+    "gateway_degree_warnings": [
+      "Join gateway G2 has in_degree=0 (<2)",
+      "Join gateway G4 has in_degree=0 (<2)",
+      "Split gateway G5 has out_degree=0 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['G2', 'G4', 'G5']",
+      "Unreachable from START: ['G2', 'G4', 'G5']",
+      "Cannot reach any end_event: ['G2', 'G4', 'G5']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 7,
+    "num_gateways": 5,
+    "num_xor_gateways": 5,
+    "num_and_gateways": 0,
+    "num_loops": 2,
+    "num_sequence_flows": 13,
+    "num_end_events": 2,
+    "graph_density": 0.0619,
+    "avg_gateway_degree": 1.4,
+    "avg_activity_label_words": 4.43,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

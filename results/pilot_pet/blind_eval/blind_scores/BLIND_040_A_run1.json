@@ -1,0 +1,161 @@
+{
+  "blind_sample_id": "BLIND_040_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:36.601716+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11580.8,
+  "usage": {
+    "prompt_tokens": 3683,
+    "completion_tokens": 1441,
+    "total_tokens": 5124,
+    "cost": 0.008166,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008166,
+      "upstream_inference_prompt_cost": 0.00276225,
+      "upstream_inference_completions_cost": 0.00540375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 660,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_040_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 2,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "The model misses the final step of advertizing the job. Furthermore, the conditional event 'Sometimes it also happens that the colleague from the HR department still has questions... before he can describe the job' is misidentified as an AND parallel construct placed after/in parallel with receiving the job description, rather than an optional branch occurring before job description receipt."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 2,
+      "rationale": "The graph contains an isolated gateway (G2) with no connections, invalid gateway degrees (G3 split has out-degree 1, G4 join has in-degree 1), and implicit multiple outgoing flows from activity A3, severely impeding diagram readability."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "The control flow behavior is severely flawed: G2 is completely disconnected; A4 loops directly back to split gateway G1 without re-receiving the revised job description; and an AND fork (G3) loops back into A3 while A3 simultaneously proceeds to G1, creating deadlocks or token multiplication."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 3
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "before it is advertized",
+        "explanation": "The candidate process omits the activity of advertizing the job posting following approval."
+      },
+      {
+        "code": "CE4",
+        "ir_location": "G3",
+        "text_evidence": "Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job.",
+        "explanation": "The model uses an AND parallel gateway (G3/G4) for an event explicitly introduced as optional/conditional ('Sometimes it also happens')."
+      },
+      {
+        "code": "CE6",
+        "ir_location": "sequence_flows[5]",
+        "text_evidence": "Under certain circumstances, I must ask for corrections again, otherwise I approve the job description.",
+        "explanation": "The loop from requesting corrections (A4) points directly back into the split gateway G1 rather than joining before receiving/reviewing the updated description (A3)."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Structural Anomalies**\n\nI'm currently identifying several structural discrepancies within the candidate IR. Most notably, gateway G2 appears isolated, lacking any input or output connections. Additionally, I'm scrutinizing element A3, which exhibits dual outgoing sequence flows, prompting a re-evaluation of its potential implicit splitting behavior.\n\n**Resolving Sequence Flow Ambiguities**\n\nI'm now focused on clarifying some tricky sequence flow scenarios. I've noted that element A3 has dual outgoing flows to gateways G1 and G3, which, without an explicit gateway, could imply an implicit fork. I'm also investigating a potential loop between gateways G3 and G4, which are both marked as AND gateways but seem to form a cycle back to A3. Additionally, the reference to \"advertized\" is unclear, and I'm examining a direct two-node cycle between G1 and A4.\n\n**Clarifying Conditional Logic**\n\nI'm digging into how \"sometimes\" is represented, as it's currently modeled as an AND split instead of the intended conditional or optional branch. This is impacting the behavioral fidelity, particularly with the broken execution logic stemming from disconnected gateways and incorrect loop semantics.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_040_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"The model misses the final step of advertizing the job. Furthermore, the conditional event 'Sometimes it also happens that the colleague from the HR department still has questions... before he can describe the job' is misidentified as an AND parallel construct placed after/in parallel with receiving the job description, rather than an optional branch occurring before job description receipt.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 2,\n    \"rationale\": \"The graph contains an isolated gateway (G2) with no connections, invalid gateway degrees (G3 split has out-degree 1, G4 join has in-degree 1), and implicit multiple outgoing flows from activity A3, severely impeding diagram readability.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"The control flow behavior is severely flawed: G2 is completely disconnected; A4 loops directly back to split gateway G1 without re-receiving the revised job description; and an AND fork (G3) loops back into A3 while A3 simultaneously proceeds to G1, creating deadlocks or token multiplication.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"before it is advertized\",\n      \"explanation\": \"The candidate process omits the activity of advertizing the job posting following approval.\"\n    },\n    {\n      \"code\": \"CE4\",\n      \"ir_location\": \"G3\",\n      \"text_evidence\": \"Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job.\",\n      \"explanation\": \"The model uses an AND parallel gateway (G3/G4) for an event explicitly introduced as optional/conditional ('Sometimes it also happens').\"\n    },\n    {\n      \"code\": \"CE6\",\n      \"ir_location\": \"sequence_flows[5]\",\n      \"text_evidence\": \"Under certain circumstances, I must ask for corrections again, otherwise I approve the job description.\",\n      \"explanation\": \"The loop from requesting corrections (A4) points directly back into the split gateway G1 rather than joining before receiving/reviewing the updated description (A3).\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [
+        "G2"
+      ],
+      "unreachable_from_start": [
+        "G2"
+      ],
+      "cannot_reach_end": [
+        "G2"
+      ],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=0 (<2)",
+        "Split gateway G3 has out_degree=1 (<2)",
+        "Join gateway G4 has in_degree=1 (<2)"
+      ],
+      "errors": [
+        "Isolated nodes: ['G2']",
+        "Unreachable from START: ['G2']",
+        "Cannot reach any end_event: ['G2']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 6,
+      "num_gateways": 4,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 12,
+      "num_end_events": 1,
+      "graph_density": 0.0909,
+      "avg_gateway_degree": 2.0,
+      "avg_activity_label_words": 2.83,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

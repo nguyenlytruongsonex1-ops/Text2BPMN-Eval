@@ -1,0 +1,272 @@
+{
+  "process_id": "doc-10.8",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:56.977655+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469380-Bb421ayg80AtDKJgd3ta",
+  "latency_ms": 36905.6,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 867,
+    "completion_tokens": 1222,
+    "total_tokens": 2089,
+    "cost": 0.002075385,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002075385,
+      "upstream_inference_prompt_cost": 0.000169065,
+      "upstream_inference_completions_cost": 0.00190632
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.8\",\n  \"roles\": [\n    {\"id\": \"R1\", \"name\": \"MSPO\", \"evidence\": \"The MSPO deregisters at the GO\"},\n    {\"id\": \"R2\", \"name\": \"GO\", \"evidence\": \"The GO verifies the deregistration\"}\n  ],\n  \"activities\": [\n    {\"id\": \"A1\", \"name\": \"Deregister at GO\", \"role_id\": \"R1\", \"evidence\": \"The MSPO deregisters at the GO\"},\n    {\"id\": \"A2\", \"name\": \"Verify deregistration\", \"role_id\": \"R2\", \"evidence\": \"The GO verifies the deregistration\"},\n    {\"id\": \"A3\", \"name\": \"Reject deregistration\", \"role_id\": \"R2\", \"evidence\": \"The GO rejects the deregistration of the MSPO\"},\n    {\"id\": \"A4\", \"name\": \"Preliminarily confirm deregistration\", \"role_id\": \"R2\", \"evidence\": \"the GO preliminarily confirms the deregistration of the MSPO\"},\n    {\"id\": \"A5\", \"name\": \"Assign self as MSP\", \"role_id\": \"R2\", \"evidence\": \"The GO assigns himself as MSP\"},\n    {\"id\": \"A6\", \"name\": \"Inform MSPO about assignment change\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO\"},\n    {\"id\": \"A7\", \"name\": \"Inform MPO about assignment\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the MPO about the assignment of the GO\"},\n    {\"id\": \"A8\", \"name\": \"Inform SP about assignment\", \"role_id\": \"R2\", \"evidence\": \"The GO informs the SP about the assignment of the GO\"}\n  ],\n  \"gateways\": [\n    {\"id\": \"G1\", \"type\": \"XOR\", \"role\": \"split\", \"condition\": null, \"evidence\": \"The GO rejects the deregistration of the MSPO or the GO preliminarily confirms the deregistration of the MSPO\"},\n    {\"id\": \"G2\", \"type\": \"AND\", \"role\": \"split\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"},\n    {\"id\": \"G3\", \"type\": \"AND\", \"role\": \"join\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"}\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"The MSPO deregisters at the GO\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"The GO verifies the deregistration\"},\n    {\"from\": \"A2\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"The GO rejects the deregistration of the MSPO or the GO preliminarily confirms the deregistration of the MSPO\"},\n    {\"from\": \"G1\", \"to\": \"END_1\", \"condition\": \"rejects\", \"evidence\": \"The GO rejects the deregistration of the MSPO\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"preliminarily confirms\", \"evidence\": \"the GO preliminarily confirms the deregistration of the MSPO\"},\n    {\"from\": \"A4\", \"to\": \"A5\", \"condition\": null, \"evidence\": \"The GO assigns himself as MSP\"},\n    {\"from\": \"A5\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"},\n    {\"from\": \"G2\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO\"},\n    {\"from\": \"G2\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"The GO informs the MPO about the assignment of the GO\"},\n    {\"from\": \"G2\", \"to\": \"A8\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of the GO\"},\n    {\"from\": \"A6\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO\"},\n    {\"from\": \"A7\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO informs the MPO about the assignment of the GO\"},\n    {\"from\": \"A8\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"The GO informs the SP about the assignment of the GO\"},\n    {\"from\": \"G3\", \"to\": \"END_2\", \"condition\": null, \"evidence\": \"The GO informs the MSPO... The GO informs the MPO... The GO informs the SP...\"}\n  ],\n  \"end_events\": [\"END_1\", \"END_2\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.8",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MSPO",
+        "evidence": "The MSPO deregisters at the GO"
+      },
+      {
+        "id": "R2",
+        "name": "GO",
+        "evidence": "The GO verifies the deregistration"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Deregister at GO",
+        "role_id": "R1",
+        "evidence": "The MSPO deregisters at the GO"
+      },
+      {
+        "id": "A2",
+        "name": "Verify deregistration",
+        "role_id": "R2",
+        "evidence": "The GO verifies the deregistration"
+      },
+      {
+        "id": "A3",
+        "name": "Reject deregistration",
+        "role_id": "R2",
+        "evidence": "The GO rejects the deregistration of the MSPO"
+      },
+      {
+        "id": "A4",
+        "name": "Preliminarily confirm deregistration",
+        "role_id": "R2",
+        "evidence": "the GO preliminarily confirms the deregistration of the MSPO"
+      },
+      {
+        "id": "A5",
+        "name": "Assign self as MSP",
+        "role_id": "R2",
+        "evidence": "The GO assigns himself as MSP"
+      },
+      {
+        "id": "A6",
+        "name": "Inform MSPO about assignment change",
+        "role_id": "R2",
+        "evidence": "The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO"
+      },
+      {
+        "id": "A7",
+        "name": "Inform MPO about assignment",
+        "role_id": "R2",
+        "evidence": "The GO informs the MPO about the assignment of the GO"
+      },
+      {
+        "id": "A8",
+        "name": "Inform SP about assignment",
+        "role_id": "R2",
+        "evidence": "The GO informs the SP about the assignment of the GO"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MSPO or the GO preliminarily confirms the deregistration of the MSPO"
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      },
+      {
+        "id": "G3",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MSPO deregisters at the GO"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The GO verifies the deregistration"
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The GO rejects the deregistration of the MSPO or the GO preliminarily confirms the deregistration of the MSPO"
+      },
+      {
+        "from": "G1",
+        "to": "END_1",
+        "condition": "rejects",
+        "evidence": "The GO rejects the deregistration of the MSPO"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "preliminarily confirms",
+        "evidence": "the GO preliminarily confirms the deregistration of the MSPO"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "The GO assigns himself as MSP"
+      },
+      {
+        "from": "A5",
+        "to": "G2",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO"
+      },
+      {
+        "from": "G2",
+        "to": "A7",
+        "condition": null,
+        "evidence": "The GO informs the MPO about the assignment of the GO"
+      },
+      {
+        "from": "G2",
+        "to": "A8",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the GO"
+      },
+      {
+        "from": "A6",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO informs the MSPO about the end of the assignment and the beginning of the assignment of the GO"
+      },
+      {
+        "from": "A7",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO informs the MPO about the assignment of the GO"
+      },
+      {
+        "from": "A8",
+        "to": "G3",
+        "condition": null,
+        "evidence": "The GO informs the SP about the assignment of the GO"
+      },
+      {
+        "from": "G3",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "The GO informs the MSPO... The GO informs the MPO... The GO informs the SP..."
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "A3"
+    ],
+    "unreachable_from_start": [
+      "A3"
+    ],
+    "cannot_reach_end": [
+      "A3"
+    ],
+    "gateway_degree_warnings": [],
+    "errors": [
+      "Isolated nodes: ['A3']",
+      "Unreachable from START: ['A3']",
+      "Cannot reach any end_event: ['A3']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 8,
+    "num_gateways": 3,
+    "num_xor_gateways": 1,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 14,
+    "num_end_events": 2,
+    "graph_density": 0.0769,
+    "avg_gateway_degree": 3.67,
+    "avg_activity_label_words": 3.38,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

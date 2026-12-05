@@ -1,0 +1,556 @@
+{
+  "process_id": "doc-2.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:50.418078+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469345-9xCsbPWiztmXtnAzuwqY",
+  "latency_ms": 4774.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1504,
+    "completion_tokens": 3554,
+    "total_tokens": 5058,
+    "cost": 0.00055842,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00055842,
+      "upstream_inference_prompt_cost": 0.000124832,
+      "upstream_inference_completions_cost": 0.000433588
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-2.2\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Customer\",\n      \"evidence\": \"the customer transmits his data to the customer service department\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Customer Service\",\n      \"evidence\": \"received by customer service and based on this data a customer data object is entered into the CRM system\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Grid Operator\",\n      \"evidence\": \"checked by the grid operator for supplier concurrence, and the grid operator transmits a response comment\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Receive Switch-over Request\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The process is initiated by a switch-over request.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Enter Customer Data Object\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"a customer data object is entered into the CRM system\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Compare with Internal Database\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"compared with the internal customer data base and checked for completeness and plausibility\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Correct Errors\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"these should be corrected on the basis of a simple error list\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Create New Customer Object\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"a new customer object is being created which will remain the data object of interest\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Prepare Contract Documents\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"prepare the contract documents for the power supplier switch\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Automated Check in CIS\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"an automated check of the contract documents is carried out within the CIS\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Analyze and Resolve Issues\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the causing issues are being analyzed and resolved\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Regenerate Contract Documents\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Subsequently the contract documents are generated once again\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Send Confirmation Document\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"a confirmation document is sent out to the customer stating that the switch-over to the new supplier can be executed\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Request Grid Operator Supply Check\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"A request to the grid operator is automatically sent out by the CIS\"\n    },\n    {\n      \"id\": \"A12\",\n      \"name\": \"Check Supplier Concurrence\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"checked by the grid operator for supplier concurrence\"\n    },\n    {\n      \"id\": \"A13\",\n      \"name\": \"Inform Suppliers and Demand Resolution\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"inform all involved suppliers and demand the resolution of the conflict\"\n    },\n    {\n      \"id\": \"A14\",\n      \"name\": \"Terminate Old Sales Agreement\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"carries out the termination of the sales agreement between the customer and the old supplier\"\n    },\n    {\n      \"id\": \"A15\",\n      \"name\": \"Create CIS Contract\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"customer service creates a CIS contract\"\n    },\n    {\n      \"id\": \"A16\",\n      \"name\": \"Customer Checks Contract Details\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the customer then has the chance to check the contract details\"\n    },\n    {\n      \"id\": \"A17\",\n      \"name\": \"Withdraw from Switch Contract\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"decide to either withdraw from the switch contract\"\n    },\n    {\n      \"id\": \"A18\",\n      \"name\": \"Confirm Switch Contract\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"or confirm it\"\n    },\n    {\n      \"id\": \"A19\",\n      \"name\": \"Transmit Power Meter Data\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"the grid operator transmits the power meter data to the customer service and the old supplier\"\n    },\n    {\n      \"id\": \"A20\",\n      \"name\": \"Compute Final Billing\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"computes the final billing based on the meter data\"\n    },\n    {\n      \"id\": \"A21\",\n      \"name\": \"Send Final Billing to Old Supplier\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"sends it to the old supplier\"\n    },\n    {\n      \"id\": \"A22\",\n      \"name\": \"Old Supplier Sends Final Billing\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Likewise the old supplier creates and sends the final billing to the customer\"\n    },\n    {\n      \"id\": \"A23\",\n      \"name\": \"Import Meter Data\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"customer service imports the meter data to systems that require the information\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Customer exists in database vs Does not exist\",\n      \"evidence\": \"In case the customer does not exist in the customer data base, a new customer object is being created\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"This object consists of data elements such as the customer's name and address and the assigned power gauge\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"CIS Check Positive vs Negative\",\n      \"evidence\": \"In case of a negative response... In case of a positive response\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"At the same time, the grid operator computes the final billing... Likewise the old supplier creates...\"\n    },\n    {\n      \"id\": \"G5\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"For the customer as well as the grid operator the process ends then\"\n    },\n    {\n      \"id\": \"G6\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Supplier Concurrence vs No Objections\",\n      \"evidence\": \"In the case of supplier concurrence... If there are not any objections by the grid operator\"\n    },\n    {\n      \"id\": \"G7\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"Withdrawal vs Confirmation\",\n      \"evidence\": \"either withdraw from the switch contract or confirm it\"\n    },\n    {\n      \"id\": \"G8\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"Depending on the customer's acceptance / rejection the process flow at customer service either ends... or continues\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"G3\",\n      \"exit_condition\": \"Positive response from CIS\",\n      \"body\": [\"A8\", \"A9\"],\n      \"evidence\": \"In case of a negative response... the causing issues are being analyzed and resolved. Subsequently the contract documents are generated once again\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\"from\": \"START\", \"to\": \"A1\", \"condition\": null, \"evidence\": \"The process is initiated by a switch-over request\"},\n    {\"from\": \"A1\", \"to\": \"A2\", \"condition\": null, \"evidence\": \"transmits his data to the customer service department\"},\n    {\"from\": \"A2\", \"to\": \"A3\", \"condition\": null, \"evidence\": \"based on this data a customer data object is entered\"},\n    {\"from\": \"A3\", \"to\": \"G1\", \"condition\": null, \"evidence\": \"compared with the internal customer data base\"},\n    {\"from\": \"G1\", \"to\": \"A4\", \"condition\": \"Errors found\", \"evidence\": \"In case of any errors these should be corrected\"},\n    {\"from\": \"A4\", \"to\": \"A3\", \"condition\": null, \"evidence\": \"corrected on the basis of a simple error list\"},\n    {\"from\": \"G1\", \"to\": \"A5\", \"condition\": \"Customer does not exist\", \"evidence\": \"In case the customer does not exist in the customer data base\"},\n    {\"from\": \"A5\", \"to\": \"G2\", \"condition\": null, \"evidence\": \"new customer object is being created\"},\n    {\"from\": \"G2\", \"to\": \"A6\", \"condition\": null, \"evidence\": \"generated customer object is then used... to prepare the contract documents\"},\n    {\"from\": \"A6\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"automated check of the contract documents is carried out within the CIS\"},\n    {\"from\": \"A7\", \"to\": \"G3\", \"condition\": null, \"evidence\": \"confirm their successful generation\"},\n    {\"from\": \"G3\", \"to\": \"A8\", \"condition\": \"Negative response\", \"evidence\": \"In case of a negative response... the causing issues are being analyzed\"},\n    {\"from\": \"A8\", \"to\": \"A9\", \"condition\": null, \"evidence\": \"contract documents are generated once again\"},\n    {\"from\": \"A9\", \"to\": \"A7\", \"condition\": null, \"evidence\": \"regenerated documents re-enter check loop (implied by 'once again' context before next step)\"},\n    {\"from\": \"G3\", \"to\": \"A10\", \"condition\": \"Positive response\", \"evidence\": \"In case of a positive response a confirmation document is sent out\"},\n    {\"from\": \"A10\", \"to\": \"A11\", \"condition\": null, \"evidence\": \"A request to the grid operator is automatically sent out\"},\n    {\"from\": \"A11\", \"to\": \"A12\", \"condition\": null, \"evidence\": \"request... is checked by the grid operator\"},\n    {\"from\": \"A12\", \"to\": \"G6\", \"condition\": null, \"evidence\": \"checked by the grid operator for supplier concurrence\"},\n    {\"from\": \"G6\", \"to\": \"A13\", \"condition\": \"Supplier Concurrence\", \"evidence\": \"In the case of supplier concurrence the grid operator would inform all involved suppliers\"},\n    {\"from\": \"A13\", \"to\": \"A14\", \"condition\": null, \"evidence\": \"demand the resolution of the conflict... carries out the termination\"},\n    {\"from\": \"A14\", \"to\": \"A15\", \"condition\": null, \"evidence\": \"termination... (i.e. the customer service... does not have to interact)... creates a CIS contract\"},\n    {\"from\": \"G6\", \"to\": \"A15\", \"condition\": \"No Objections\", \"evidence\": \"If there are not any objections by the grid operator service creates a CIS contract\"},\n    {\"from\": \"A15\", \"to\": \"A16\", \"condition\": null, \"evidence\": \"customer then has the chance to check the contract details\"},\n    {\"from\": \"A16\", \"to\": \"G7\", \"condition\": null, \"evidence\": \"may decide to either withdraw... or confirm it\"},\n    {\"from\": \"G7\", \"to\": \"A17\", \"condition\": \"Withdrawal\", \"evidence\": \"decide to either withdraw from the switch contract\"},\n    {\"from\": \"A17\", \"to\": \"END_1\", \"condition\": null, \"evidence\": \"process flow at customer service either ends (in case of withdrawal)\"},\n    {\"from\": \"G7\", \"to\": \"A18\", \"condition\": \"Confirmation\", \"evidence\": \"or confirm it\"},\n    {\"from\": \"A18\", \"to\": \"END_2\", \"condition\": null, \"evidence\": \"process flow... continues (in case of a confirmation)... regarded as accepted\"},\n    {\"from\": \"A18\", \"to\": \"A19\", \"condition\": null, \"evidence\": \"On the switch-date... the grid operator transmits the power meter data\"},\n    {\"from\": \"A19\", \"to\": \"G4\", \"condition\": null, \"evidence\": \"grid operator transmits... and the old supplier via messages\"},\n    {\"from\": \"G4\", \"to\": \"A20\", \"condition\": null, \"evidence\": \"grid operator computes the final billing\"},\n    {\"from\": \"G4\", \"to\": \"A22\", \"condition\": null, \"evidence\": \"old supplier creates and sends the final billing\"},\n    {\"from\": \"A20\", \"to\": \"A21\", \"condition\": null, \"evidence\": \"sends it to the old supplier\"},\n    {\"from\": \"A21\", \"to\": \"G5\", \"condition\": null, \"evidence\": \"billing... sent to the old supplier\"},\n    {\"from\": \"A22\", \"to\": \"G5\", \"condition\": null, \"evidence\": \"final billing to the customer\"},\n    {\"from\": \"G5\", \"to\": \"END_3\", \"condition\": null, \"evidence\": \"For the customer as well as the grid operator the process ends then\"},\n    {\"from\": \"A19\", \"to\": \"A23\", \"condition\": null, \"evidence\": \"After receiving the meter data customer service imports the meter data\"}\n  ],\n  \"end_events\": [\"END_1\", \"END_2\", \"END_3\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-2.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Customer",
+        "evidence": "the customer transmits his data to the customer service department"
+      },
+      {
+        "id": "R2",
+        "name": "Customer Service",
+        "evidence": "received by customer service and based on this data a customer data object is entered into the CRM system"
+      },
+      {
+        "id": "R3",
+        "name": "Grid Operator",
+        "evidence": "checked by the grid operator for supplier concurrence, and the grid operator transmits a response comment"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Receive Switch-over Request",
+        "role_id": "R1",
+        "evidence": "The process is initiated by a switch-over request."
+      },
+      {
+        "id": "A2",
+        "name": "Enter Customer Data Object",
+        "role_id": "R2",
+        "evidence": "a customer data object is entered into the CRM system"
+      },
+      {
+        "id": "A3",
+        "name": "Compare with Internal Database",
+        "role_id": "R2",
+        "evidence": "compared with the internal customer data base and checked for completeness and plausibility"
+      },
+      {
+        "id": "A4",
+        "name": "Correct Errors",
+        "role_id": "R2",
+        "evidence": "these should be corrected on the basis of a simple error list"
+      },
+      {
+        "id": "A5",
+        "name": "Create New Customer Object",
+        "role_id": "R2",
+        "evidence": "a new customer object is being created which will remain the data object of interest"
+      },
+      {
+        "id": "A6",
+        "name": "Prepare Contract Documents",
+        "role_id": "R2",
+        "evidence": "prepare the contract documents for the power supplier switch"
+      },
+      {
+        "id": "A7",
+        "name": "Automated Check in CIS",
+        "role_id": "R2",
+        "evidence": "an automated check of the contract documents is carried out within the CIS"
+      },
+      {
+        "id": "A8",
+        "name": "Analyze and Resolve Issues",
+        "role_id": "R2",
+        "evidence": "the causing issues are being analyzed and resolved"
+      },
+      {
+        "id": "A9",
+        "name": "Regenerate Contract Documents",
+        "role_id": "R2",
+        "evidence": "Subsequently the contract documents are generated once again"
+      },
+      {
+        "id": "A10",
+        "name": "Send Confirmation Document",
+        "role_id": "R2",
+        "evidence": "a confirmation document is sent out to the customer stating that the switch-over to the new supplier can be executed"
+      },
+      {
+        "id": "A11",
+        "name": "Request Grid Operator Supply Check",
+        "role_id": "R2",
+        "evidence": "A request to the grid operator is automatically sent out by the CIS"
+      },
+      {
+        "id": "A12",
+        "name": "Check Supplier Concurrence",
+        "role_id": "R3",
+        "evidence": "checked by the grid operator for supplier concurrence"
+      },
+      {
+        "id": "A13",
+        "name": "Inform Suppliers and Demand Resolution",
+        "role_id": "R3",
+        "evidence": "inform all involved suppliers and demand the resolution of the conflict"
+      },
+      {
+        "id": "A14",
+        "name": "Terminate Old Sales Agreement",
+        "role_id": "R3",
+        "evidence": "carries out the termination of the sales agreement between the customer and the old supplier"
+      },
+      {
+        "id": "A15",
+        "name": "Create CIS Contract",
+        "role_id": "R2",
+        "evidence": "customer service creates a CIS contract"
+      },
+      {
+        "id": "A16",
+        "name": "Customer Checks Contract Details",
+        "role_id": "R1",
+        "evidence": "the customer then has the chance to check the contract details"
+      },
+      {
+        "id": "A17",
+        "name": "Withdraw from Switch Contract",
+        "role_id": "R1",
+        "evidence": "decide to either withdraw from the switch contract"
+      },
+      {
+        "id": "A18",
+        "name": "Confirm Switch Contract",
+        "role_id": "R1",
+        "evidence": "or confirm it"
+      },
+      {
+        "id": "A19",
+        "name": "Transmit Power Meter Data",
+        "role_id": "R3",
+        "evidence": "the grid operator transmits the power meter data to the customer service and the old supplier"
+      },
+      {
+        "id": "A20",
+        "name": "Compute Final Billing",
+        "role_id": "R3",
+        "evidence": "computes the final billing based on the meter data"
+      },
+      {
+        "id": "A21",
+        "name": "Send Final Billing to Old Supplier",
+        "role_id": "R3",
+        "evidence": "sends it to the old supplier"
+      },
+      {
+        "id": "A22",
+        "name": "Old Supplier Sends Final Billing",
+        "role_id": "R3",
+        "evidence": "Likewise the old supplier creates and sends the final billing to the customer"
+      },
+      {
+        "id": "A23",
+        "name": "Import Meter Data",
+        "role_id": "R2",
+        "evidence": "customer service imports the meter data to systems that require the information"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Customer exists in database vs Does not exist",
+        "evidence": "In case the customer does not exist in the customer data base, a new customer object is being created"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "This object consists of data elements such as the customer's name and address and the assigned power gauge"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "CIS Check Positive vs Negative",
+        "evidence": "In case of a negative response... In case of a positive response"
+      },
+      {
+        "id": "G4",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "At the same time, the grid operator computes the final billing... Likewise the old supplier creates..."
+      },
+      {
+        "id": "G5",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "For the customer as well as the grid operator the process ends then"
+      },
+      {
+        "id": "G6",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Supplier Concurrence vs No Objections",
+        "evidence": "In the case of supplier concurrence... If there are not any objections by the grid operator"
+      },
+      {
+        "id": "G7",
+        "type": "XOR",
+        "role": "split",
+        "condition": "Withdrawal vs Confirmation",
+        "evidence": "either withdraw from the switch contract or confirm it"
+      },
+      {
+        "id": "G8",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "Depending on the customer's acceptance / rejection the process flow at customer service either ends... or continues"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "G3",
+        "exit_condition": "Positive response from CIS",
+        "body": [
+          "A8",
+          "A9"
+        ],
+        "evidence": "In case of a negative response... the causing issues are being analyzed and resolved. Subsequently the contract documents are generated once again"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The process is initiated by a switch-over request"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "transmits his data to the customer service department"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "based on this data a customer data object is entered"
+      },
+      {
+        "from": "A3",
+        "to": "G1",
+        "condition": null,
+        "evidence": "compared with the internal customer data base"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "Errors found",
+        "evidence": "In case of any errors these should be corrected"
+      },
+      {
+        "from": "A4",
+        "to": "A3",
+        "condition": null,
+        "evidence": "corrected on the basis of a simple error list"
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "Customer does not exist",
+        "evidence": "In case the customer does not exist in the customer data base"
+      },
+      {
+        "from": "A5",
+        "to": "G2",
+        "condition": null,
+        "evidence": "new customer object is being created"
+      },
+      {
+        "from": "G2",
+        "to": "A6",
+        "condition": null,
+        "evidence": "generated customer object is then used... to prepare the contract documents"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "automated check of the contract documents is carried out within the CIS"
+      },
+      {
+        "from": "A7",
+        "to": "G3",
+        "condition": null,
+        "evidence": "confirm their successful generation"
+      },
+      {
+        "from": "G3",
+        "to": "A8",
+        "condition": "Negative response",
+        "evidence": "In case of a negative response... the causing issues are being analyzed"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "contract documents are generated once again"
+      },
+      {
+        "from": "A9",
+        "to": "A7",
+        "condition": null,
+        "evidence": "regenerated documents re-enter check loop (implied by 'once again' context before next step)"
+      },
+      {
+        "from": "G3",
+        "to": "A10",
+        "condition": "Positive response",
+        "evidence": "In case of a positive response a confirmation document is sent out"
+      },
+      {
+        "from": "A10",
+        "to": "A11",
+        "condition": null,
+        "evidence": "A request to the grid operator is automatically sent out"
+      },
+      {
+        "from": "A11",
+        "to": "A12",
+        "condition": null,
+        "evidence": "request... is checked by the grid operator"
+      },
+      {
+        "from": "A12",
+        "to": "G6",
+        "condition": null,
+        "evidence": "checked by the grid operator for supplier concurrence"
+      },
+      {
+        "from": "G6",
+        "to": "A13",
+        "condition": "Supplier Concurrence",
+        "evidence": "In the case of supplier concurrence the grid operator would inform all involved suppliers"
+      },
+      {
+        "from": "A13",
+        "to": "A14",
+        "condition": null,
+        "evidence": "demand the resolution of the conflict... carries out the termination"
+      },
+      {
+        "from": "A14",
+        "to": "A15",
+        "condition": null,
+        "evidence": "termination... (i.e. the customer service... does not have to interact)... creates a CIS contract"
+      },
+      {
+        "from": "G6",
+        "to": "A15",
+        "condition": "No Objections",
+        "evidence": "If there are not any objections by the grid operator service creates a CIS contract"
+      },
+      {
+        "from": "A15",
+        "to": "A16",
+        "condition": null,
+        "evidence": "customer then has the chance to check the contract details"
+      },
+      {
+        "from": "A16",
+        "to": "G7",
+        "condition": null,
+        "evidence": "may decide to either withdraw... or confirm it"
+      },
+      {
+        "from": "G7",
+        "to": "A17",
+        "condition": "Withdrawal",
+        "evidence": "decide to either withdraw from the switch contract"
+      },
+      {
+        "from": "A17",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "process flow at customer service either ends (in case of withdrawal)"
+      },
+      {
+        "from": "G7",
+        "to": "A18",
+        "condition": "Confirmation",
+        "evidence": "or confirm it"
+      },
+      {
+        "from": "A18",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "process flow... continues (in case of a confirmation)... regarded as accepted"
+      },
+      {
+        "from": "A18",
+        "to": "A19",
+        "condition": null,
+        "evidence": "On the switch-date... the grid operator transmits the power meter data"
+      },
+      {
+        "from": "A19",
+        "to": "G4",
+        "condition": null,
+        "evidence": "grid operator transmits... and the old supplier via messages"
+      },
+      {
+        "from": "G4",
+        "to": "A20",
+        "condition": null,
+        "evidence": "grid operator computes the final billing"
+      },
+      {
+        "from": "G4",
+        "to": "A22",
+        "condition": null,
+        "evidence": "old supplier creates and sends the final billing"
+      },
+      {
+        "from": "A20",
+        "to": "A21",
+        "condition": null,
+        "evidence": "sends it to the old supplier"
+      },
+      {
+        "from": "A21",
+        "to": "G5",
+        "condition": null,
+        "evidence": "billing... sent to the old supplier"
+      },
+      {
+        "from": "A22",
+        "to": "G5",
+        "condition": null,
+        "evidence": "final billing to the customer"
+      },
+      {
+        "from": "G5",
+        "to": "END_3",
+        "condition": null,
+        "evidence": "For the customer as well as the grid operator the process ends then"
+      },
+      {
+        "from": "A19",
+        "to": "A23",
+        "condition": null,
+        "evidence": "After receiving the meter data customer service imports the meter data"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2",
+      "END_3"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [
+      "G8"
+    ],
+    "unreachable_from_start": [
+      "G8"
+    ],
+    "cannot_reach_end": [
+      "A23",
+      "G8"
+    ],
+    "gateway_degree_warnings": [
+      "Join gateway G2 has in_degree=1 (<2)",
+      "Join gateway G8 has in_degree=0 (<2)"
+    ],
+    "errors": [
+      "Isolated nodes: ['G8']",
+      "Unreachable from START: ['G8']",
+      "Cannot reach any end_event: ['A23', 'G8']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 23,
+    "num_gateways": 8,
+    "num_xor_gateways": 6,
+    "num_and_gateways": 2,
+    "num_loops": 1,
+    "num_sequence_flows": 37,
+    "num_end_events": 3,
+    "graph_density": 0.0311,
+    "avg_gateway_degree": 2.5,
+    "avg_activity_label_words": 3.74,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

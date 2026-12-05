@@ -1,0 +1,295 @@
+{
+  "process_id": "doc-8.3",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:16:13.026979+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469359-6YTESCinMzQSyn8WirLV",
+  "latency_ms": 13140.3,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 871,
+    "completion_tokens": 1611,
+    "total_tokens": 2482,
+    "cost": 0.00048985,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 576,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00048985,
+      "upstream_inference_prompt_cost": 8.71e-05,
+      "upstream_inference_completions_cost": 0.00040275
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-8.3\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Head of the functional department\",\n      \"evidence\": \"I am the Head of the functional department.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Personnel Department\",\n      \"evidence\": \"report the vacancy to the Personnel Department\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"colleague from the HR department\",\n      \"evidence\": \"Sometimes it also happens that the colleague from the HR department still has questions\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"detect personnel requirements\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"When I have detected a number of personnel requirements\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"report vacancy\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"I report the vacancy to the Personnel Department\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"wait for job description\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Then I wait to get the job description for review\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"ask for corrections\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Under certain circumstances, I must ask for corrections again\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"approve job description\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"otherwise I approve the job description\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"clarify tasks and requirements\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Then I am available for clarifications\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"describe job\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"before he can describe the job\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"corrections needed\",\n      \"evidence\": \"Under certain circumstances, I must ask for corrections again\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"corrections resolved\",\n      \"evidence\": \"otherwise I approve the job description\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"HR has questions\",\n      \"evidence\": \"Sometimes it also happens that the colleague from the HR department still has questions\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": \"questions resolved\",\n      \"evidence\": \"before he can describe the job\"\n    }\n  ],\n  \"loops\": [\n    {\n      \"id\": \"L1\",\n      \"entry\": \"A3\",\n      \"exit_condition\": \"job description approved without further questions\",\n      \"body\": [\"A4\", \"G1\", \"A3\", \"G2\"],\n      \"evidence\": \"Under certain circumstances, I must ask for corrections again, otherwise I approve the job description\"\n    },\n    {\n      \"id\": \"L2\",\n      \"entry\": \"A3\",\n      \"exit_condition\": \"job description ready for advertisement\",\n      \"body\": [\"A6\", \"G3\", \"A7\", \"G4\"],\n      \"evidence\": \"Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job. Then I am available for clarifications, of course.\"\n    }\n  ],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"When I have detected a number of personnel requirements\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"I report the vacancy to the Personnel Department\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"Then I wait to get the job description for review\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G1\",\n      \"condition\": \"corrections needed\",\n      \"evidence\": \"Under certain circumstances, I must ask for corrections again\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G3\",\n      \"condition\": \"HR has questions\",\n      \"evidence\": \"Sometimes it also happens that the colleague from the HR department still has questions\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"I must ask for corrections again\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"Under certain circumstances, I must ask for corrections again\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"otherwise I approve the job description\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"Then I am available for clarifications\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"before he can describe the job\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"before he can describe the job\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"before he can describe the job\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"otherwise I approve the job description\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-8.3",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Head of the functional department",
+        "evidence": "I am the Head of the functional department."
+      },
+      {
+        "id": "R2",
+        "name": "Personnel Department",
+        "evidence": "report the vacancy to the Personnel Department"
+      },
+      {
+        "id": "R3",
+        "name": "colleague from the HR department",
+        "evidence": "Sometimes it also happens that the colleague from the HR department still has questions"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "detect personnel requirements",
+        "role_id": "R1",
+        "evidence": "When I have detected a number of personnel requirements"
+      },
+      {
+        "id": "A2",
+        "name": "report vacancy",
+        "role_id": "R1",
+        "evidence": "I report the vacancy to the Personnel Department"
+      },
+      {
+        "id": "A3",
+        "name": "wait for job description",
+        "role_id": "R1",
+        "evidence": "Then I wait to get the job description for review"
+      },
+      {
+        "id": "A4",
+        "name": "ask for corrections",
+        "role_id": "R1",
+        "evidence": "Under certain circumstances, I must ask for corrections again"
+      },
+      {
+        "id": "A5",
+        "name": "approve job description",
+        "role_id": "R1",
+        "evidence": "otherwise I approve the job description"
+      },
+      {
+        "id": "A6",
+        "name": "clarify tasks and requirements",
+        "role_id": "R1",
+        "evidence": "Then I am available for clarifications"
+      },
+      {
+        "id": "A7",
+        "name": "describe job",
+        "role_id": "R3",
+        "evidence": "before he can describe the job"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "corrections needed",
+        "evidence": "Under certain circumstances, I must ask for corrections again"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": "corrections resolved",
+        "evidence": "otherwise I approve the job description"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "HR has questions",
+        "evidence": "Sometimes it also happens that the colleague from the HR department still has questions"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": "questions resolved",
+        "evidence": "before he can describe the job"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "entry": "A3",
+        "exit_condition": "job description approved without further questions",
+        "body": [
+          "A4",
+          "G1",
+          "A3",
+          "G2"
+        ],
+        "evidence": "Under certain circumstances, I must ask for corrections again, otherwise I approve the job description"
+      },
+      {
+        "id": "L2",
+        "entry": "A3",
+        "exit_condition": "job description ready for advertisement",
+        "body": [
+          "A6",
+          "G3",
+          "A7",
+          "G4"
+        ],
+        "evidence": "Sometimes it also happens that the colleague from the HR department still has questions about the tasks and requirements before he can describe the job. Then I am available for clarifications, of course."
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "When I have detected a number of personnel requirements"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "I report the vacancy to the Personnel Department"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "Then I wait to get the job description for review"
+      },
+      {
+        "from": "A3",
+        "to": "G1",
+        "condition": "corrections needed",
+        "evidence": "Under certain circumstances, I must ask for corrections again"
+      },
+      {
+        "from": "A3",
+        "to": "G3",
+        "condition": "HR has questions",
+        "evidence": "Sometimes it also happens that the colleague from the HR department still has questions"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": null,
+        "evidence": "I must ask for corrections again"
+      },
+      {
+        "from": "A4",
+        "to": "A3",
+        "condition": null,
+        "evidence": "Under certain circumstances, I must ask for corrections again"
+      },
+      {
+        "from": "G2",
+        "to": "A5",
+        "condition": null,
+        "evidence": "otherwise I approve the job description"
+      },
+      {
+        "from": "G3",
+        "to": "A6",
+        "condition": null,
+        "evidence": "Then I am available for clarifications"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "before he can describe the job"
+      },
+      {
+        "from": "A7",
+        "to": "G4",
+        "condition": null,
+        "evidence": "before he can describe the job"
+      },
+      {
+        "from": "G4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "before he can describe the job"
+      },
+      {
+        "from": "A5",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "otherwise I approve the job description"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": false,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [
+      "G2"
+    ],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Split gateway G1 has out_degree=1 (<2)",
+      "Join gateway G2 has in_degree=0 (<2)",
+      "Split gateway G3 has out_degree=1 (<2)",
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": [
+      "Unreachable from START: ['G2']"
+    ]
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 7,
+    "num_gateways": 4,
+    "num_xor_gateways": 4,
+    "num_and_gateways": 0,
+    "num_loops": 2,
+    "num_sequence_flows": 13,
+    "num_end_events": 1,
+    "graph_density": 0.0833,
+    "avg_gateway_degree": 1.75,
+    "avg_activity_label_words": 3.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

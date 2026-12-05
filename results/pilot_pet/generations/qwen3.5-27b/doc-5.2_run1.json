@@ -1,0 +1,211 @@
+{
+  "process_id": "doc-5.2",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:17:42.814655+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469450-PnPZBVaQMHgXaCc6HIBv",
+  "latency_ms": 11896.5,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 865,
+    "completion_tokens": 1038,
+    "total_tokens": 1903,
+    "cost": 0.0029237,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0029237,
+      "upstream_inference_prompt_cost": 0.0002249,
+      "upstream_inference_completions_cost": 0.0026988
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-5.2\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Employee\",\n      \"evidence\": \"any employee of the organization submits a vacation request\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Immediate Supervisor\",\n      \"evidence\": \"request is received by the immediate supervisor of the employee\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Human Resources Representative\",\n      \"evidence\": \"notification is generated to the Human Resources Representative\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Submit vacation request\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"employee of the organization submits a vacation request\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Receive request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"request is received by the immediate supervisor\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Approve or reject request\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"supervisor must approve or reject the request\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Review rejection reasons\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"applicant / employee who can review the rejection reasons\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Generate notification\",\n      \"role_id\": null,\n      \"evidence\": \"a notification is generated to the Human Resources Representative\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Complete management procedures\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Human Resources Representative, who must complete the respective management procedures\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"If the request is rejected vs If the request is approved\",\n      \"evidence\": \"If the request is rejected... If the request is approved\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The process of Vacations Request starts when any employee of the organization submits a vacation request\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"Once the requirement is registered, the request is received by the immediate supervisor\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"The supervisor must approve or reject the request\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"The supervisor must approve or reject the request\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": \"If the request is rejected\",\n      \"evidence\": \"If the request is rejected, the application is returned to the applicant\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A5\",\n      \"condition\": \"If the request is approved\",\n      \"evidence\": \"If the request is approved a notification is generated\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"review the rejection reasons\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"notification is generated to the Human Resources Representative, who must complete\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"complete the respective management procedures\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-5.2",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Employee",
+        "evidence": "any employee of the organization submits a vacation request"
+      },
+      {
+        "id": "R2",
+        "name": "Immediate Supervisor",
+        "evidence": "request is received by the immediate supervisor of the employee"
+      },
+      {
+        "id": "R3",
+        "name": "Human Resources Representative",
+        "evidence": "notification is generated to the Human Resources Representative"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Submit vacation request",
+        "role_id": "R1",
+        "evidence": "employee of the organization submits a vacation request"
+      },
+      {
+        "id": "A2",
+        "name": "Receive request",
+        "role_id": "R2",
+        "evidence": "request is received by the immediate supervisor"
+      },
+      {
+        "id": "A3",
+        "name": "Approve or reject request",
+        "role_id": "R2",
+        "evidence": "supervisor must approve or reject the request"
+      },
+      {
+        "id": "A4",
+        "name": "Review rejection reasons",
+        "role_id": "R1",
+        "evidence": "applicant / employee who can review the rejection reasons"
+      },
+      {
+        "id": "A5",
+        "name": "Generate notification",
+        "role_id": null,
+        "evidence": "a notification is generated to the Human Resources Representative"
+      },
+      {
+        "id": "A6",
+        "name": "Complete management procedures",
+        "role_id": "R3",
+        "evidence": "Human Resources Representative, who must complete the respective management procedures"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "If the request is rejected vs If the request is approved",
+        "evidence": "If the request is rejected... If the request is approved"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The process of Vacations Request starts when any employee of the organization submits a vacation request"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Once the requirement is registered, the request is received by the immediate supervisor"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "The supervisor must approve or reject the request"
+      },
+      {
+        "from": "A3",
+        "to": "G1",
+        "condition": null,
+        "evidence": "The supervisor must approve or reject the request"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": "If the request is rejected",
+        "evidence": "If the request is rejected, the application is returned to the applicant"
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "If the request is approved",
+        "evidence": "If the request is approved a notification is generated"
+      },
+      {
+        "from": "A4",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "review the rejection reasons"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "notification is generated to the Human Resources Representative, who must complete"
+      },
+      {
+        "from": "A6",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "complete the respective management procedures"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 6,
+    "num_gateways": 1,
+    "num_xor_gateways": 1,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 9,
+    "num_end_events": 2,
+    "graph_density": 0.1,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 2.83,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

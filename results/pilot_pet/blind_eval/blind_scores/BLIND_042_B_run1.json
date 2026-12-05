@@ -1,0 +1,134 @@
+{
+  "blind_sample_id": "BLIND_042_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:22:48.199174+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11597.0,
+  "usage": {
+    "prompt_tokens": 4458,
+    "completion_tokens": 1380,
+    "total_tokens": 5838,
+    "cost": 0.0085185,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0085185,
+      "upstream_inference_prompt_cost": 0.0033435,
+      "upstream_inference_completions_cost": 0.005175
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 858,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_042_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "All required activities, conditions, and roles are captured faithfully according to the business process text. The hierarchical XOR branching cleanly separates the initial response outcomes from the document completeness check."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity and gateway labels are clear, concise, and standard. The control flow is well structured with corresponding split and join XOR gateways."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution paths match the text precisely across all mutually exclusive outcomes (decline, missing documents, complete documents, and two-week timeout)."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": [
+      {
+        "ir_location": "A7",
+        "text_evidence": "If all pre-requisite documents are not provided a message is generated to the customer requesting outstanding documents.",
+        "reason": "The text does not state whether generating the request message loops back to waiting for a reply or ends the documented interaction; terminating at G3/G4 is reasonable given the lack of explicit looping text."
+      }
+    ]
+  },
+  "judge_reasoning": "**Analyzing Draft IR Models**\n\nI'm currently scrutinizing the candidate IR models, specifically doc-9.2, which details a Customer Service Representative issuing a mortgage offer. My focus is on dissecting the initial sentence to understand the precise actions and entities involved.\n\n**Dissecting Decision Points**\n\nI'm focusing on the decision points within doc-9.2, particularly the handling of incomplete prerequisite documents. I'm questioning whether the process loops back to a \"wait for reply\" state after a request for outstanding documents, or if it proceeds directly towards termination.\n\n**Validating Process Flows**\n\nI've confirmed that the reference annotations for doc-9.2 do not indicate a loop back to a \"wait for reply\" state after requesting outstanding documents. Instead, the flow directly proceeds to archiving and cancellation if no response is received within two weeks. I've also cross-referenced activity roles and performer annotations.\n\n**Validating Model Structure**\n\nI'm examining the XOR gateway structures within the current model. The hierarchy, from initial customer interaction to document submission and timeout scenarios, appears logically sound and accurately reflects the text. I've also reviewed CE errors, finding no significant deviations in activity representation or order, and confirming that the model's branching logic and loop handling align with the source.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_042_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"All required activities, conditions, and roles are captured faithfully according to the business process text. The hierarchical XOR branching cleanly separates the initial response outcomes from the document completeness check.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity and gateway labels are clear, concise, and standard. The control flow is well structured with corresponding split and join XOR gateways.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution paths match the text precisely across all mutually exclusive outcomes (decline, missing documents, complete documents, and two-week timeout).\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"A7\",\n      \"text_evidence\": \"If all pre-requisite documents are not provided a message is generated to the customer requesting outstanding documents.\",\n      \"reason\": \"The text does not state whether generating the request message loops back to waiting for a reply or ends the documented interaction; terminating at G3/G4 is reasonable given the lack of explicit looping text.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 9,
+      "num_gateways": 4,
+      "num_xor_gateways": 4,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 17,
+      "num_end_events": 1,
+      "graph_density": 0.081,
+      "avg_gateway_degree": 3.5,
+      "avg_activity_label_words": 3.33,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

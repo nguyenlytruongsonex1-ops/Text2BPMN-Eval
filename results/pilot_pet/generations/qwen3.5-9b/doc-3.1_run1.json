@@ -1,0 +1,209 @@
+{
+  "process_id": "doc-3.1",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:47.685225+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469345-Ue6soQ4iHhawWMmMZrrS",
+  "latency_ms": 1946.7,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 891,
+    "completion_tokens": 1076,
+    "total_tokens": 1967,
+    "cost": 0.000205225,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000205225,
+      "upstream_inference_prompt_cost": 7.3953e-05,
+      "upstream_inference_completions_cost": 0.000131272
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-3.1\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Client Service Back Office\",\n      \"evidence\": \"The Client Service Back Office as part of the Small Claims Registry Operations receives the request\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Queensland Police\",\n      \"evidence\": \"The SCT Warrant Possession is forwarded to Queensland Police\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Send warrant possession request\",\n      \"role_id\": null,\n      \"evidence\": \"The party sends a warrant possession request asking a warrant to be released.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Receive request and retrieve SCT file\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"receives the request and retrieves the SCT file\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Forward SCT Warrant Possession\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the SCT Warrant Possession is forwarded to Queensland Police\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Store physical file awaiting report\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The SCT physical file is stored by the Back Office awaiting a report to be sent by the Police\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Retrieve respective SCT file\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"When the report is received, the respective SCT file is retrieved\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Attach new SCT document\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Back Office attaches the new SCT document\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Store expanded SCT physical file\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"and stores the expanded SCT physical file\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Receive physical SCT file internally\",\n      \"role_id\": null,\n      \"evidence\": \"some other MC internal staff receives the physical SCT file\"\n    }\n  ],\n  \"gateways\": [],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The party sends a warrant possession request asking a warrant to be released.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The Client Service Back Office as part of the Small Claims Registry Operations receives the request and retrieves the SCT file.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"Then, the SCT Warrant Possession is forwarded to Queensland Police.\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"The SCT physical file is stored by the Back Office awaiting a report to be sent by the Police.\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"When the report is received, the respective SCT file is retrieved.\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"Then, Back Office attaches the new SCT document,\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"and stores the expanded SCT physical file.\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"After that, some other MC internal staff receives the physical SCT file (out of scope).\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"(Process completion implied after final receipt)\"\n    }\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-3.1",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Client Service Back Office",
+        "evidence": "The Client Service Back Office as part of the Small Claims Registry Operations receives the request"
+      },
+      {
+        "id": "R2",
+        "name": "Queensland Police",
+        "evidence": "The SCT Warrant Possession is forwarded to Queensland Police"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Send warrant possession request",
+        "role_id": null,
+        "evidence": "The party sends a warrant possession request asking a warrant to be released."
+      },
+      {
+        "id": "A2",
+        "name": "Receive request and retrieve SCT file",
+        "role_id": "R1",
+        "evidence": "receives the request and retrieves the SCT file"
+      },
+      {
+        "id": "A3",
+        "name": "Forward SCT Warrant Possession",
+        "role_id": "R1",
+        "evidence": "the SCT Warrant Possession is forwarded to Queensland Police"
+      },
+      {
+        "id": "A4",
+        "name": "Store physical file awaiting report",
+        "role_id": "R1",
+        "evidence": "The SCT physical file is stored by the Back Office awaiting a report to be sent by the Police"
+      },
+      {
+        "id": "A5",
+        "name": "Retrieve respective SCT file",
+        "role_id": "R1",
+        "evidence": "When the report is received, the respective SCT file is retrieved"
+      },
+      {
+        "id": "A6",
+        "name": "Attach new SCT document",
+        "role_id": "R1",
+        "evidence": "Back Office attaches the new SCT document"
+      },
+      {
+        "id": "A7",
+        "name": "Store expanded SCT physical file",
+        "role_id": "R1",
+        "evidence": "and stores the expanded SCT physical file"
+      },
+      {
+        "id": "A8",
+        "name": "Receive physical SCT file internally",
+        "role_id": null,
+        "evidence": "some other MC internal staff receives the physical SCT file"
+      }
+    ],
+    "gateways": [],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The party sends a warrant possession request asking a warrant to be released."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The Client Service Back Office as part of the Small Claims Registry Operations receives the request and retrieves the SCT file."
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "Then, the SCT Warrant Possession is forwarded to Queensland Police."
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "The SCT physical file is stored by the Back Office awaiting a report to be sent by the Police."
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "When the report is received, the respective SCT file is retrieved."
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "Then, Back Office attaches the new SCT document,"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "and stores the expanded SCT physical file."
+      },
+      {
+        "from": "A7",
+        "to": "A8",
+        "condition": null,
+        "evidence": "After that, some other MC internal staff receives the physical SCT file (out of scope)."
+      },
+      {
+        "from": "A8",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "(Process completion implied after final receipt)"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 8,
+    "num_gateways": 0,
+    "num_xor_gateways": 0,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 9,
+    "num_end_events": 1,
+    "graph_density": 0.1,
+    "avg_gateway_degree": 0.0,
+    "avg_activity_label_words": 4.62,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

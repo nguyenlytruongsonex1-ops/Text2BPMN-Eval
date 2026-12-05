@@ -1,0 +1,247 @@
+{
+  "process_id": "doc-3.8",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:17:32.313257+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469438-QY8dWWd3Yhcwzu5Bv4aX",
+  "latency_ms": 13593.2,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 886,
+    "completion_tokens": 1315,
+    "total_tokens": 2201,
+    "cost": 0.00235173,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 704,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00235173,
+      "upstream_inference_prompt_cost": 5.048e-05,
+      "upstream_inference_completions_cost": 0.00230125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-3.8\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Customer\",\n      \"evidence\": \"customer submits a claim\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Notification department\",\n      \"evidence\": \"Notification department at the car insurer checks the documents\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Handling department\",\n      \"evidence\": \"Handling department picks up the claim\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Submit claim with documentation\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"customer submits a claim by sending in relevant documentation\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Check documents and register claim\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"Notification department at the car insurer checks the documents upon completeness and registers the claim\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Pick up claim and check insurance\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Handling department picks up the claim and checks the insurance\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Perform assessment\",\n      \"role_id\": null,\n      \"evidence\": \"an assessment is performed\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Phone garage to authorise repairs\",\n      \"role_id\": null,\n      \"evidence\": \"a garage is phoned to authorise the repairs\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Schedule payment\",\n      \"role_id\": null,\n      \"evidence\": \"the payment is scheduled\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Reject claim\",\n      \"role_id\": null,\n      \"evidence\": \"the claim is rejected\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Send letter to customer\",\n      \"role_id\": null,\n      \"evidence\": \"a letter is sent to the customer\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"If the assessment is positive\",\n      \"evidence\": \"If the assessment is positive... Otherwise, the claim is rejected\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"In any case (whether the outcome is positive or negative)\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The process starts when a customer submits a claim\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The process starts when a customer submits a claim... The Notification department... checks the documents\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"registers the claim. Then, the Handling department picks up the claim\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"checks the insurance. Then, an assessment is performed\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"an assessment is performed. If the assessment is positive\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A5\",\n      \"condition\": \"assessment is positive\",\n      \"evidence\": \"If the assessment is positive, a garage is phoned\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A7\",\n      \"condition\": \"assessment is not positive\",\n      \"evidence\": \"Otherwise, the claim is rejected\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"authorise the repairs and the payment is scheduled (in this order)\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"payment is scheduled... In any case\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"claim is rejected... In any case\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"In any case... a letter is sent to the customer\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"the process is considered to be complete\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-3.8",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Customer",
+        "evidence": "customer submits a claim"
+      },
+      {
+        "id": "R2",
+        "name": "Notification department",
+        "evidence": "Notification department at the car insurer checks the documents"
+      },
+      {
+        "id": "R3",
+        "name": "Handling department",
+        "evidence": "Handling department picks up the claim"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Submit claim with documentation",
+        "role_id": "R1",
+        "evidence": "customer submits a claim by sending in relevant documentation"
+      },
+      {
+        "id": "A2",
+        "name": "Check documents and register claim",
+        "role_id": "R2",
+        "evidence": "Notification department at the car insurer checks the documents upon completeness and registers the claim"
+      },
+      {
+        "id": "A3",
+        "name": "Pick up claim and check insurance",
+        "role_id": "R3",
+        "evidence": "Handling department picks up the claim and checks the insurance"
+      },
+      {
+        "id": "A4",
+        "name": "Perform assessment",
+        "role_id": null,
+        "evidence": "an assessment is performed"
+      },
+      {
+        "id": "A5",
+        "name": "Phone garage to authorise repairs",
+        "role_id": null,
+        "evidence": "a garage is phoned to authorise the repairs"
+      },
+      {
+        "id": "A6",
+        "name": "Schedule payment",
+        "role_id": null,
+        "evidence": "the payment is scheduled"
+      },
+      {
+        "id": "A7",
+        "name": "Reject claim",
+        "role_id": null,
+        "evidence": "the claim is rejected"
+      },
+      {
+        "id": "A8",
+        "name": "Send letter to customer",
+        "role_id": null,
+        "evidence": "a letter is sent to the customer"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": "If the assessment is positive",
+        "evidence": "If the assessment is positive... Otherwise, the claim is rejected"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "In any case (whether the outcome is positive or negative)"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The process starts when a customer submits a claim"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The process starts when a customer submits a claim... The Notification department... checks the documents"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "registers the claim. Then, the Handling department picks up the claim"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "checks the insurance. Then, an assessment is performed"
+      },
+      {
+        "from": "A4",
+        "to": "G1",
+        "condition": null,
+        "evidence": "an assessment is performed. If the assessment is positive"
+      },
+      {
+        "from": "G1",
+        "to": "A5",
+        "condition": "assessment is positive",
+        "evidence": "If the assessment is positive, a garage is phoned"
+      },
+      {
+        "from": "G1",
+        "to": "A7",
+        "condition": "assessment is not positive",
+        "evidence": "Otherwise, the claim is rejected"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "authorise the repairs and the payment is scheduled (in this order)"
+      },
+      {
+        "from": "A6",
+        "to": "G2",
+        "condition": null,
+        "evidence": "payment is scheduled... In any case"
+      },
+      {
+        "from": "A7",
+        "to": "G2",
+        "condition": null,
+        "evidence": "claim is rejected... In any case"
+      },
+      {
+        "from": "G2",
+        "to": "A8",
+        "condition": null,
+        "evidence": "In any case... a letter is sent to the customer"
+      },
+      {
+        "from": "A8",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "the process is considered to be complete"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 8,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 12,
+    "num_end_events": 1,
+    "graph_density": 0.0909,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 3.75,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

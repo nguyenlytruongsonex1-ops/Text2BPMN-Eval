@@ -1,0 +1,136 @@
+{
+  "blind_sample_id": "BLIND_023_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-05T11:21:28.355766+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11894.6,
+  "usage": {
+    "prompt_tokens": 3297,
+    "completion_tokens": 1451,
+    "total_tokens": 4748,
+    "cost": 0.007914,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.007914,
+      "upstream_inference_prompt_cost": 0.00247275,
+      "upstream_inference_completions_cost": 0.00544125
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 905,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_023_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "Core activities, roles, conditions, and sequence are accurately captured. Registration is treated as a process trigger rather than an explicit activity, and 'sent back' is abstracted into the repeat loop edge, which preserves the business semantics."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity labels and roles are clear, concise, and easy to read. However, gateway G2 is modeled as a join gateway with an in-degree of 1, making it a redundant single-in/single-out node."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The control flow faithfully reflects the process: claims are examined, a recommendation is written, checked, and either looped back to writing upon 'Not OK' or allowed to proceed upon 'OK'."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": [
+      {
+        "ir_location": "START -> A1",
+        "text_evidence": "After a claim is registered, it is examined by a claims officer.",
+        "reason": "Text leaves it ambiguous whether claim registration is an in-scope activity performed by the process or an external prerequisite/trigger event."
+      }
+    ]
+  },
+  "judge_reasoning": "**Clarifying Claim Registration**\n\nI'm currently analyzing how the JSON IR models claim registration. It appears to be implicitly handled, starting with the \"examine claim\" activity rather than being explicitly modeled as a distinct step. This suggests a potential gap in representing the initial registration process itself.\n\n**Investigating Process Flow**\n\nI'm reviewing the claim handling process. It seems the registration itself isn't explicitly modeled; it's implied before the \"examine claim\" activity. I'm also noticing an odd gateway placement, a join gateway with only one incoming path, which seems redundant.\n\n**Refining Registration Modeling**\n\nI'm considering if the absence of an explicit \"register claim\" activity is a Critical Exception. While the process flows logically, it might be a minor omission. I'm also noting a redundant gateway G2, which has only one incoming path, affecting the model's pragmatics.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_023_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"Core activities, roles, conditions, and sequence are accurately captured. Registration is treated as a process trigger rather than an explicit activity, and 'sent back' is abstracted into the repeat loop edge, which preserves the business semantics.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity labels and roles are clear, concise, and easy to read. However, gateway G2 is modeled as a join gateway with an in-degree of 1, making it a redundant single-in/single-out node.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The control flow faithfully reflects the process: claims are examined, a recommendation is written, checked, and either looped back to writing upon 'Not OK' or allowed to proceed upon 'OK'.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"START -> A1\",\n      \"text_evidence\": \"After a claim is registered, it is examined by a claims officer.\",\n      \"reason\": \"Text leaves it ambiguous whether claim registration is an in-scope activity performed by the process or an external prerequisite/trigger event.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)"
+      ],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 4,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 1,
+      "num_sequence_flows": 8,
+      "num_end_events": 1,
+      "graph_density": 0.1429,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 2.75,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

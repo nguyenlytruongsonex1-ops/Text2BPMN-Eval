@@ -1,0 +1,308 @@
+{
+  "process_id": "doc-1.4",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T10:20:06.721234+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796465983-QViC7zL5S6ZdcNMm1tiO",
+  "latency_ms": 23546.0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1026,
+    "completion_tokens": 1945,
+    "total_tokens": 2971,
+    "cost": 0.00360895,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00360895,
+      "upstream_inference_prompt_cost": 0.0002052,
+      "upstream_inference_completions_cost": 0.00340375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-1.4\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Underwriters\",\n      \"evidence\": \"select the underwriters\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Select underwriters\",\n      \"role_id\": null,\n      \"evidence\": \"its first task is to select the underwriters\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Provide procedural and financial advice\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"First they provide the company with procedural and financial advice\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Buy the issue\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"then they buy the issue\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Resell to the public\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"finally they resell it to the public\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Prepare registration statement\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"They prepare a registration statement for the approval of the Securities and Exchange Commission (SEC)\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Check compliance with blue-sky laws\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"they need to check that the issue complies with the so-called blue-sky laws of each state\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Firm up issue price\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"underwriters begin to firm up the issue price\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Arrange road show\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"They arrange a road show to talk to potential investors\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Fix issue price\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"underwriters fix the issue price\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Enter firm commitment to buy stock\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"they enter into a firm commitment to buy the stock\"\n    },\n    {\n      \"id\": \"A11\",\n      \"name\": \"Offer stock to public\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"then offer it to the public\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"AND\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"AND\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"While the registration statement is awaiting approval, underwriters begin to firm up the issue price\"\n    },\n    {\n      \"id\": \"G3\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": \"found any reason not to do it\",\n      \"evidence\": \"when they haven't still found any reason not to do it\"\n    },\n    {\n      \"id\": \"G4\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"when they haven't still found any reason not to do it\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"Whenever a company makes the decision to go public, its first task is to select the underwriters\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"Usually they play a triple role: First they provide the company with procedural and financial advice\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"then they buy the issue\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"finally they resell it to the public\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"They prepare a registration statement for the approval of the Securities and Exchange Commission (SEC)\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"they need to check that the issue complies with the so-called blue-sky laws of each state\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"While the registration statement is awaiting approval, underwriters begin to firm up the issue price\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"While the registration statement is awaiting approval, underwriters begin to firm up the issue price\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"While the registration statement is awaiting approval, underwriters begin to firm up the issue price\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"They arrange a road show to talk to potential investors\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"Immediately after they receive clearance from the SEC, underwriters fix the issue price\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"After that they enter into a firm commitment to buy the stock\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"G3\",\n      \"condition\": null,\n      \"evidence\": \"when they haven't still found any reason not to do it\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"A11\",\n      \"condition\": \"no reason not to do it\",\n      \"evidence\": \"when they haven't still found any reason not to do it\"\n    },\n    {\n      \"from\": \"G3\",\n      \"to\": \"END_1\",\n      \"condition\": \"reason not to do it\",\n      \"evidence\": \"when they haven't still found any reason not to do it\"\n    },\n    {\n      \"from\": \"A11\",\n      \"to\": \"G4\",\n      \"condition\": null,\n      \"evidence\": \"then offer it to the public\"\n    },\n    {\n      \"from\": \"G4\",\n      \"to\": \"END_2\",\n      \"condition\": null,\n      \"evidence\": \"then offer it to the public\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\",\n    \"END_2\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-1.4",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Underwriters",
+        "evidence": "select the underwriters"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Select underwriters",
+        "role_id": null,
+        "evidence": "its first task is to select the underwriters"
+      },
+      {
+        "id": "A2",
+        "name": "Provide procedural and financial advice",
+        "role_id": "R1",
+        "evidence": "First they provide the company with procedural and financial advice"
+      },
+      {
+        "id": "A3",
+        "name": "Buy the issue",
+        "role_id": "R1",
+        "evidence": "then they buy the issue"
+      },
+      {
+        "id": "A4",
+        "name": "Resell to the public",
+        "role_id": "R1",
+        "evidence": "finally they resell it to the public"
+      },
+      {
+        "id": "A5",
+        "name": "Prepare registration statement",
+        "role_id": "R1",
+        "evidence": "They prepare a registration statement for the approval of the Securities and Exchange Commission (SEC)"
+      },
+      {
+        "id": "A6",
+        "name": "Check compliance with blue-sky laws",
+        "role_id": "R1",
+        "evidence": "they need to check that the issue complies with the so-called blue-sky laws of each state"
+      },
+      {
+        "id": "A7",
+        "name": "Firm up issue price",
+        "role_id": "R1",
+        "evidence": "underwriters begin to firm up the issue price"
+      },
+      {
+        "id": "A8",
+        "name": "Arrange road show",
+        "role_id": "R1",
+        "evidence": "They arrange a road show to talk to potential investors"
+      },
+      {
+        "id": "A9",
+        "name": "Fix issue price",
+        "role_id": "R1",
+        "evidence": "underwriters fix the issue price"
+      },
+      {
+        "id": "A10",
+        "name": "Enter firm commitment to buy stock",
+        "role_id": "R1",
+        "evidence": "they enter into a firm commitment to buy the stock"
+      },
+      {
+        "id": "A11",
+        "name": "Offer stock to public",
+        "role_id": "R1",
+        "evidence": "then offer it to the public"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "AND",
+        "role": "split",
+        "condition": null,
+        "evidence": "In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws"
+      },
+      {
+        "id": "G2",
+        "type": "AND",
+        "role": "join",
+        "condition": null,
+        "evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price"
+      },
+      {
+        "id": "G3",
+        "type": "XOR",
+        "role": "split",
+        "condition": "found any reason not to do it",
+        "evidence": "when they haven't still found any reason not to do it"
+      },
+      {
+        "id": "G4",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "when they haven't still found any reason not to do it"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "Whenever a company makes the decision to go public, its first task is to select the underwriters"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Usually they play a triple role: First they provide the company with procedural and financial advice"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "then they buy the issue"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "finally they resell it to the public"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "They prepare a registration statement for the approval of the Securities and Exchange Commission (SEC)"
+      },
+      {
+        "from": "A5",
+        "to": "G1",
+        "condition": null,
+        "evidence": "In addition to registering the issue with the SEC, they need to check that the issue complies with the so-called blue-sky laws"
+      },
+      {
+        "from": "G1",
+        "to": "A6",
+        "condition": null,
+        "evidence": "they need to check that the issue complies with the so-called blue-sky laws of each state"
+      },
+      {
+        "from": "G1",
+        "to": "A7",
+        "condition": null,
+        "evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price"
+      },
+      {
+        "from": "A6",
+        "to": "G2",
+        "condition": null,
+        "evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price"
+      },
+      {
+        "from": "A7",
+        "to": "G2",
+        "condition": null,
+        "evidence": "While the registration statement is awaiting approval, underwriters begin to firm up the issue price"
+      },
+      {
+        "from": "G2",
+        "to": "A8",
+        "condition": null,
+        "evidence": "They arrange a road show to talk to potential investors"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "Immediately after they receive clearance from the SEC, underwriters fix the issue price"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "After that they enter into a firm commitment to buy the stock"
+      },
+      {
+        "from": "A10",
+        "to": "G3",
+        "condition": null,
+        "evidence": "when they haven't still found any reason not to do it"
+      },
+      {
+        "from": "G3",
+        "to": "A11",
+        "condition": "no reason not to do it",
+        "evidence": "when they haven't still found any reason not to do it"
+      },
+      {
+        "from": "G3",
+        "to": "END_1",
+        "condition": "reason not to do it",
+        "evidence": "when they haven't still found any reason not to do it"
+      },
+      {
+        "from": "A11",
+        "to": "G4",
+        "condition": null,
+        "evidence": "then offer it to the public"
+      },
+      {
+        "from": "G4",
+        "to": "END_2",
+        "condition": null,
+        "evidence": "then offer it to the public"
+      }
+    ],
+    "end_events": [
+      "END_1",
+      "END_2"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [
+      "Join gateway G4 has in_degree=1 (<2)"
+    ],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 1,
+    "num_activities": 11,
+    "num_gateways": 4,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 2,
+    "num_loops": 0,
+    "num_sequence_flows": 18,
+    "num_end_events": 2,
+    "graph_density": 0.0588,
+    "avg_gateway_degree": 2.75,
+    "avg_activity_label_words": 3.82,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

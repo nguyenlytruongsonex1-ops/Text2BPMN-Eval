@@ -1,0 +1,194 @@
+{
+  "process_id": "doc-10.6",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-9b",
+  "model_id": "qwen/qwen3.5-9b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:15:43.054101+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-9b",
+  "provider_id": "gen-1796469341-lDgrYfHxDYQrj57XEfKq",
+  "latency_ms": 1836.1,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 814,
+    "completion_tokens": 833,
+    "total_tokens": 1647,
+    "cost": 0.000169188,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000169188,
+      "upstream_inference_prompt_cost": 6.7562e-05,
+      "upstream_inference_completions_cost": 0.000101626
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-10.6\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"MSPN\",\n      \"evidence\": \"The MSPN sents a dismissal to the MSPO.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"MSPO\",\n      \"evidence\": \"The MSPO reviews the dismissal.\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Send Dismissal\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"The MSPN sents a dismissal to the MSPO.\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Review Dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The MSPO reviews the dismissal.\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Reject Dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The MSPO rejects the dismissal of the MSPN\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Confirm Dismissal\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"or The MSPO confirms the dismissal of the MSPN.\"\n    }\n  ],\n  \"gateways\": [\n    {\n      \"id\": \"G1\",\n      \"type\": \"XOR\",\n      \"role\": \"split\",\n      \"condition\": null,\n      \"evidence\": \"rejects... or ...confirms\"\n    },\n    {\n      \"id\": \"G2\",\n      \"type\": \"XOR\",\n      \"role\": \"join\",\n      \"condition\": null,\n      \"evidence\": \"rejects... or ...confirms\"\n    }\n  ],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"The MSPN sents a dismissal to the MSPO.\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"The MSPO reviews the dismissal.\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"G1\",\n      \"condition\": null,\n      \"evidence\": \"reviews the dismissal\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"rejects the dismissal\"\n    },\n    {\n      \"from\": \"G1\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"confirms the dismissal\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"rejects the dismissal\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"G2\",\n      \"condition\": null,\n      \"evidence\": \"confirms the dismissal\"\n    },\n    {\n      \"from\": \"G2\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"rejects... or ...confirms\"\n    }\n  ],\n  \"end_events\": [\"END_1\"]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-10.6",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "MSPN",
+        "evidence": "The MSPN sents a dismissal to the MSPO."
+      },
+      {
+        "id": "R2",
+        "name": "MSPO",
+        "evidence": "The MSPO reviews the dismissal."
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Send Dismissal",
+        "role_id": "R1",
+        "evidence": "The MSPN sents a dismissal to the MSPO."
+      },
+      {
+        "id": "A2",
+        "name": "Review Dismissal",
+        "role_id": "R2",
+        "evidence": "The MSPO reviews the dismissal."
+      },
+      {
+        "id": "A3",
+        "name": "Reject Dismissal",
+        "role_id": "R2",
+        "evidence": "The MSPO rejects the dismissal of the MSPN"
+      },
+      {
+        "id": "A4",
+        "name": "Confirm Dismissal",
+        "role_id": "R2",
+        "evidence": "or The MSPO confirms the dismissal of the MSPN."
+      }
+    ],
+    "gateways": [
+      {
+        "id": "G1",
+        "type": "XOR",
+        "role": "split",
+        "condition": null,
+        "evidence": "rejects... or ...confirms"
+      },
+      {
+        "id": "G2",
+        "type": "XOR",
+        "role": "join",
+        "condition": null,
+        "evidence": "rejects... or ...confirms"
+      }
+    ],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "The MSPN sents a dismissal to the MSPO."
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "The MSPO reviews the dismissal."
+      },
+      {
+        "from": "A2",
+        "to": "G1",
+        "condition": null,
+        "evidence": "reviews the dismissal"
+      },
+      {
+        "from": "G1",
+        "to": "A3",
+        "condition": null,
+        "evidence": "rejects the dismissal"
+      },
+      {
+        "from": "G1",
+        "to": "A4",
+        "condition": null,
+        "evidence": "confirms the dismissal"
+      },
+      {
+        "from": "A3",
+        "to": "G2",
+        "condition": null,
+        "evidence": "rejects the dismissal"
+      },
+      {
+        "from": "A4",
+        "to": "G2",
+        "condition": null,
+        "evidence": "confirms the dismissal"
+      },
+      {
+        "from": "G2",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "rejects... or ...confirms"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 2,
+    "num_activities": 4,
+    "num_gateways": 2,
+    "num_xor_gateways": 2,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 8,
+    "num_end_events": 1,
+    "graph_density": 0.1429,
+    "avg_gateway_degree": 3.0,
+    "avg_activity_label_words": 2.0,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "process_id": "doc-9.4",
+  "dataset": "pilot_pet",
+  "model_alias": "qwen3.5-27b",
+  "model_id": "qwen/qwen3.5-27b",
+  "run_index": 1,
+  "timestamp_utc": "2026-12-05T11:19:47.409389+00:00",
+  "decoding_params": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05,
+    "max_tokens": 8192,
+    "seed": 42,
+    "num_runs": 1,
+    "reasoning": {
+      "enabled": false
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "qwen/qwen3.5-27b",
+  "provider_id": "gen-1796469522-4aUyGD12Gr6e1DVrkofg",
+  "latency_ms": 64723.0,
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 884,
+    "completion_tokens": 1273,
+    "total_tokens": 2157,
+    "cost": 0.002767,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002767,
+      "upstream_inference_prompt_cost": 0.000221,
+      "upstream_inference_completions_cost": 0.002546
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw_content": "{\n  \"process_id\": \"doc-9.4\",\n  \"roles\": [\n    {\n      \"id\": \"R1\",\n      \"name\": \"Coordination Unit\",\n      \"evidence\": \"Once the dates are finalized (by the Coordination Unit)\"\n    },\n    {\n      \"id\": \"R2\",\n      \"name\": \"Support Officer\",\n      \"evidence\": \"the Support Officer updates all group calendars\"\n    },\n    {\n      \"id\": \"R3\",\n      \"name\": \"Committee Members\",\n      \"evidence\": \"Committee Members are advised a week before each meeting\"\n    }\n  ],\n  \"activities\": [\n    {\n      \"id\": \"A1\",\n      \"name\": \"Finalize dates\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"Once the dates are finalized (by the Coordination Unit)\"\n    },\n    {\n      \"id\": \"A2\",\n      \"name\": \"Update group calendars\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the Support Officer updates all group calendars\"\n    },\n    {\n      \"id\": \"A3\",\n      \"name\": \"Create meeting folders\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"creates meeting folders for each meeting\"\n    },\n    {\n      \"id\": \"A4\",\n      \"name\": \"Upload documents\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"ensures all appropriate documents are uploaded to system\"\n    },\n    {\n      \"id\": \"A5\",\n      \"name\": \"Read related documents\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"Committee Members are advised a week before each meeting to read all related documents\"\n    },\n    {\n      \"id\": \"A6\",\n      \"name\": \"Hold meeting\",\n      \"role_id\": \"R3\",\n      \"evidence\": \"The Committee Members hold their meeting\"\n    },\n    {\n      \"id\": \"A7\",\n      \"name\": \"Produce minutes\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"the Support Office then produces minutes including any Action Points for each Committee Member\"\n    },\n    {\n      \"id\": \"A8\",\n      \"name\": \"Conduct QA check\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"the Coordination Unit must conduct a QA check on the minutes\"\n    },\n    {\n      \"id\": \"A9\",\n      \"name\": \"Send minutes\",\n      \"role_id\": \"R1\",\n      \"evidence\": \"which are then sent to all Committee Members\"\n    },\n    {\n      \"id\": \"A10\",\n      \"name\": \"Update departmental records\",\n      \"role_id\": \"R2\",\n      \"evidence\": \"The Support Officer then updates all departmental records\"\n    }\n  ],\n  \"gateways\": [],\n  \"loops\": [],\n  \"sequence_flows\": [\n    {\n      \"from\": \"START\",\n      \"to\": \"A1\",\n      \"condition\": null,\n      \"evidence\": \"Once the dates are finalized\"\n    },\n    {\n      \"from\": \"A1\",\n      \"to\": \"A2\",\n      \"condition\": null,\n      \"evidence\": \"Once the dates are finalized... the Support Officer updates\"\n    },\n    {\n      \"from\": \"A2\",\n      \"to\": \"A3\",\n      \"condition\": null,\n      \"evidence\": \"updates all group calendars and creates meeting folders\"\n    },\n    {\n      \"from\": \"A3\",\n      \"to\": \"A4\",\n      \"condition\": null,\n      \"evidence\": \"creates meeting folders... and ensures all appropriate documents are uploaded\"\n    },\n    {\n      \"from\": \"A4\",\n      \"to\": \"A5\",\n      \"condition\": null,\n      \"evidence\": \"documents are uploaded... Committee Members are advised... to read\"\n    },\n    {\n      \"from\": \"A5\",\n      \"to\": \"A6\",\n      \"condition\": null,\n      \"evidence\": \"read all related documents. The Committee Members hold their meeting\"\n    },\n    {\n      \"from\": \"A6\",\n      \"to\": \"A7\",\n      \"condition\": null,\n      \"evidence\": \"hold their meeting, and the Support Office then produces minutes\"\n    },\n    {\n      \"from\": \"A7\",\n      \"to\": \"A8\",\n      \"condition\": null,\n      \"evidence\": \"produces minutes... Within 5 working days, the Coordination Unit must conduct a QA check\"\n    },\n    {\n      \"from\": \"A8\",\n      \"to\": \"A9\",\n      \"condition\": null,\n      \"evidence\": \"conduct a QA check on the minutes, which are then sent\"\n    },\n    {\n      \"from\": \"A9\",\n      \"to\": \"A10\",\n      \"condition\": null,\n      \"evidence\": \"sent to all Committee Members. The Support Officer then updates\"\n    },\n    {\n      \"from\": \"A10\",\n      \"to\": \"END_1\",\n      \"condition\": null,\n      \"evidence\": \"updates all departmental records\"\n    }\n  ],\n  \"end_events\": [\n    \"END_1\"\n  ]\n}",
+  "raw_reasoning": null,
+  "parsed_ir": {
+    "process_id": "doc-9.4",
+    "roles": [
+      {
+        "id": "R1",
+        "name": "Coordination Unit",
+        "evidence": "Once the dates are finalized (by the Coordination Unit)"
+      },
+      {
+        "id": "R2",
+        "name": "Support Officer",
+        "evidence": "the Support Officer updates all group calendars"
+      },
+      {
+        "id": "R3",
+        "name": "Committee Members",
+        "evidence": "Committee Members are advised a week before each meeting"
+      }
+    ],
+    "activities": [
+      {
+        "id": "A1",
+        "name": "Finalize dates",
+        "role_id": "R1",
+        "evidence": "Once the dates are finalized (by the Coordination Unit)"
+      },
+      {
+        "id": "A2",
+        "name": "Update group calendars",
+        "role_id": "R2",
+        "evidence": "the Support Officer updates all group calendars"
+      },
+      {
+        "id": "A3",
+        "name": "Create meeting folders",
+        "role_id": "R2",
+        "evidence": "creates meeting folders for each meeting"
+      },
+      {
+        "id": "A4",
+        "name": "Upload documents",
+        "role_id": "R2",
+        "evidence": "ensures all appropriate documents are uploaded to system"
+      },
+      {
+        "id": "A5",
+        "name": "Read related documents",
+        "role_id": "R3",
+        "evidence": "Committee Members are advised a week before each meeting to read all related documents"
+      },
+      {
+        "id": "A6",
+        "name": "Hold meeting",
+        "role_id": "R3",
+        "evidence": "The Committee Members hold their meeting"
+      },
+      {
+        "id": "A7",
+        "name": "Produce minutes",
+        "role_id": "R2",
+        "evidence": "the Support Office then produces minutes including any Action Points for each Committee Member"
+      },
+      {
+        "id": "A8",
+        "name": "Conduct QA check",
+        "role_id": "R1",
+        "evidence": "the Coordination Unit must conduct a QA check on the minutes"
+      },
+      {
+        "id": "A9",
+        "name": "Send minutes",
+        "role_id": "R1",
+        "evidence": "which are then sent to all Committee Members"
+      },
+      {
+        "id": "A10",
+        "name": "Update departmental records",
+        "role_id": "R2",
+        "evidence": "The Support Officer then updates all departmental records"
+      }
+    ],
+    "gateways": [],
+    "loops": [],
+    "sequence_flows": [
+      {
+        "from": "START",
+        "to": "A1",
+        "condition": null,
+        "evidence": "Once the dates are finalized"
+      },
+      {
+        "from": "A1",
+        "to": "A2",
+        "condition": null,
+        "evidence": "Once the dates are finalized... the Support Officer updates"
+      },
+      {
+        "from": "A2",
+        "to": "A3",
+        "condition": null,
+        "evidence": "updates all group calendars and creates meeting folders"
+      },
+      {
+        "from": "A3",
+        "to": "A4",
+        "condition": null,
+        "evidence": "creates meeting folders... and ensures all appropriate documents are uploaded"
+      },
+      {
+        "from": "A4",
+        "to": "A5",
+        "condition": null,
+        "evidence": "documents are uploaded... Committee Members are advised... to read"
+      },
+      {
+        "from": "A5",
+        "to": "A6",
+        "condition": null,
+        "evidence": "read all related documents. The Committee Members hold their meeting"
+      },
+      {
+        "from": "A6",
+        "to": "A7",
+        "condition": null,
+        "evidence": "hold their meeting, and the Support Office then produces minutes"
+      },
+      {
+        "from": "A7",
+        "to": "A8",
+        "condition": null,
+        "evidence": "produces minutes... Within 5 working days, the Coordination Unit must conduct a QA check"
+      },
+      {
+        "from": "A8",
+        "to": "A9",
+        "condition": null,
+        "evidence": "conduct a QA check on the minutes, which are then sent"
+      },
+      {
+        "from": "A9",
+        "to": "A10",
+        "condition": null,
+        "evidence": "sent to all Committee Members. The Support Officer then updates"
+      },
+      {
+        "from": "A10",
+        "to": "END_1",
+        "condition": null,
+        "evidence": "updates all departmental records"
+      }
+    ],
+    "end_events": [
+      "END_1"
+    ]
+  },
+  "q1_validity": {
+    "passed": true,
+    "json_parse_ok": true,
+    "clean_json_no_fence": true,
+    "schema_ok": true,
+    "referential_integrity_ok": true,
+    "errors": []
+  },
+  "q2_syntactic": {
+    "passed": true,
+    "has_start_outgoing": true,
+    "has_end_incoming": true,
+    "isolated_nodes": [],
+    "unreachable_from_start": [],
+    "cannot_reach_end": [],
+    "gateway_degree_warnings": [],
+    "errors": []
+  },
+  "q4_pragmatic_proxies": {
+    "num_roles": 3,
+    "num_activities": 10,
+    "num_gateways": 0,
+    "num_xor_gateways": 0,
+    "num_and_gateways": 0,
+    "num_loops": 0,
+    "num_sequence_flows": 11,
+    "num_end_events": 1,
+    "graph_density": 0.0833,
+    "avg_gateway_degree": 0.0,
+    "avg_activity_label_words": 2.5,
+    "duplicate_activity_labels": 0,
+    "evidence_coverage": 1.0
+  }
+}
