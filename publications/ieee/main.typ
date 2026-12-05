@@ -3,7 +3,7 @@
 #show: ieee.with(
   title: [Xây dựng khung đánh giá cho mô hình ngôn ngữ nhỏ trong chuyển đổi văn bản thành BPMN],
   abstract: [
-    Khi tự triển khai mô hình ngôn ngữ cho tài liệu nội bộ, tổ chức cần cân bằng giữa chất lượng đầu ra và chi phí hạ tầng. Nghiên cứu này khảo sát câu hỏi: “mô hình ngôn ngữ nhỏ đáp ứng tác vụ chuyển đổi văn bản thành sơ đồ quy trình BPMN 2.0 (Text-to-BPMN) đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?” Chúng tôi xây dựng một khung đánh giá chống thiên lệch trên cặp mô hình cùng họ không tinh chỉnh `Qwen3.5-9B` (chính) và `Qwen3.5-27B` (đối chứng). Hai mô hình sinh cấu trúc JSON trung gian (IR) có dẫn chứng nguồn, trong khi việc dịch sang BPMN 2.0 XML được tách thành mô-đun kiểm chứng độc lập. Khung chấm trực tiếp JSON IR trên năm chiều chất lượng (trọng tâm ngữ nghĩa và hành vi theo văn bản) kèm tám nhóm lỗi nghiêm trọng và nhãn chưa đủ căn cứ kết luận, theo quy trình ba bước: ẩn danh chấm độc lập, cố định điểm bằng mã băm SHA-256 và mở tên để khoanh vùng khác biệt. Thử nghiệm trên toàn bộ 45 văn bản quy trình PET v1.1 (90 bản JSON IR) cho thấy ở quy trình ít rẽ nhánh (tối đa 1 cổng điều khiển hoặc không quá 80 từ), mô hình 9B đạt tỷ lệ hợp chuẩn 75%–77% (ngang hoặc nhỉnh hơn mức 62%–69% của 27B) với chi phí thấp hơn 10,6 lần và độ trễ trung vị nhanh hơn 10,3 lần; ngược lại, chất lượng của 9B giảm về 0% khi có từ 4 cổng trở lên và yếu nhất ở cấu trúc song song `AND` (1,89 so với 3,80/5). Giới hạn hiện tại là số liệu mới thuộc giai đoạn chạy thử trên tập PET tiếng Anh và dựa trên mô hình chấm tự động, cần tiếp tục đối chiếu chuyên gia và kiểm chứng trên tập chính độc lập. Mã nguồn và tài liệu bổ sung công khai tại: #link("https://github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval")[github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval].
+    Khi tự triển khai mô hình ngôn ngữ cho tài liệu nội bộ, tổ chức cần cân bằng giữa chất lượng đầu ra và chi phí hạ tầng. Nghiên cứu này khảo sát câu hỏi: “mô hình ngôn ngữ nhỏ đáp ứng tác vụ chuyển đổi văn bản thành sơ đồ quy trình BPMN 2.0 (Text-to-BPMN) đến đâu, và trường hợp nào cần kiểm tra kỹ hơn?” Chúng tôi xây dựng một khung đánh giá chống thiên lệch trên cặp mô hình cùng họ không tinh chỉnh `Qwen3.5-9B` (chính) và `Qwen3.5-27B` (đối chứng). Hai mô hình sinh cấu trúc JSON trung gian (IR) có dẫn chứng nguồn, trong khi việc dịch sang BPMN 2.0 XML được tách thành mô-đun kiểm chứng độc lập. Khung chấm trực tiếp JSON IR trên năm chiều chất lượng (trọng tâm ngữ nghĩa và hành vi theo văn bản) kèm tám nhóm lỗi nghiêm trọng và nhãn chưa đủ căn cứ kết luận, theo quy trình ba bước: ẩn danh chấm độc lập, cố định điểm bằng mã băm SHA-256 và mở tên để khoanh vùng khác biệt. Thử nghiệm trên toàn bộ 45 văn bản quy trình PET v1.1 (90 bản JSON IR) cho thấy ở quy trình ít rẽ nhánh (tối đa 1 cổng điều khiển hoặc không quá 80 từ), mô hình 9B đạt tỷ lệ hợp chuẩn 75%–77% (ngang hoặc nhỉnh hơn mức 62%–69% của 27B) với chi phí thấp hơn 10,6 lần và độ trễ trung vị nhanh hơn 10,3 lần; ngược lại, chất lượng của 9B giảm về 0% khi có từ 4 cổng trở lên và yếu nhất ở cấu trúc song song `AND` (1,89 so với 3,80/5). Giới hạn hiện tại là số liệu mới thuộc giai đoạn chạy thử trên tập PET tiếng Anh và dựa trên mô hình chấm tự động, cần tiếp tục đối chiếu chuyên gia và kiểm chứng trên tập chính độc lập. Mã nguồn và dữ liệu kiểm chứng công khai tại: #link("https://github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval")[github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval].
   ],
   authors: (
     (
@@ -21,7 +21,7 @@
     "phân loại lỗi",
   ),
   paper-size: "a4",
-  bibliography: bibliography("refs.bib"),
+  bibliography: none,
   figure-supplement: [Hình],
 )
 
@@ -37,7 +37,7 @@ Mục tiêu của nghiên cứu này là xây dựng và kiểm chứng một kh
 
 1. *D1 — Thiết kế pipeline cấu trúc JSON trung gian (IR) tách biệt khỏi BPMN XML và đối chứng cùng họ:* Dùng cặp `Qwen3.5-9B` (mô hình nhỏ chính) và `Qwen3.5-27B` (đối chứng cùng họ) chạy không tinh chỉnh với cùng cấu hình để sinh JSON IR có dẫn chứng nguồn, đồng thời tách việc dịch sang BPMN 2.0 XML thành mô-đun kiểm thử độc lập.
 2. *D2 — Khung đánh giá 5 chiều chống thiên lệch và bảng 8 lỗi nghiêm trọng:* Chấm trực tiếp JSON IR theo 5 chiều (trọng tâm độ đúng ngữ nghĩa `Q3` và độ đúng hành vi theo văn bản `Q5`), áp dụng quy trình 3 bước _ẩn danh #sym.arrow.r cố định điểm (SHA-256) #sym.arrow.r mở tên khoanh vùng khác biệt_, kèm danh mục `CE1`–`CE8` và nhãn chưa đủ căn cứ kết luận (`Uncertain`).
-3. *D3 — Kiểm chứng thực nghiệm trên 45 văn bản PET v1.1:* Cung cấp hồ sơ năng lực, 3 vùng ngưỡng vận hành giữa `9B` và `27B`, phân bố lỗi thực tế và bộ mã tái lập kèm Tài liệu bổ sung công khai trên GitHub.
+3. *D3 — Kiểm chứng thực nghiệm trên 45 văn bản PET v1.1:* Cung cấp hồ sơ năng lực, 3 vùng ngưỡng vận hành giữa `9B` và `27B`, phân bố lỗi thực tế và bộ mã tái lập công khai trên GitHub.
 
 = Nghiên cứu liên quan và cơ sở khoa học
 
@@ -164,7 +164,7 @@ Nghiên cứu áp dụng nguyên tắc tách bạch hai giai đoạn dữ liệu
 
 Sáu đặc trưng độ phức tạp đầu vào (`F1`–`F6`) được trích trực tiếp từ văn bản và chú giải chuẩn PET (độc lập với đầu ra mô hình): độ dài văn bản (`F1`, trung bình `151,4` từ), số hoạt động (`F2`, trung bình `11,2`), số cổng `XOR`/`AND` (`F3`, trung bình `2,8`; gồm `36/45` văn bản có `XOR`, `8/45` có `AND`), số vai trò riêng biệt (`F4`, trung bình `4,8`; `44/45` đa vai trò), tín hiệu vòng lặp (`F5`, `13/45` văn bản có chu trình luồng hoặc từ khóa lặp), và số quan hệ luồng (`F6`, trung bình `15,0`).
 
-Mối liên hệ giữa `F1`–`F6` với `Q3` và `Q5` được đo bằng hệ số tương quan hạng Spearman ($rho$) kèm khoảng tin cậy 95% (Bootstrap 500 lần) và kiểm tra đa cộng tuyến giữa các biến đầu vào. Toàn bộ mã nguồn thuần Python 3.9+, cấu hình, dữ liệu PET, tệp điểm cố định SHA-256 và Tài liệu bổ sung (Bảng I–IX) được lưu trữ tại kho GitHub của dự án.
+Mối liên hệ giữa `F1`–`F6` với `Q3` và `Q5` được đo bằng hệ số tương quan hạng Spearman ($rho$) kèm khoảng tin cậy 95% (Bootstrap 500 lần) và kiểm tra đa cộng tuyến giữa các biến đầu vào. Toàn bộ mã nguồn thuần Python 3.9+, cấu hình, dữ liệu PET, tệp điểm cố định SHA-256 được lưu trữ tại kho GitHub của dự án.
 
 = Kết quả thực nghiệm trên tập Pilot PET (N = 45)
 
@@ -257,7 +257,7 @@ Kết quả tổng hợp tại @tab:rq11 và phân rã theo 5 thành phần ng�
   }
 ) <tab:spearman>
 
-Theo @tab:spearman, số cổng điều khiển (`F3`) và số quan hệ luồng (`F6`) liên hệ mạnh nhất với sự suy giảm chất lượng của `9B`, trong khi số vai trò (`F4`) hầu như không gây sụt giảm. Các biến `F1`, `F2`, `F3`, `F6` có đa cộng tuyến cao ($rho = 0,61$–$0,93$; trong đó `F1`–`F2` $= 0,93$, `F1`–`F6` $= 0,89$, `F3`–`F6` $= 0,87$; ma trận đầy đủ tại Bảng IV, Tài liệu bổ sung), do đó tương quan Spearman phản ánh cụm độ phức tạp cấu trúc tổng hợp thay vì tác động đơn biến.
+Theo @tab:spearman, số cổng điều khiển (`F3`) và số quan hệ luồng (`F6`) liên hệ mạnh nhất với sự suy giảm chất lượng của `9B`, trong khi số vai trò (`F4`) hầu như không gây sụt giảm. Các biến `F1`, `F2`, `F3`, `F6` có đa cộng tuyến cao ($rho = 0,61$–$0,93$; trong đó `F1`–`F2` $= 0,93$, `F1`–`F6` $= 0,89$, `F3`–`F6` $= 0,87$; ma trận đầy đủ tại Bảng X, Phụ lục B), do đó tương quan Spearman phản ánh cụm độ phức tạp cấu trúc tổng hợp thay vì tác động đơn biến.
 
 #figure(
   caption: [Phân tầng ngưỡng vận hành thực tế giữa 9B và 27B (N = 45)],
@@ -346,7 +346,7 @@ Từ @tab:thresholds và @fig:zones, dữ liệu định hình 3 vùng vận hà
   )
 ) <tab:error-dist>
 
-Phân bố lỗi tại @tab:error-dist cho thấy `27B` giảm 54% tổng lượt lỗi so với `9B` (`32` so với `70`), mạnh nhất ở lỗi vòng lặp `CE6` (`-89%`) và kết thúc `CE7` (`-88%`). Đối chiếu 2#sym.times 2 sau khi mở tên (Bảng VIII, Tài liệu bổ sung) ghi nhận: `13/45` văn bản cả hai cùng đạt `Good IR`, `9/45` chỉ `27B` đạt, `2/45` chỉ `9B` đạt (`doc-10.7`, `doc-10.8`), và `21/45` cả hai chưa đạt (điểm chi tiết 45 văn bản tại Bảng IX, Tài liệu bổ sung). Bốn ca tiêu biểu minh họa rõ kết quả:
+Phân bố lỗi tại @tab:error-dist cho thấy `27B` giảm 54% tổng lượt lỗi so với `9B` (`32` so với `70`), mạnh nhất ở lỗi vòng lặp `CE6` (`-89%`) và kết thúc `CE7` (`-88%`). Đối chiếu 2#sym.times 2 sau khi mở tên (Bảng XI, Phụ lục C) ghi nhận: `13/45` văn bản cả hai cùng đạt `Good IR`, `9/45` chỉ `27B` đạt, `2/45` chỉ `9B` đạt (`doc-10.7`, `doc-10.8`), và `21/45` cả hai chưa đạt (điểm chi tiết 45 văn bản tại Bảng XII, Phụ lục D). Bốn ca tiêu biểu minh họa rõ kết quả:
 - *`doc-10.1` (29 từ, 4 bước, 1 cổng):* Quy trình ngắn, cả `9B` và `27B` đạt tối đa (`Q1`, `Q2` đạt; `Q3=5`, `Q5=5`).
 - *`doc-1.1` (159 từ, 11 bước, 5 cổng):* `9B` nhầm `XOR` thành `AND` (`CE3`) và thiếu `AND-join` đồng bộ trước bước lắp ráp (`CE4`) nên chỉ đạt `Q3=2, Q5=2`, còn `27B` đạt `Q3=4, Q5=5`.
 - *`doc-10.8` (77 từ, 8 bước, 1 cổng):* `9B` đạt `Q3=5, Q5=5`, trong khi `27B` làm cô lập một hoạt động trên nhánh rẽ (`Q2` lỗi, `CE3`, `Q5=2`) — xác nhận trực tiếp rằng mô hình lớn hơn không phải đáp án chuẩn tuyệt đối @lauer2026bef4llm.
@@ -375,3 +375,179 @@ Nghiên cứu đặt ba giả định tường minh: (*A1*) đánh giá năng l�
 = Kết luận
 
 Báo cáo đã xây dựng và kiểm chứng thực nghiệm một khung đánh giá cho mô hình ngôn ngữ nhỏ trong bài toán Text-to-BPMN, xuất phát từ bài toán cân bằng chất lượng và chi phí khi tự triển khai xử lý tài liệu nội bộ. Bằng việc kết hợp cấu trúc JSON trung gian có dẫn chứng nguồn, tách biệt bộ dịch BPMN XML, đánh giá 5 chiều trọng tâm ngữ nghĩa – hành vi và áp dụng cơ chế chống thiên lệch _ẩn danh #sym.arrow.r cố định điểm SHA-256 #sym.arrow.r khoanh vùng khác biệt_, khung đã phân tách rõ năng lực của `Qwen3.5-9B` trên 45 văn bản PET v1.1. Kết quả cho thấy `9B` đáp ứng tốt và tiết kiệm hơn ~10 lần ở quy trình ngắn, ít rẽ nhánh (`F3 ≤ 1` cổng hoặc `F1 ≤ 80` từ), nhưng suy giảm mạnh khi nhiều cổng điều khiển hoặc có cấu trúc song song `AND` — tạo căn cứ định lượng rõ ràng cho việc lựa chọn mô hình và bố trí kiểm tra khi triển khai thực tế.
+
+#bibliography("refs.bib")
+
+#pagebreak()
+#place(top, scope: "parent", float: true, align(center)[#text(size: 12pt, weight: "bold")[PHỤ LỤC SỐ LIỆU THỰC NGHIỆM]])
+
+#heading(numbering: none)[Phụ lục A. Hồ sơ chi tiết S1–S5, chi phí và cấu trúc BPMN]
+
+#figure(
+  caption: [Phân rã thành phần S1–S5, chi phí và độ trễ (N = 45)],
+  placement: none,
+  table(
+    columns: (1fr, auto, auto),
+    align: (left, center, center),
+    inset: (x: 4pt, y: 2.8pt),
+    stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 7 { (bottom: 0.8pt) } else { none },
+    table.header[*Chỉ số*][*Qwen3.5-9B*][*Qwen3.5-27B*],
+    [S1 – Đủ hoạt động], [4,18], [4,38],
+    [S2 – Không bịa bước], [4,04], [4,51],
+    [S3 – Đúng điều kiện], [3,42], [4,27],
+    [S4 – Đúng vai trò], [4,00], [4,47],
+    [S5 – Đúng trình tự], [3,18], [3,84],
+    [Chi phí sinh (45 VB)], [\$0,0180], [\$0,1911],
+    [Độ trễ trung vị / lượt], [2,66s], [27,42s],
+  )
+)
+
+#figure(
+  caption: [Điểm trung bình theo 5 cấu trúc BPMN],
+  placement: none,
+  table(
+    columns: (1fr, auto, auto, auto),
+    align: (left, center, center, center),
+    inset: (x: 4pt, y: 2.8pt),
+    stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 5 { (bottom: 0.8pt) } else { none },
+    table.header[*Cấu trúc BPMN*][*9B (n)*][*27B (n)*][*Δ (9B − 27B)*],
+    [Đa vai trò], [3,89 (44)], [4,35 (43)], [-0,46],
+    [Tuần tự], [3,64 (45)], [4,22 (45)], [-0,58],
+    [Rẽ nhánh XOR], [2,79 (38)], [3,76 (38)], [-0,97],
+    [Vòng lặp], [2,57 (14)], [4,08 (13)], [-1,51],
+    [*Song song AND*], [*1,89 (9)*], [*3,80 (10)*], [*-1,91*],
+  )
+)
+
+#heading(numbering: none)[Phụ lục B. Đặc trưng đầu vào F1–F6 và đa cộng tuyến]
+
+#figure(
+  caption: [Thống kê mô tả 6 đặc trưng đầu vào F1–F6 (N = 45)],
+  placement: none,
+  table(
+    columns: (1fr, auto, auto, auto, auto),
+    align: (left, center, center, center, center),
+    inset: (x: 3pt, y: 3pt),
+    stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 6 { (bottom: 0.8pt) } else { none },
+    table.header[*Đặc trưng*][*TB*][*Min*][*Max*][*Hiện diện*],
+    [F1 (Số từ)], [151,4], [29], [696], [45/45 (100,0%)],
+    [F2 (Số hoạt động)], [11,2], [3], [42], [45/45 (100,0%)],
+    [F3 (Số cổng XOR/AND)], [2,8], [0], [11], [37/45 (82,2%)],
+    [F4 (Số vai trò)], [4,8], [1], [14], [45/45 (100,0%)],
+    [F5 (Tín hiệu lặp)], [0,3], [0], [1], [13/45 (28,9%)],
+    [F6 (Số luồng)], [15,0], [2], [61], [45/45 (100,0%)],
+  )
+)
+
+
+
+#figure(
+  caption: [Ma trận đa cộng tuyến Spearman giữa F1–F6 (N = 45)],
+  placement: none,
+  {
+    set text(size: 7.2pt)
+    table(
+      columns: (auto, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+      align: (left, center, center, center, center, center, center),
+      inset: (x: 2.5pt, y: 3pt),
+      stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 6 { (bottom: 0.8pt) } else { none },
+      table.header[*Biến*][*F1*][*F2*][*F3*][*F4*][*F5*][*F6*],
+      [*F1*], [1,00], [0,93], [0,64], [0,70], [0,42], [0,89],
+      [*F2*], [0,93], [1,00], [0,61], [0,75], [0,31], [0,89],
+      [*F3*], [0,64], [0,61], [1,00], [0,29], [0,50], [0,87],
+      [*F4*], [0,70], [0,75], [0,29], [1,00], [0,19], [0,57],
+      [*F5*], [0,42], [0,31], [0,50], [0,19], [1,00], [0,46],
+      [*F6*], [0,89], [0,89], [0,87], [0,57], [0,46], [1,00],
+    )
+  }
+)
+
+
+
+#heading(numbering: none)[Phụ lục C. Ma trận đối chiếu Good IR 2#sym.times 2]
+
+#figure(
+  caption: [Ma trận đối chiếu Good IR 2×2 giữa 9B và 27B (N = 45)],
+  placement: none,
+  table(
+    columns: (auto, auto, 1fr),
+    align: (left, center, left),
+    inset: (x: 3.5pt, y: 3pt),
+    stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 4 { (bottom: 0.8pt) } else { none },
+    table.header[*Nhóm*][*Số VB*][*Danh sách Doc ID*],
+    [*Cả hai đạt*], [13/45], [doc-3.1, doc-3.3, doc-3.5, doc-3.7, doc-3.8, doc-6.2, doc-8.1, doc-9.3, doc-10.1, doc-10.5, doc-10.6, doc-10.12, doc-10.13],
+    [*Chỉ 27B đạt*], [9/45], [doc-1.1, doc-3.6, doc-5.1, doc-5.2, doc-5.4, doc-8.2, doc-9.2, doc-9.4, doc-10.14],
+    [*Chỉ 9B đạt*], [2/45], [doc-10.7, doc-10.8],
+    [*Chưa đạt*], [21/45], [doc-1.2, doc-1.3, doc-1.4, doc-2.1, doc-2.2, doc-3.2, doc-4.1, doc-5.3, doc-6.1, doc-6.3, doc-6.4, doc-7.1, doc-8.3, doc-9.1, doc-9.5, doc-10.2, doc-10.3, doc-10.4, doc-10.9, doc-10.10, doc-10.11],
+  )
+)
+
+
+
+#pagebreak()
+#set page(columns: 1)
+
+#heading(numbering: none)[Phụ lục D. Số liệu chi tiết toàn bộ 45 văn bản PET v1.1]
+
+#text(size: 8pt)[Quy ước cột: Đ = Đạt, L = Lỗi; điểm Q3/Q4/Q5 thang 1–5; dấu \* biểu thị có nhãn Uncertain; — = không có lỗi CE.]
+
+#figure(
+  caption: [Bảng điểm chi tiết 45 văn bản PET v1.1 (9B và 27B, SHA-256 đã cố định)],
+  placement: none,
+  {
+    set text(size: 7.2pt)
+    table(
+      columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, 1fr, auto, auto, 1fr),
+      align: (left, right, right, right, right, center, right, center, center, left, center, center, left),
+      inset: (x: 2.5pt, y: 2.2pt),
+      stroke: (x, y) => if y == 0 { (top: 0.8pt, bottom: 0.5pt) } else if y == 45 { (bottom: 0.8pt) } else { (bottom: 0.2pt + rgb("#e2e8f0")) },
+      table.header[*Doc ID*][*F1*][*F2*][*F3*][*F4*][*F5*][*F6*][*9B Q1/Q2*][*9B Q3/4/5*][*9B CE*][*27B Q1/Q2*][*27B Q3/4/5*][*27B CE*],
+      [`doc-1.1`], [159], [11], [5], [5], [1], [19], [L/L], [2/3/2], [CE3,CE4], [Đ/Đ], [4/5/5\*], [—],
+      [`doc-1.2`], [100], [10], [5], [3], [0], [15], [Đ/L], [2/2/2], [CE1,CE4,CE6], [Đ/Đ], [3/4/3\*], [CE1,CE4],
+      [`doc-1.3`], [164], [11], [2], [8], [0], [14], [Đ/L], [2/2/1], [CE4,CE1,CE6], [Đ/Đ], [4/4/3\*], [CE3],
+      [`doc-1.4`], [220], [11], [1], [4], [0], [12], [Đ/L], [2/2/1], [CE4,CE2,CE3,CE7], [Đ/Đ], [2/4/2], [CE2],
+      [`doc-2.1`], [696], [42], [11], [12], [1], [61], [L/L], [2/2/1], [CE4,CE6,CE3,CE2], [Đ/Đ], [4/4/4], [CE1],
+      [`doc-2.2`], [651], [31], [9], [8], [1], [48], [Đ/L], [3/3/2], [CE8,CE7], [Đ/Đ], [3/3/2], [CE8,CE4,CE2],
+      [`doc-3.1`], [104], [11], [0], [6], [0], [10], [Đ/Đ], [4/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-3.2`], [76], [6], [3], [2], [0], [10], [Đ/Đ], [3/4/3], [CE4], [Đ/Đ], [3/4/2], [CE4],
+      [`doc-3.3`], [71], [7], [2], [4], [1], [10], [Đ/Đ], [4/4/4], [—], [Đ/Đ], [4/4/5\*], [—],
+      [`doc-3.5`], [154], [17], [3], [7], [1], [19], [Đ/Đ], [4/5/4\*], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-3.6`], [103], [9], [4], [1], [1], [13], [Đ/Đ], [2/2/2], [CE4,CE6], [Đ/Đ], [4/4/5\*], [—],
+      [`doc-3.7`], [88], [6], [0], [4], [0], [5], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-3.8`], [98], [10], [2], [5], [0], [12], [Đ/Đ], [5/5/5\*], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-4.1`], [668], [36], [3], [14], [0], [43], [Đ/Đ], [3/4/2], [CE4,CE2], [Đ/L], [2/3/2], [CE1,CE3],
+      [`doc-5.1`], [83], [6], [3], [4], [0], [11], [Đ/Đ], [4/4/2], [CE4], [Đ/Đ], [5/5/5], [—],
+      [`doc-5.2`], [84], [7], [2], [6], [0], [9], [L/Đ], [3/3/2], [CE6,CE7], [Đ/Đ], [5/5/5], [—],
+      [`doc-5.3`], [198], [16], [4], [8], [0], [24], [L/L], [2/2/1], [CE2,CE7,CE1,CE8], [Đ/L], [3/3/3], [CE7],
+      [`doc-5.4`], [235], [10], [4], [5], [1], [15], [Đ/L], [3/3/3], [CE3], [Đ/Đ], [4/4/5\*], [—],
+      [`doc-6.1`], [424], [29], [6], [14], [1], [42], [Đ/L], [2/3/2], [CE1,CE3], [Đ/Đ], [4/5/4\*], [CE5],
+      [`doc-6.2`], [56], [5], [0], [2], [0], [4], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [4/4/4\*], [—],
+      [`doc-6.3`], [156], [9], [1], [6], [1], [11], [Đ/Đ], [2/4/2], [CE3,CE1], [Đ/L], [3/3/3\*], [CE2],
+      [`doc-6.4`], [190], [13], [7], [9], [1], [25], [Đ/L], [2/2/2], [CE1,CE3], [Đ/Đ], [3/3/2], [CE2,CE3],
+      [`doc-7.1`], [57], [7], [2], [4], [0], [8], [Đ/Đ], [3/4/2], [CE3,CE6], [Đ/L], [4/4/4\*], [—],
+      [`doc-8.1`], [47], [5], [0], [2], [0], [4], [Đ/Đ], [4/5/5\*], [—], [Đ/Đ], [4/5/4\*], [—],
+      [`doc-8.2`], [88], [9], [3], [3], [1], [16], [Đ/Đ], [2/2/2], [CE3], [Đ/Đ], [4/4/5\*], [—],
+      [`doc-8.3`], [87], [6], [2], [2], [1], [7], [Đ/L], [2/2/2\*], [CE3], [Đ/L], [2/2/2], [CE1,CE4,CE6],
+      [`doc-9.1`], [150], [10], [6], [3], [0], [24], [L/L], [2/3/2], [CE2,CE3,CE7], [Đ/Đ], [2/3/2], [CE1,CE4],
+      [`doc-9.2`], [98], [10], [4], [3], [0], [15], [L/L], [1/1/1], [CE4,CE6], [Đ/Đ], [5/5/5\*], [—],
+      [`doc-9.3`], [81], [9], [0], [5], [0], [8], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-9.4`], [98], [10], [0], [6], [0], [9], [L/Đ], [4/4/5], [CE8], [Đ/Đ], [5/5/5], [—],
+      [`doc-9.5`], [117], [10], [6], [2], [1], [21], [L/L], [2/3/2], [CE1,CE2,CE4,CE6], [Đ/L], [2/2/2], [CE2],
+      [`doc-10.1`], [29], [4], [1], [2], [0], [4], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-10.2`], [242], [18], [5], [5], [0], [23], [L/L], [2/2/2], [CE1,CE6,CE2], [Đ/Đ], [3/4/2], [CE3,CE2],
+      [`doc-10.3`], [130], [11], [2], [4], [0], [14], [Đ/L], [2/2/1], [CE3,CE4], [Đ/Đ], [3/4/3\*], [CE3],
+      [`doc-10.4`], [118], [10], [1], [5], [0], [11], [L/Đ], [3/3/3], [CE3], [Đ/Đ], [3/4/3\*], [CE3],
+      [`doc-10.5`], [43], [5], [0], [2], [0], [4], [Đ/Đ], [4/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-10.6`], [30], [4], [1], [2], [0], [4], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-10.7`], [69], [8], [1], [5], [0], [8], [Đ/Đ], [4/4/4\*], [—], [Đ/Đ], [3/4/2\*], [CE3],
+      [`doc-10.8`], [77], [8], [1], [4], [0], [9], [Đ/Đ], [5/5/5], [—], [Đ/L], [3/4/2\*], [CE3],
+      [`doc-10.9`], [86], [8], [3], [2], [0], [11], [Đ/L], [2/2/2], [CE1,CE3], [Đ/Đ], [3/4/3], [CE3],
+      [`doc-10.10`], [107], [10], [2], [6], [0], [12], [Đ/Đ], [3/4/3], [CE1,CE3], [Đ/Đ], [4/5/4\*], [CE3],
+      [`doc-10.11`], [72], [9], [2], [3], [0], [10], [Đ/L], [2/3/2], [CE3,CE7], [Đ/Đ], [3/4/2], [CE3],
+      [`doc-10.12`], [51], [5], [1], [3], [0], [5], [Đ/Đ], [4/4/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-10.13`], [39], [3], [0], [2], [0], [2], [Đ/Đ], [5/5/5], [—], [Đ/Đ], [5/5/5], [—],
+      [`doc-10.14`], [117], [10], [5], [6], [0], [14], [L/L], [2/2/1], [CE3,CE2,CE4,CE7], [Đ/Đ], [4/5/5\*], [—],
+    )
+  }
+)
+
