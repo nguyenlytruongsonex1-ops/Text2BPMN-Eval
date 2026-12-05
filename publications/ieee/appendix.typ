@@ -1,9 +1,9 @@
-#import "@preview/charged-ieee:0.1.4": ieee
+#import "ieee_vi.typ": ieee
 
 #show: ieee.with(
-  title: [Phụ lục số liệu thực nghiệm: Đánh giá mô hình ngôn ngữ nhỏ trong Text-to-BPMN],
+  title: [Tài liệu bổ sung: Phụ lục số liệu thực nghiệm đánh giá mô hình ngôn ngữ nhỏ trong Text-to-BPMN],
   abstract: [
-    Tài liệu này tổng hợp toàn bộ bảng số liệu định lượng và dữ liệu thô từ giai đoạn chạy thử trên 45 văn bản PET v1.1 (90 bản cấu trúc JSON trung gian của `Qwen3.5-9B` và `Qwen3.5-27B`; mã cố định điểm SHA-256: `3cfd499aaa7a4b5d...4c087c01`). Mã nguồn và dữ liệu gốc được lưu trữ tại: #link("https://github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval")[github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval].
+    Tài liệu bổ sung này cung cấp toàn bộ bảng số liệu định lượng và bảng điểm thô cho báo cáo chính, từ giai đoạn chạy thử trên 45 văn bản PET v1.1 (90 bản cấu trúc JSON trung gian của `Qwen3.5-9B` và `Qwen3.5-27B`; mã cố định điểm SHA-256: `3cfd499aaa7a4b5d...4c087c01`). Mã nguồn và dữ liệu gốc được lưu trữ tại: #link("https://github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval")[github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval].
   ],
   authors: (
     (
@@ -12,13 +12,10 @@
       email: link("https://github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval")[github.com/nguyenlytruongsonex1-ops/Text2BPMN-Eval],
     ),
   ),
-  index-terms: ("Số liệu Thực nghiệm", "PET v1.1", "Qwen3.5-9B", "Qwen3.5-27B", "Text-to-BPMN"),
+  index-terms: ("tài liệu bổ sung", "số liệu thực nghiệm", "PET v1.1", "Qwen3.5-9B", "Qwen3.5-27B", "Text-to-BPMN"),
   paper-size: "a4",
   figure-supplement: [Fig.],
 )
-
-#set text(font: "Libertinus Serif", lang: "vi")
-#show raw: set text(font: "Courier New")
 
 = Hồ sơ năng lực và độ nhạy (N = 45)
 
@@ -197,7 +194,7 @@
   caption: [Bảng điểm chi tiết 45 văn bản PET v1.1 (9B và 27B, SHA-256 đã cố định)],
   placement: none,
   {
-    set text(size: 6.9pt)
+    set text(size: 7.2pt)
     table(
       columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, 1fr, auto, auto, 1fr),
       align: (left, right, right, right, right, center, right, center, center, left, center, center, left),
