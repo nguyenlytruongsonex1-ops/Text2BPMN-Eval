@@ -11,7 +11,7 @@
 ) = {
   set document(title: title, author: authors.map(author => author.name))
 
-  set text(font: "Libertinus Serif", size: 10pt, spacing: .35em, lang: "vi")
+  set text(font: "Noto Serif", size: 9.8pt, spacing: .28em, lang: "vi")
   set enum(numbering: "1)a)i)")
 
   // Tables & figures (Vietnamese IEEE labels: BẢNG / Hình)
@@ -38,11 +38,11 @@
     fig
   }
 
-  // Code blocks
+  // Unified font for inline code / identifiers
   show raw: set text(
-    font: "Courier New",
+    font: "Noto Serif",
     ligatures: false,
-    size: 1em / 0.85,
+    size: 1em,
     spacing: 100%,
   )
 
@@ -173,13 +173,13 @@
   // Abstract & Index Terms in Vietnamese
   if abstract != none {
     set par(spacing: 0.45em, leading: 0.45em)
-    set text(9pt, weight: 700, spacing: 140%)
+    set text(9pt, weight: 400, spacing: 110%)
 
-    [_Tóm tắt_---#h(weak: true, 0pt)#abstract]
+    [*_Tóm tắt_---*#abstract]
 
     if index-terms != () {
       parbreak()
-      [_Từ khóa_---#h(weak: true, 0pt)#index-terms.join[, ]]
+      [*_Từ khóa_---*#index-terms.join[, ]]
     }
     v(2pt)
   }
