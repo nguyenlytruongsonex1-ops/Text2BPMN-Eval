@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Python / Experiments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+
+# LaTeX / Build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
