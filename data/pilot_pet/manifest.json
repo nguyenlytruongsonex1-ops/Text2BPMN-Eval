@@ -1,0 +1,21 @@
+{
+  "dataset": "PET v1.1 (Bellan et al., 2022)",
+  "source": "https://github.com/patriziobellan86/PETv1.1",
+  "prepared_at_utc": "2026-12-05T09:20:42.324177+00:00",
+  "num_documents": 45,
+  "raw_relations_sha256": "bfb71816cc9782cb7197f106643935bd973a8376ca736db51e28f8e72b8d9708",
+  "processed_file": "data/pilot_pet/pet_45_processed.jsonl",
+  "processed_sha256": "9b94b2464f778156a56615250656d56f1847331307eb8d576da7a3ce9c87d384",
+  "summary_stats": {
+    "avg_words_F1": 151.36,
+    "avg_activities_F2": 11.16,
+    "avg_gateways_F3": 2.78,
+    "avg_unique_roles_F4": 4.84,
+    "avg_flow_relations_F6": 15.0,
+    "docs_with_xor": 36,
+    "docs_with_and": 8,
+    "docs_with_loop_signal": 13,
+    "docs_with_gold_cycle": 3,
+    "docs_multi_role": 44
+  }
+}

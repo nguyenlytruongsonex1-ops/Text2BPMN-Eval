@@ -96,13 +96,13 @@ Hình 1 mô tả luồng xử lý và đánh giá độc lập giữa hai mô h�
 ## IV. Khung Đánh giá và Phân loại Lỗi
 
 ### A. Ba Nguồn Bằng chứng và 5 Chiều Chất lượng
-Khung đánh giá phân biệt ba nguồn bằng chứng theo mức độ xác định: (1) **bằng chứng kiểm tra bằng mã** (tính hợp lệ JSON IR, chuyển đổi BPMN XML và thuộc tính đồ thị), (2) **bằng chứng đối chiếu trực tiếp** (văn bản nguồn và chú giải tham chiếu khi có), và (3) **nhận định của mô hình chấm điểm ẩn danh (LLM Judge)** theo rubric cố định cho các tiêu chí ngữ nghĩa và hành vi phức tạp. Bảng 1 tóm tắt 5 chiều đánh giá `Q1–Q5`.
+Khung đánh giá phân biệt ba nguồn bằng chứng theo mức độ xác định: (1) **bằng chứng kiểm tra bằng mã trực tiếp trên JSON IR** (tính hợp lệ lược đồ, toàn vẹn tham chiếu và thuộc tính đồ thị), (2) **bằng chứng đối chiếu trực tiếp** (văn bản nguồn và chú giải tham chiếu khi có), và (3) **nhận định của mô hình chấm điểm ẩn danh (LLM Judge)** theo rubric cố định cho các tiêu chí ngữ nghĩa và hành vi phức tạp. Việc dịch xác định từ JSON IR sang BPMN 2.0 XML được tách thành một mô-đun mã độc lập và kiểm chứng bằng *unit test*, giúp khung đánh giá tập trung hoàn toàn vào chất lượng JSON IR do mô hình sinh ra. Bảng 1 tóm tắt 5 chiều đánh giá `Q1–Q5`.
 
-**Bảng 1: Tổng hợp 5 chiều đánh giá chất lượng mô hình BPMN**
+**Bảng 1: Tổng hợp 5 chiều đánh giá chất lượng trên JSON IR**
 
 | Chiều | Cơ sở kế thừa | Phạm vi đo lường | Vai trò trong khung |
 | :--- | :--- | :--- | :--- |
-| **Q1 – Tính hợp lệ kỹ thuật** *(Validity)* | BEF4LLM | Hợp lệ lược đồ JSON IR, trường bắt buộc, chuyển đổi BPMN XML thành công. | Điều kiện kỹ thuật tiên quyết |
+| **Q1 – Tính hợp lệ kỹ thuật** *(Validity)* | BEF4LLM | Hợp lệ cú pháp JSON IR, đủ trường bắt buộc, toàn vẹn tham chiếu ID. | Điều kiện kỹ thuật tiên quyết |
 | **Q2 – Cú pháp** *(Syntactic)* | SIQ, BEF4LLM | Nút bắt đầu/kết thúc, liên kết luồng, nút cô lập, tính liên thông đồ thị. | Điều kiện kỹ thuật tiên quyết |
 | **Q3 – Ngữ nghĩa** *(Semantic)* | SEQUAL, BEF4LLM | 5 thành phần `S1–S5`: đủ hoạt động, không thêm sai, đúng điều kiện, đúng vai trò, đúng trình tự. | **Biến kết quả chính** |
 | **Q4 – Tính dễ đọc – dễ hiểu** *(Pragmatic)* | SIQ, BEF4LLM | Độ rõ nhãn, quy mô mô hình, mật độ liên kết, độ phức tạp cổng điều khiển. | Phân tích bổ sung *(đại diện cấu trúc)* |
@@ -130,7 +130,7 @@ Phục vụ RQ1.3, khung đề xuất 8 mã lỗi nghiêm trọng (Bảng 2). M�
 
 ### C. Quy trình Chấm Ẩn danh, Cố định Điểm và Kiểm chứng Phép đo
 Để giảm thiểu thiên lệch xác nhận, **mô hình chấm điểm ẩn danh (LLM Judge)** sử dụng rubric cố định và được tách khỏi mô hình sinh IR khi khả thi. Quy trình gồm 8 bước nghiêm ngặt:
-1. Kiểm tra tự động tính hợp lệ JSON IR, BPMN XML và đồ thị bằng mã (`Q1`, `Q2`).
+1. Kiểm tra tự động tính hợp lệ lược đồ, toàn vẹn tham chiếu và cú pháp đồ thị trực tiếp trên **JSON IR** bằng mã (`Q1`, `Q2`).
 2. Ẩn danh hoàn toàn nguồn gốc mô hình sinh (`9B` hay `27B`).
 3. Chấm điểm độc lập từng JSON IR theo văn bản nguồn và chú giải (nếu có).
 4. Đánh giá chi tiết các tiêu chí ngữ nghĩa (`Q3`), tính dễ đọc – dễ hiểu (`Q4`) và hành vi (`Q5`).

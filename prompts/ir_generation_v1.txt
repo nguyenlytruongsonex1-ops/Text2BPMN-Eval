@@ -1,0 +1,45 @@
+You are a Business Process Modeling expert. Convert the following natural-language business process description into a structured JSON Intermediate Representation (JSON IR) for BPMN 2.0.
+
+INSTRUCTIONS:
+1. Extract all business roles/actors, activities, control-flow gateways (XOR for exclusive choices/branches, AND for parallel execution), loops, sequence flows, and end events.
+2. Follow BPMN control-flow semantics faithfully:
+   - Use "START" as the single start node ID in sequence_flows.
+   - Use "END_1", "END_2", ... as end event IDs in end_events and sequence_flows.
+   - Use "R1", "R2", ... for roles; "A1", "A2", ... for activities; "G1", "G2", ... for gateways; "L1", "L2", ... for loops.
+   - Pair split gateways with corresponding join gateways whenever branches merge back into a shared downstream step.
+   - Graph connectivity rules (strict):
+     * Every declared activity and gateway MUST be used in sequence_flows (no unused or isolated nodes).
+     * Every activity and gateway MUST be reachable from "START" and MUST have a directed path to at least one "END_k" event.
+     * Every "split" gateway MUST have at least 2 outgoing sequence_flows; every "join" gateway MUST have at least 2 incoming sequence_flows.
+   - Distinguish parallel execution (AND: activities performed simultaneously / concurrently / in parallel / in the meantime) from exclusive choices (XOR: if/else, either/or, depending on condition) and sequential steps.
+   - Explicitly represent loops both in the "loops" array and via the backward edge in "sequence_flows".
+   - If an activity has no explicit role in the text, set "role_id" to null.
+   - Every role, activity, gateway, loop, and sequence_flow MUST include a concise verbatim "evidence" quote from the source text.
+3. Return ONLY a single valid JSON object strictly matching the schema below. Do not include any markdown fences, explanations, or extra keys.
+
+REQUIRED JSON SCHEMA:
+{
+  "process_id": "<exact process_id provided>",
+  "roles": [
+    {"id": "R1", "name": "<role name>", "evidence": "<exact quote>"}
+  ],
+  "activities": [
+    {"id": "A1", "name": "<concise verb-noun activity>", "role_id": "R1 or null", "evidence": "<exact quote>"}
+  ],
+  "gateways": [
+    {"id": "G1", "type": "XOR or AND", "role": "split or join", "condition": "<condition or null>", "evidence": "<exact quote>"}
+  ],
+  "loops": [
+    {"id": "L1", "entry": "<node id>", "exit_condition": "<condition to exit loop>", "body": ["A2"], "evidence": "<exact quote>"}
+  ],
+  "sequence_flows": [
+    {"from": "START", "to": "A1", "condition": null, "evidence": "<exact quote>"},
+    {"from": "A1", "to": "END_1", "condition": null, "evidence": "<exact quote>"}
+  ],
+  "end_events": ["END_1"]
+}
+
+PROCESS ID: {{PROCESS_ID}}
+
+PROCESS DESCRIPTION:
+{{PROCESS_TEXT}}

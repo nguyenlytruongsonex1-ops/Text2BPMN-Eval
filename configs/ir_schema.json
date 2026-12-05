@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text2BPMN Intermediate Representation (JSON IR v1)",
+  "description": "Structured JSON intermediate representation for Text-to-BPMN evaluation with mandatory source text evidence.",
+  "type": "object",
+  "required": [
+    "process_id",
+    "roles",
+    "activities",
+    "gateways",
+    "loops",
+    "sequence_flows",
+    "end_events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "process_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[0-9]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role_id", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^A[0-9]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "role_id": { "type": ["string", "null"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gateways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "role", "condition", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^G[0-9]+$" },
+          "type": { "type": "string", "enum": ["XOR", "AND"] },
+          "role": { "type": "string", "enum": ["split", "join"] },
+          "condition": { "type": ["string", "null"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entry", "exit_condition", "body", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^L[0-9]+$" },
+          "entry": { "type": "string", "minLength": 1 },
+          "exit_condition": { "type": "string", "minLength": 1 },
+          "body": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sequence_flows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "condition", "evidence"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "condition": { "type": ["string", "null"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "end_events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^END_[0-9]+$"
+      }
+    }
+  }
+}

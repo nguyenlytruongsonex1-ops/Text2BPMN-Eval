@@ -1,0 +1,76 @@
+{
+  "experiment_name": "Text2BPMN_SLM_Eval_RQ1",
+  "protocol_version": "1.0.0",
+  "provider": {
+    "name": "openrouter",
+    "base_url_env": "OPENROUTER_BASE_URL",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "default_base_url": "https://openrouter.ai/api/v1"
+  },
+  "generation": {
+    "prompt_file": "prompts/ir_generation_v1.txt",
+    "ir_schema_file": "configs/ir_schema.json",
+    "models": {
+      "qwen3.5-9b": {
+        "role": "primary_slm",
+        "model_id": "qwen/qwen3.5-9b",
+        "context_length": 262144
+      },
+      "qwen3.5-27b": {
+        "role": "same_family_control",
+        "model_id": "qwen/qwen3.5-27b",
+        "context_length": 262144
+      }
+    },
+    "params": {
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "repetition_penalty": 1.05,
+      "max_tokens": 8192,
+      "seed": 42,
+      "num_runs": 1,
+      "reasoning": {
+        "enabled": false
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "blind_judge": {
+    "prompt_file": "prompts/llm_judge_rubric_v1.txt",
+    "model_id": "google/gemini-3.8-flash",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 24000,
+      "seed": 42,
+      "reasoning": {
+        "effort": "high"
+      },
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "blinding_seed": 42,
+    "stability_check_subset_size": 10,
+    "stability_check_repeats": 2,
+    "manual_spot_check_size": 12
+  },
+  "evaluation_thresholds": {
+    "good_ir_q3_min": 4,
+    "good_ir_q5_min": 4,
+    "sensitivity_thresholds": [3, 4, 5]
+  },
+  "datasets": {
+    "pilot_pet": {
+      "name": "PET v1.1 (Bellan et al., 2022)",
+      "source": "https://github.com/patriziobellan86/PETv1.1",
+      "processed_file": "data/pilot_pet/pet_45_processed.jsonl"
+    },
+    "main_study": {
+      "name": "Independent Stratified Main Study",
+      "processed_file": "data/main_study/main_study.jsonl"
+    }
+  }
+}
