@@ -6,7 +6,7 @@
 <style>
   @page {
     size: A4 portrait;
-    margin: 10mm 14mm 9mm 14mm;
+    margin: 12mm 15mm 11mm 15mm;
   }
   * { box-sizing: border-box; }
   body {
@@ -21,41 +21,41 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 274mm;
+    height: 272mm;
   }
 
-  /* Top ~58%: Problem framing extracted from Section I (Introduction) */
+  /* Top: Problem framing & Introduction */
   .top-section {
     flex: 0 0 auto;
   }
   .kicker {
-    font-size: 7.4pt;
+    font-size: 7.5pt;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: #2563EB;
     font-weight: 700;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   h1 {
-    font-size: 15.2pt;
-    line-height: 1.2;
+    font-size: 15.8pt;
+    line-height: 1.22;
     font-weight: 700;
     color: #0F172A;
-    margin: 0 0 4px 0;
+    margin: 0 0 5px 0;
   }
   .subtitle {
-    font-size: 9.8pt;
+    font-size: 10pt;
     font-weight: 500;
     color: #1E3A5F;
-    margin: 0 0 8px 0;
-    padding-bottom: 6px;
+    margin: 0 0 10px 0;
+    padding-bottom: 7px;
     border-bottom: 2px solid #1E3A5F;
   }
   .intro-body p {
-    font-size: 8.8pt;
-    line-height: 1.4;
+    font-size: 9.2pt;
+    line-height: 1.46;
     color: #1E293B;
-    margin: 0 0 6px 0;
+    margin: 0 0 8px 0;
     text-align: justify;
   }
   .question-highlight {
@@ -63,14 +63,14 @@
     font-weight: 600;
   }
   .contrib-list {
-    margin: 3px 0 0 0;
-    padding-left: 16px;
+    margin: 4px 0 0 0;
+    padding-left: 17px;
   }
   .contrib-list li {
-    font-size: 8.5pt;
-    line-height: 1.36;
+    font-size: 8.9pt;
+    line-height: 1.42;
     color: #1E293B;
-    margin-bottom: 3.5px;
+    margin-bottom: 5px;
     text-align: justify;
   }
   .contrib-label {
@@ -78,31 +78,31 @@
     color: #0F172A;
   }
 
-  /* Bottom ~42%: Architecture & Key takeaways */
+  /* Bottom: Minimal Architecture */
   .bottom-section {
-    margin-top: 4px;
-    padding-top: 8px;
+    margin-top: 6px;
+    padding-top: 10px;
     border-top: 1.5px solid #CBD5E1;
   }
   .sec-heading {
-    font-size: 10.2pt;
+    font-size: 10.4pt;
     font-weight: 700;
     color: #1E3A5F;
     border-left: 4px solid #2563EB;
     padding-left: 8px;
-    margin: 0 0 6px 0;
+    margin: 0 0 8px 0;
   }
   .diagram-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 7px;
-    padding: 6px 8px 5px 8px;
-    margin-bottom: 6px;
+    padding: 10px 10px 8px 10px;
+    margin-bottom: 8px;
   }
   .notes-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    gap: 8px;
     margin-top: 4px;
   }
   .note-box {
@@ -110,25 +110,25 @@
     border: 1px solid #E2E8F0;
     border-top: 2.5px solid #1E3A5F;
     border-radius: 5px;
-    padding: 6px 8px;
-    font-size: 7.8pt;
-    line-height: 1.35;
+    padding: 7px 9px;
+    font-size: 8pt;
+    line-height: 1.38;
     color: #334155;
   }
   .note-title {
     display: block;
     color: #0F172A;
-    font-size: 8.1pt;
+    font-size: 8.3pt;
     font-weight: 700;
     margin-bottom: 2px;
   }
   .footer {
-    margin-top: 6px;
-    padding-top: 5px;
+    margin-top: 8px;
+    padding-top: 6px;
     border-top: 1px solid #E2E8F0;
     display: flex;
     justify-content: space-between;
-    font-size: 7.2pt;
+    font-size: 7.4pt;
     color: #64748B;
   }
 </style>
@@ -145,69 +145,65 @@
 
       <p>Nghiên cứu này khảo sát câu hỏi đó qua bài toán Text-to-BPMN — chuyển đổi văn bản mô tả quy trình nghiệp vụ thành mô hình quy trình chuẩn BPMN 2.0 (gồm các hoạt động, vai trò, rẽ nhánh, song song và vòng lặp). Đây là bài toán đòi hỏi suy luận chặt chẽ vì một sơ đồ đúng định dạng kỹ thuật vẫn có thể sai bản chất nghiệp vụ. Chẳng hạn, văn bản quy định <em>“kiểm tra giấy tờ và kiểm tra lệ phí song song trước khi phê duyệt”</em>; nếu mô hình xếp hai bước này chạy nối tiếp, sơ đồ vẫn đủ tên bước và hợp lệ hoàn toàn về cú pháp đồ thị, nhưng đã sai hành vi thực thi.</p>
 
-      <p>Nhiều nghiên cứu gần đây cho thấy mô hình lớn và mô hình nhỏ sau khi tinh chỉnh (<em>fine-tuning</em>) có thể sinh BPMN tốt nhờ dùng định dạng trung gian. Tuy nhiên, khi triển khai nội bộ ban đầu, phần lớn tổ chức dùng mô hình sẵn có với prompt tổng quát mà không tinh chỉnh do thiếu dữ liệu gán nhãn và nguồn lực huấn luyện. Ngoài ra, khi dùng mô hình ngôn ngữ khác làm bộ chấm tự động (<em>LLM-as-a-Judge</em>), thiên lệch về quy mô hoặc thứ tự so sánh có thể làm sai lệch kết quả nếu thiếu cơ chế kiểm soát.</p>
+      <p>Nhiều nghiên cứu gần đây cho thấy mô hình lớn và mô hình nhỏ sau khi tinh chỉnh (<em>fine-tuning</em>) có thể sinh BPMN tốt nhờ dùng định dạng trung gian. Tuy nhiên, khi triển khai nội bộ ban đầu, phần lớn tổ chức dùng mô hình sẵn có với prompt tổng quát mà không tinh chỉnh do thiếu dữ liệu gán nhãn và nguồn lực huấn luyện.</p>
 
       <p>Vì vậy, mục tiêu của nghiên cứu là xây dựng và kiểm chứng một khung đánh giá minh bạch, tái lập được cho mô hình ngôn ngữ nhỏ trong Text-to-BPMN, tập trung trả lời câu hỏi trọng tâm (RQ1): <em>Những đặc trưng cấu trúc và mức độ phức tạp nào của quy trình gắn với năng lực và giới hạn của mô hình nhỏ không tinh chỉnh?</em> Ba đóng góp chính gồm:</p>
 
       <ol class="contrib-list">
-        <li><span class="contrib-label">D1 — Pipeline cấu trúc JSON trung gian (IR) tách biệt khỏi BPMN XML và đối chứng cùng họ:</span> Dùng cặp Qwen3.5-9B (chính) và Qwen3.5-27B (đối chứng cùng họ) chạy không tinh chỉnh với cùng cấu hình để sinh JSON IR có dẫn chứng nguồn; tách bước dịch sang BPMN 2.0 XML thành mô-đun kiểm thử độc lập.</li>
-        <li><span class="contrib-label">D2 — Khung đánh giá 5 chiều chống thiên lệch và bảng 8 lỗi nghiêm trọng:</span> Chấm trực tiếp JSON IR trên 5 chiều (trọng tâm ngữ nghĩa Q3 và hành vi theo văn bản Q5), áp dụng quy trình 3 bước ẩn danh → cố định điểm (SHA-256) → mở tên khoanh vùng khác biệt, kèm danh mục CE1–CE8 và nhãn chưa đủ căn cứ kết luận (Uncertain).</li>
+        <li><span class="contrib-label">D1 — Pipeline JSON IR tách biệt BPMN XML và đối chứng cùng họ:</span> Dùng cặp Qwen3.5-9B (chính) và Qwen3.5-27B (đối chứng cùng họ) chạy không tinh chỉnh với cùng cấu hình để sinh cấu trúc JSON trung gian (IR) có dẫn chứng nguồn; tách bước dịch sang BPMN 2.0 XML thành mô-đun kiểm thử độc lập.</li>
+        <li><span class="contrib-label">D2 — Khung đánh giá 5 chiều và bảng 8 lỗi nghiêm trọng:</span> Chấm trực tiếp JSON IR trên 5 chiều chất lượng (trọng tâm độ đúng ngữ nghĩa Q3 và hành vi theo văn bản Q5), kèm danh mục 8 lỗi CE1–CE8 và nhãn chưa đủ căn cứ kết luận (Uncertain).</li>
         <li><span class="contrib-label">D3 — Kiểm chứng thực nghiệm trên 45 văn bản PET v1.1:</span> Cung cấp hồ sơ năng lực, 3 vùng ngưỡng vận hành giữa 9B và 27B, phân bố lỗi thực tế và bộ mã tái lập công khai trên GitHub.</li>
       </ol>
     </div>
   </div>
 
   <div class="bottom-section">
-    <div class="sec-heading">Khung đánh giá &amp; cơ chế chống thiên lệch</div>
+    <div class="sec-heading">Kiến trúc khung đánh giá</div>
     <div class="diagram-card">
-      <svg width="100%" viewBox="0 0 640 256" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
+      <svg width="100%" viewBox="0 0 640 218" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
           </marker>
         </defs>
 
-        <!-- Input -->
-        <rect x="155" y="4" width="330" height="33" rx="6" fill="#F1F5F9" stroke="#1E3A5F" stroke-width="1.3"/>
-        <text x="320" y="18" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">Văn bản quy trình đầu vào (Process Text)</text>
-        <text x="320" y="31" text-anchor="middle" font-size="8.2" fill="#475569">Cùng prompt tổng quát · Cùng cấu hình cố định · Không tinh chỉnh</text>
+        <!-- Row 1: Input -->
+        <rect x="210" y="6" width="220" height="28" rx="6" fill="#1E3A5F"/>
+        <text x="320" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Văn bản quy trình (PET v1.1)</text>
 
         <!-- Split arrows -->
-        <path d="M 240 37 L 240 50 L 165 50 L 165 61" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
-        <path d="M 400 37 L 400 50 L 475 50 L 475 61" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+        <path d="M 270 34 L 270 46 L 170 46 L 170 55" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+        <path d="M 370 34 L 370 46 L 470 46 L 470 55" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
 
-        <!-- 9B & 27B -->
-        <rect x="45" y="63" width="240" height="37" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
-        <text x="165" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#1D4ED8">Qwen3.5-9B (Mô hình nhỏ chính)</text>
-        <text x="165" y="92" text-anchor="middle" font-size="8.2" fill="#334155">Sinh JSON IR (9B) kèm dẫn chứng nguồn</text>
+        <!-- Row 2: Models -> JSON IR -->
+        <rect x="55" y="57" width="230" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="170" y="72.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1D4ED8">Qwen3.5-9B (SLM chính)</text>
+        <text x="170" y="85.5" text-anchor="middle" font-size="8.2" fill="#334155">Sinh JSON IR (9B) + evidence</text>
 
-        <rect x="355" y="63" width="240" height="37" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
-        <text x="475" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Qwen3.5-27B (Đối chứng cùng họ)</text>
-        <text x="475" y="92" text-anchor="middle" font-size="8.2" fill="#334155">Sinh JSON IR (27B) kèm dẫn chứng nguồn</text>
+        <rect x="355" y="57" width="230" height="36" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+        <text x="470" y="72.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F766E">Qwen3.5-27B (Đối chứng)</text>
+        <text x="470" y="85.5" text-anchor="middle" font-size="8.2" fill="#334155">Sinh JSON IR (27B) + evidence</text>
 
-        <!-- Converge to Step 1 -->
-        <path d="M 165 100 L 165 112 L 270 112 L 270 120" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
-        <path d="M 475 100 L 475 112 L 370 112 L 370 120" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+        <!-- Converge -->
+        <path d="M 170 93 L 170 106 L 275 106 L 275 114" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+        <path d="M 470 93 L 470 106 L 365 106 L 365 114" fill="none" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
 
-        <!-- Step 1: Blind 5-dim -->
-        <rect x="30" y="122" width="580" height="43" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
-        <rect x="30" y="122" width="128" height="43" rx="5" fill="#1E3A5F"/>
-        <text x="94" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">BƯỚC 1 · ẨN DANH</text>
-        <text x="94" y="154" text-anchor="middle" font-size="7.9" fill="#CBD5E1">Che tên → Mẫu A / B</text>
-        <text x="380" y="139" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0F172A">Chấm 5 chiều độc lập cho từng JSON IR (1 lượt chấm duy nhất)</text>
-        <text x="380" y="154" text-anchor="middle" font-size="8.1" fill="#475569">Mã (Q1, Q2, Q4) + Văn bản/Chú giải + LLM Judge theo rubric → Trọng tâm Ngữ nghĩa (Q3) &amp; Hành vi (Q5)</text>
+        <!-- Row 3: 5-dim evaluation -->
+        <rect x="55" y="116" width="530" height="40" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <text x="320" y="133" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F172A">Đánh giá trực tiếp JSON IR · 5 chiều (Q1–Q5) &amp; 8 lỗi (CE1–CE8)</text>
+        <text x="320" y="147.5" text-anchor="middle" font-size="8.2" fill="#475569">Mã kiểm tra (Q1, Q2)  ·  Đối chiếu văn bản  ·  LLM Judge (Q3 Ngữ nghĩa, Q4 Dễ đọc, Q5 Hành vi)</text>
 
-        <line x1="320" y1="165" x2="320" y2="177" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
+        <!-- Arrow to outputs -->
+        <line x1="210" y1="156" x2="210" y2="173" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
 
-        <!-- Step 2: Lock SHA-256 -->
-        <rect x="95" y="179" width="450" height="27" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
-        <text x="320" y="196" text-anchor="middle" font-size="9.3" font-weight="700" fill="#92400E">BƯỚC 2 · CỐ ĐỊNH ĐIỂM (Đóng băng điểm &amp; lỗi bằng SHA-256 — không sửa lại)</text>
+        <!-- Row 4: Output + Decoupled XML -->
+        <rect x="55" y="175" width="310" height="34" rx="6" fill="#F1F5F9" stroke="#1E3A5F" stroke-width="1.2"/>
+        <text x="210" y="190" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F172A">Kết quả RQ1.1–RQ1.3</text>
+        <text x="210" y="202.5" text-anchor="middle" font-size="8" fill="#475569">Hồ sơ năng lực · 3 vùng ngưỡng · Phân bố lỗi</text>
 
-        <line x1="320" y1="206" x2="320" y2="218" stroke="#334155" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <!-- Step 3: Unblind Diff -->
-        <rect x="55" y="220" width="530" height="29" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-        <text x="320" y="238" text-anchor="middle" font-size="9" fill="#0F172A"><tspan font-weight="700">BƯỚC 3 · MỞ TÊN &amp; KHOANH VÙNG KHÁC BIỆT:</tspan> Dùng 27B chỉ chỗ khác → xác minh lại bằng văn bản &amp; rubric</text>
+        <rect x="385" y="175" width="200" height="34" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <text x="485" y="190" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">Mô-đun tách biệt</text>
+        <text x="485" y="202.5" text-anchor="middle" font-size="7.9" fill="#475569">JSON IR → BPMN 2.0 XML (Unit test)</text>
       </svg>
     </div>
 
@@ -221,8 +217,8 @@
         Khi có từ 4 cổng trở lên (F3 ≥ 4), 9B đạt 0% Good IR; yếu nhất ở cấu trúc song song AND (1,89 so với 3,80) và rẽ nhánh XOR.
       </div>
       <div class="note-box">
-        <span class="note-title">Vai trò thực sự của 27B</span>
-        Không coi 27B là đáp án chuẩn tuyệt đối (có 2/45 ca chỉ 9B đạt chuẩn); 27B chỉ giúp khoanh vùng khác biệt sau khi cố định điểm.
+        <span class="note-title">Đối chứng cùng họ (9B vs 27B)</span>
+        Dùng 27B làm mốc đối chứng cùng kiến trúc (giảm 54% tổng lượt lỗi), không coi 27B là đáp án chuẩn tuyệt đối.
       </div>
     </div>
 
