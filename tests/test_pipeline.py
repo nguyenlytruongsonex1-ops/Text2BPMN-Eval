@@ -4,9 +4,10 @@ import json
 import unittest
 import xml.etree.ElementTree as ET
 
-from src.analyze_results import is_good_ir, mcnemar_exact_pvalue, spearman_corr
+from src.analyze_results import is_good_ir, mcnemar_exact_pvalue, spearman_corr, wilson_ci_95
 from src.ir_to_bpmn import BPMN_NS, ir_to_bpmn_xml
 from src.ir_validator import evaluate_code_dimensions
+from src.prepare_pet import _count_merged_gateways
 
 
 SAMPLE_PARALLEL_IR = {
@@ -148,6 +149,37 @@ class TestStatistics(unittest.TestCase):
     def test_mcnemar_exact_pvalue(self) -> None:
         self.assertAlmostEqual(mcnemar_exact_pvalue(9, 2), 0.0654, places=4)
         self.assertEqual(mcnemar_exact_pvalue(0, 0), 1.0)
+
+    def test_wilson_ci_95(self) -> None:
+        lo, hi = wilson_ci_95(15, 45)
+        self.assertGreater(lo, 0.20)
+        self.assertLess(lo, 0.22)
+        self.assertGreater(hi, 0.47)
+        self.assertLess(hi, 0.49)
+        lo0, hi0 = wilson_ci_95(0, 12)
+        self.assertEqual(lo0, 0.0)
+        self.assertGreater(hi0, 0.20)
+
+    def test_same_gateway_merging(self) -> None:
+        spans = [
+            {"type": "XOR Gateway", "text": "If", "head_sentence_id": 1, "head_word_id": 0},
+            {"type": "XOR Gateway", "text": "Otherwise", "head_sentence_id": 2, "head_word_id": 0},
+            {"type": "AND Gateway", "text": "Meanwhile", "head_sentence_id": 3, "head_word_id": 0},
+        ]
+        rels = [
+            {
+                "relation-type": "same gateway",
+                "source-head-sentence-ID": 1,
+                "source-head-word-ID": 0,
+                "target-head-sentence-ID": 2,
+                "target-head-word-ID": 0,
+            }
+        ]
+        res = _count_merged_gateways(spans, rels)
+        self.assertEqual(res["merged_total"], 2)
+        self.assertEqual(res["merged_xor"], 1)
+        self.assertEqual(res["merged_and"], 1)
+        self.assertEqual(res["same_gateway_edges"], 1)
 
 
 if __name__ == "__main__":

@@ -56,7 +56,7 @@ def spearman_corr(xs: List[float], ys: List[float]) -> Tuple[Optional[float], Op
 
 
 def bootstrap_spearman_ci(
-    xs: List[float], ys: List[float], n_boot: int = 500, seed: int = 42
+    xs: List[float], ys: List[float], n_boot: int = 2000, seed: int = 42
 ) -> Tuple[Optional[float], Optional[float]]:
     n = len(xs)
     if n < 5:
@@ -101,6 +101,19 @@ def mcnemar_exact_pvalue(b: int, c: int) -> float:
     k = min(b, c)
     tail = sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)
     return round(min(1.0, 2.0 * tail), 4)
+
+
+def wilson_ci_95(k: int, n: int) -> List[float]:
+    """95% Wilson score confidence interval for a binomial proportion k/n."""
+    if n <= 0:
+        return [0.0, 0.0]
+    z = 1.959963984540054
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z / denom) * math.sqrt((p * (1.0 - p) + z2 / (4.0 * n)) / n)
+    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
 
 
 def analyze_dataset(dataset_key: str) -> Path:
@@ -158,9 +171,10 @@ def analyze_dataset(dataset_key: str) -> Path:
                 "constructs": constructs,
                 "F1": feats.get("F1_text_length_words"),
                 "F2": feats.get("F2_num_activities"),
-                "F3": feats.get("F3_num_gateways_xor_and"),
-                "F3_xor": feats.get("F3_num_xor"),
-                "F3_and": feats.get("F3_num_and"),
+                "F3": feats.get("F3_num_gateways_merged", feats.get("F3_num_gateways_xor_and")),
+                "F3_mentions": feats.get("F3_num_gateways_mentions", feats.get("F3_num_gateways_xor_and")),
+                "F3_xor": feats.get("F3_num_xor_merged", feats.get("F3_num_xor")),
+                "F3_and": feats.get("F3_num_and_merged", feats.get("F3_num_and")),
                 "F4": feats.get("F4_num_unique_roles"),
                 "F5": 1 if feats.get("F5_has_loop_cue") else 0,
                 "F6": feats.get("F6_num_flow_relations"),
@@ -171,7 +185,7 @@ def analyze_dataset(dataset_key: str) -> Path:
     csv_path = reports_dir / "evaluation_scores_table.csv"
     fieldnames = [
         "process_id", "model_alias", "q1", "q2", "q3", "s1", "s2", "s3", "s4", "s5",
-        "q4_clarity", "q5", "has_ce", "has_uncertain", "F1", "F2", "F3", "F4", "F5", "F6",
+        "q4_clarity", "q5", "has_ce", "has_uncertain", "F1", "F2", "F3", "F3_mentions", "F4", "F5", "F6",
     ]
     with csv_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
@@ -258,23 +272,33 @@ def analyze_dataset(dataset_key: str) -> Path:
             "q5_mean": _mean([r["q5"] for r in sub if isinstance(r["q5"], (int, float))]),
             "uncertain_rate": round(sum(1 for r in sub if r["has_uncertain"]) / n, 4) if n else 0.0,
             "good_ir_sensitivity": good_ir_sens,
+            "good_ir_ci95": wilson_ci_95(len(good_default), n),
+            "confirmed_good_ir": {
+                "count": len(good_excl_unc),
+                "rate": round(len(good_excl_unc) / n, 4) if n else 0.0,
+                "ci95": wilson_ci_95(len(good_excl_unc), n),
+            },
             "good_ir_excluding_uncertain": {
                 "count": len(good_excl_unc),
                 "rate": round(len(good_excl_unc) / n, 4) if n else 0.0,
+                "ci95": wilson_ci_95(len(good_excl_unc), n),
             },
             "construct_profile": construct_stats,
             "critical_error_counts": {f"CE{i}": ce_counter.get(f"CE{i}", 0) for i in range(1, 9)},
         }
 
     # --- Paired 2x2 comparison & exact McNemar test (9B vs 27B) ---
-    paired_2x2: Dict[str, Any] = {}
-    if "qwen3.5-9b" in aliases and "qwen3.5-27b" in aliases:
+    def _paired_2x2_for_pids(pids: List[str], require_confirmed: bool = False) -> Dict[str, Any]:
+        if "qwen3.5-9b" not in aliases or "qwen3.5-27b" not in aliases:
+            return {}
         both_good = only_27b = only_9b = both_fail = 0
-        for pid in sorted(docs_by_pid.keys()):
+        for pid in pids:
             if (pid, "qwen3.5-9b") not in by_pm or (pid, "qwen3.5-27b") not in by_pm:
                 continue
-            g9 = is_good_ir(by_pm[(pid, "qwen3.5-9b")], q3_min_default, q5_min_default)
-            g27 = is_good_ir(by_pm[(pid, "qwen3.5-27b")], q3_min_default, q5_min_default)
+            r9 = by_pm[(pid, "qwen3.5-9b")]
+            r27 = by_pm[(pid, "qwen3.5-27b")]
+            g9 = is_good_ir(r9, q3_min_default, q5_min_default) and (not require_confirmed or not r9["has_uncertain"])
+            g27 = is_good_ir(r27, q3_min_default, q5_min_default) and (not require_confirmed or not r27["has_uncertain"])
             if g9 and g27:
                 both_good += 1
             elif g27 and not g9:
@@ -283,7 +307,7 @@ def analyze_dataset(dataset_key: str) -> Path:
                 only_9b += 1
             else:
                 both_fail += 1
-        paired_2x2 = {
+        return {
             "both_good": both_good,
             "only_27b_good": only_27b,
             "only_9b_good": only_9b,
@@ -291,53 +315,93 @@ def analyze_dataset(dataset_key: str) -> Path:
             "mcnemar_exact_two_sided_p": mcnemar_exact_pvalue(only_27b, only_9b),
         }
 
-    # --- Exploratory complexity threshold slices (separate F3, separate F1, and combined OR union) ---
+    all_pids = sorted(docs_by_pid.keys())
+    paired_2x2 = _paired_2x2_for_pids(all_pids, require_confirmed=False)
+    paired_2x2_confirmed = _paired_2x2_for_pids(all_pids, require_confirmed=True)
+
+    # --- Exploratory complexity slices (merged F3, F1, sensitivity F1, OR union) ---
     def _slice_stats(pids: List[str]) -> Dict[str, Any]:
-        out: Dict[str, Any] = {"n": len(pids)}
+        n_s = len(pids)
+        out: Dict[str, Any] = {"n": n_s}
         for a in aliases:
-            cnt = sum(
-                1 for pid in pids
-                if (pid, a) in by_pm and is_good_ir(by_pm[(pid, a)], q3_min_default, q5_min_default)
-            )
-            out[a] = {"count": cnt, "rate": round(cnt / len(pids), 4) if pids else 0.0}
+            recs_s = [by_pm[(pid, a)] for pid in pids if (pid, a) in by_pm]
+            g_cnt = sum(1 for r in recs_s if is_good_ir(r, q3_min_default, q5_min_default))
+            c_cnt = sum(1 for r in recs_s if is_good_ir(r, q3_min_default, q5_min_default) and not r["has_uncertain"])
+            out[a] = {
+                "good_count": g_cnt,
+                "good_rate": round(g_cnt / n_s, 4) if n_s else 0.0,
+                "good_ci95": wilson_ci_95(g_cnt, n_s),
+                "confirmed_count": c_cnt,
+                "confirmed_rate": round(c_cnt / n_s, 4) if n_s else 0.0,
+                "confirmed_ci95": wilson_ci_95(c_cnt, n_s),
+                "q3_mean": _mean([r["q3"] for r in recs_s if isinstance(r["q3"], (int, float))]),
+                "q5_mean": _mean([r["q5"] for r in recs_s if isinstance(r["q5"], (int, float))]),
+            }
+        out["paired_2x2"] = _paired_2x2_for_pids(pids, require_confirmed=False)
+        out["paired_2x2_confirmed"] = _paired_2x2_for_pids(pids, require_confirmed=True)
         return out
 
+    def _f3m(d: Dict[str, Any]) -> int:
+        cf = d.get("complexity_features") or {}
+        return int(cf.get("F3_num_gateways_merged", cf.get("F3_num_gateways_xor_and") or 0))
+
+    def _f3raw(d: Dict[str, Any]) -> int:
+        cf = d.get("complexity_features") or {}
+        return int(cf.get("F3_num_gateways_mentions", cf.get("F3_num_gateways_xor_and") or 0))
+
+    def _f1(d: Dict[str, Any]) -> int:
+        cf = d.get("complexity_features") or {}
+        return int(cf.get("F1_text_length_words") or 0)
+
     threshold_slices = {
-        "F3_le_1": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 1]),
-        "F3_2_to_3": _slice_stats([pid for pid, d in docs_by_pid.items() if 2 <= ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 3]),
-        "F3_ge_4": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) >= 4]),
-        "F1_le_80": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 80]),
-        "F1_81_to_140": _slice_stats([pid for pid, d in docs_by_pid.items() if 81 <= ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 140]),
-        "F1_gt_140": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) > 140]),
-        "OR_F3_le_1_or_F1_le_80": _slice_stats([
-            pid for pid, d in docs_by_pid.items()
-            if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 1
-            or ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 80
-        ]),
+        "F3_merged_eq_0": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) == 0]),
+        "F3_merged_eq_1": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) == 1]),
+        "F3_merged_le_1": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) <= 1]),
+        "F3_merged_eq_2": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) == 2]),
+        "F3_merged_ge_2": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) >= 2]),
+        "F3_merged_ge_3": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) >= 3]),
+        "F1_le_80": _slice_stats([pid for pid in all_pids if _f1(docs_by_pid[pid]) <= 80]),
+        "F1_81_to_160": _slice_stats([pid for pid in all_pids if 81 <= _f1(docs_by_pid[pid]) <= 160]),
+        "F1_gt_160": _slice_stats([pid for pid in all_pids if _f1(docs_by_pid[pid]) > 160]),
+        "F1_sens_le_70": _slice_stats([pid for pid in all_pids if _f1(docs_by_pid[pid]) <= 70]),
+        "F1_sens_le_90": _slice_stats([pid for pid in all_pids if _f1(docs_by_pid[pid]) <= 90]),
+        "F1_sens_le_100": _slice_stats([pid for pid in all_pids if _f1(docs_by_pid[pid]) <= 100]),
+        "OR_F3m_le_1_or_F1_le_80": _slice_stats([pid for pid in all_pids if _f3m(docs_by_pid[pid]) <= 1 or _f1(docs_by_pid[pid]) <= 80]),
+        "F3_mentions_le_1": _slice_stats([pid for pid in all_pids if _f3raw(docs_by_pid[pid]) <= 1]),
+        "F3_mentions_2_to_3": _slice_stats([pid for pid in all_pids if 2 <= _f3raw(docs_by_pid[pid]) <= 3]),
+        "F3_mentions_ge_4": _slice_stats([pid for pid in all_pids if _f3raw(docs_by_pid[pid]) >= 4]),
     }
 
-    # --- RQ1.2: Spearman complexity-quality correlation (for primary 9B) & F1–F6 multicollinearity ---
-    primary_rows = [r for r in rows if r["model_alias"] == "qwen3.5-9b"]
+    # --- RQ1.2: Spearman complexity-quality correlation (both 9B & 27B) & F1–F6 multicollinearity ---
     feature_keys = ["F1", "F2", "F3", "F4", "F5", "F6"]
-    complexity_corr: Dict[str, Any] = {}
-    for fk in feature_keys:
-        complexity_corr[fk] = {}
-        for target in ["q3", "q5"]:
-            pairs = [
-                (float(r[fk]), float(r[target]))
-                for r in primary_rows
-                if r[fk] is not None and isinstance(r[target], (int, float))
-            ]
-            xs = [p[0] for p in pairs]
-            ys = [p[1] for p in pairs]
-            rho, pval = spearman_corr(xs, ys)
-            ci_lo, ci_hi = bootstrap_spearman_ci(xs, ys)
-            complexity_corr[fk][target] = {
-                "n": len(pairs),
-                "spearman_rho": rho,
-                "p_approx": pval,
-                "ci95": [ci_lo, ci_hi],
-            }
+    corr_feature_keys = ["F1", "F2", "F3", "F3_mentions", "F4", "F5", "F6"]
+
+    def _compute_corr_for_alias(target_alias: str) -> Dict[str, Any]:
+        sub_rows = [r for r in rows if r["model_alias"] == target_alias]
+        out_corr: Dict[str, Any] = {}
+        for fk in corr_feature_keys:
+            out_corr[fk] = {}
+            for target in ["q3", "q5"]:
+                pairs = [
+                    (float(r[fk]), float(r[target]))
+                    for r in sub_rows
+                    if r[fk] is not None and isinstance(r[target], (int, float))
+                ]
+                xs = [p[0] for p in pairs]
+                ys = [p[1] for p in pairs]
+                rho, pval = spearman_corr(xs, ys)
+                ci_lo, ci_hi = bootstrap_spearman_ci(xs, ys)
+                out_corr[fk][target] = {
+                    "n": len(pairs),
+                    "spearman_rho": rho,
+                    "p_approx": pval,
+                    "ci95": [ci_lo, ci_hi],
+                }
+        return out_corr
+
+    complexity_corr = _compute_corr_for_alias("qwen3.5-9b")
+    complexity_corr_27b = _compute_corr_for_alias("qwen3.5-27b")
+    primary_rows = [r for r in rows if r["model_alias"] == "qwen3.5-9b"]
 
     multicollinearity: Dict[str, Dict[str, Optional[float]]] = {fk: {} for fk in feature_keys}
     for f1 in feature_keys:
@@ -354,8 +418,10 @@ def analyze_dataset(dataset_key: str) -> Path:
         "dataset": dataset_key,
         "rq1_1_capability": model_summaries,
         "rq1_1_paired_2x2": paired_2x2,
+        "rq1_1_paired_2x2_confirmed": paired_2x2_confirmed,
         "rq1_2_threshold_slices": threshold_slices,
         "rq1_2_complexity_vs_quality_9b": complexity_corr,
+        "rq1_2_complexity_vs_quality_27b": complexity_corr_27b,
         "rq1_2_feature_multicollinearity": multicollinearity,
     }
     json_path = reports_dir / "rq1_summary.json"

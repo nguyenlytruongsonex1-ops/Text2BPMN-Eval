@@ -117,6 +117,47 @@ def _has_directed_cycle(edges: List[Tuple[Tuple[int, int], Tuple[int, int]]]) ->
     return False
 
 
+def _count_merged_gateways(
+    spans: List[Dict[str, Any]],
+    relations: List[Dict[str, Any]],
+) -> Dict[str, int]:
+    """Merge PET gateway mentions linked by 'same gateway' relations using Union-Find."""
+    gw_nodes: Dict[Tuple[int, int], str] = {
+        (sp["head_sentence_id"], sp["head_word_id"]): sp["type"]
+        for sp in spans
+        if sp["type"] in ("XOR Gateway", "AND Gateway")
+    }
+    parent: Dict[Tuple[int, int], Tuple[int, int]] = {n: n for n in gw_nodes}
+
+    def find(x: Tuple[int, int]) -> Tuple[int, int]:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    sg_edges = 0
+    for rel in relations:
+        if str(rel.get("relation-type") or "") == "same gateway":
+            u = (int(rel["source-head-sentence-ID"]), int(rel["source-head-word-ID"]))
+            v = (int(rel["target-head-sentence-ID"]), int(rel["target-head-word-ID"]))
+            if u in gw_nodes and v in gw_nodes:
+                ru, rv = find(u), find(v)
+                if ru != rv:
+                    parent[ru] = rv
+                sg_edges += 1
+
+    comps: Dict[Tuple[int, int], Set[str]] = defaultdict(set)
+    for node, gtype in gw_nodes.items():
+        comps[find(node)].add(gtype)
+
+    return {
+        "merged_total": len(comps),
+        "merged_xor": sum(1 for ts in comps.values() if "XOR Gateway" in ts),
+        "merged_and": sum(1 for ts in comps.values() if "AND Gateway" in ts),
+        "same_gateway_edges": sg_edges,
+    }
+
+
 def _normalize_pet_doc(raw_doc: Dict[str, Any]) -> Dict[str, Any]:
     doc_name = str(raw_doc["document name"])
     tokens = raw_doc["tokens"]
@@ -175,10 +216,17 @@ def _normalize_pet_doc(raw_doc: Dict[str, Any]) -> Dict[str, Any]:
     unique_roles = sorted({a.strip().lower() for a in actors if a.strip()})
     num_sentences = len(set(sentence_ids))
 
+    merged_gw = _count_merged_gateways(spans, relations)
+
     complexity_features = {
         "F1_text_length_words": len(full_text.split()),
         "F1_text_length_chars": len(full_text),
         "F2_num_activities": len(activities),
+        "F3_num_gateways_merged": merged_gw["merged_total"],
+        "F3_num_xor_merged": merged_gw["merged_xor"],
+        "F3_num_and_merged": merged_gw["merged_and"],
+        "F3_same_gateway_relations": merged_gw["same_gateway_edges"],
+        "F3_num_gateways_mentions": len(xor_gateways) + len(and_gateways),
         "F3_num_gateways_xor_and": len(xor_gateways) + len(and_gateways),
         "F3_num_xor": len(xor_gateways),
         "F3_num_and": len(and_gateways),
@@ -242,7 +290,9 @@ def prepare_pet_dataset(output_dir: Path, force_download: bool = False) -> Path:
         "summary_stats": {
             "avg_words_F1": round(sum(d["complexity_features"]["F1_text_length_words"] for d in processed) / n, 2),
             "avg_activities_F2": round(sum(d["complexity_features"]["F2_num_activities"] for d in processed) / n, 2),
-            "avg_gateways_F3": round(sum(d["complexity_features"]["F3_num_gateways_xor_and"] for d in processed) / n, 2),
+            "avg_gateways_F3_merged": round(sum(d["complexity_features"]["F3_num_gateways_merged"] for d in processed) / n, 2),
+            "avg_gateways_F3_mentions": round(sum(d["complexity_features"]["F3_num_gateways_mentions"] for d in processed) / n, 2),
+            "docs_with_same_gateway": sum(1 for d in processed if d["complexity_features"]["F3_same_gateway_relations"] > 0),
             "avg_unique_roles_F4": round(sum(d["complexity_features"]["F4_num_unique_roles"] for d in processed) / n, 2),
             "avg_flow_relations_F6": round(sum(d["complexity_features"]["F6_num_flow_relations"] for d in processed) / n, 2),
             "docs_with_xor": sum(1 for d in processed if d["complexity_features"]["F3_num_xor"] > 0),
