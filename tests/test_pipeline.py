@@ -4,7 +4,7 @@ import json
 import unittest
 import xml.etree.ElementTree as ET
 
-from src.analyze_results import spearman_corr
+from src.analyze_results import is_good_ir, mcnemar_exact_pvalue, spearman_corr
 from src.ir_to_bpmn import BPMN_NS, ir_to_bpmn_xml
 from src.ir_validator import evaluate_code_dimensions
 
@@ -136,6 +136,18 @@ class TestStatistics(unittest.TestCase):
         rho, pval = spearman_corr([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])
         self.assertEqual(rho, -1.0)
         self.assertEqual(pval, 0.0)
+
+    def test_is_good_ir_enforces_q5_min(self) -> None:
+        base = {"q1": True, "q2": True, "q3": 4, "q5": 4, "has_ce": False}
+        self.assertTrue(is_good_ir(base, q3_min=4, q5_min=4))
+        low_q5 = {**base, "q5": 3}
+        self.assertFalse(is_good_ir(low_q5, q3_min=4, q5_min=4))
+        with_ce = {**base, "has_ce": True}
+        self.assertFalse(is_good_ir(with_ce, q3_min=4, q5_min=4))
+
+    def test_mcnemar_exact_pvalue(self) -> None:
+        self.assertAlmostEqual(mcnemar_exact_pvalue(9, 2), 0.0654, places=4)
+        self.assertEqual(mcnemar_exact_pvalue(0, 0), 1.0)
 
 
 if __name__ == "__main__":

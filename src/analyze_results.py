@@ -82,6 +82,27 @@ def _mean(vals: List[float]) -> Optional[float]:
     return round(sum(vals) / len(vals), 3) if vals else None
 
 
+def is_good_ir(row: Dict[str, Any], q3_min: int = 4, q5_min: int = 4) -> bool:
+    """Evaluate Good IR criterion synchronized with configs/experiment_config.json."""
+    return (
+        bool(row.get("q1"))
+        and bool(row.get("q2"))
+        and (row.get("q3") or 0) >= q3_min
+        and (row.get("q5") or 0) >= q5_min
+        and not bool(row.get("has_ce"))
+    )
+
+
+def mcnemar_exact_pvalue(b: int, c: int) -> float:
+    """Exact two-sided McNemar test p-value via binomial distribution on discordant pairs."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)
+    return round(min(1.0, 2.0 * tail), 4)
+
+
 def analyze_dataset(dataset_key: str) -> Path:
     config = load_experiment_config()
     locked_records = verify_lock_integrity(dataset_key)
@@ -138,6 +159,8 @@ def analyze_dataset(dataset_key: str) -> Path:
                 "F1": feats.get("F1_text_length_words"),
                 "F2": feats.get("F2_num_activities"),
                 "F3": feats.get("F3_num_gateways_xor_and"),
+                "F3_xor": feats.get("F3_num_xor"),
+                "F3_and": feats.get("F3_num_and"),
                 "F4": feats.get("F4_num_unique_roles"),
                 "F5": 1 if feats.get("F5_has_loop_cue") else 0,
                 "F6": feats.get("F6_num_flow_relations"),
@@ -157,31 +180,68 @@ def analyze_dataset(dataset_key: str) -> Path:
             w.writerow({k: r.get(k) for k in fieldnames})
 
     # --- RQ1.1: Model capability summary & sensitivity ---
-    thresholds = config["evaluation_thresholds"]["sensitivity_thresholds"]
+    eval_cfg = config["evaluation_thresholds"]
+    q3_min_default = int(eval_cfg.get("good_ir_q3_min", 4))
+    q5_min_default = int(eval_cfg.get("good_ir_q5_min", 4))
+    thresholds = eval_cfg["sensitivity_thresholds"]
+
+    # Fixed PET-gold construct document sets (identical paired denominator across models)
+    aliases = sorted({r["model_alias"] for r in rows})
+    by_pm: Dict[Tuple[str, str], Dict[str, Any]] = {
+        (r["process_id"], r["model_alias"]): r for r in rows
+    }
+    pet_gold_construct_pids: Dict[str, List[str]] = {
+        "sequential": sorted(docs_by_pid.keys()),
+        "xor": sorted(
+            pid for pid, d in docs_by_pid.items()
+            if ((d.get("complexity_features") or {}).get("F3_num_xor") or 0) > 0
+        ),
+        "and": sorted(
+            pid for pid, d in docs_by_pid.items()
+            if ((d.get("complexity_features") or {}).get("F3_num_and") or 0) > 0
+        ),
+        "loop": sorted(
+            pid for pid, d in docs_by_pid.items()
+            if bool((d.get("complexity_features") or {}).get("F5_has_loop_cue"))
+        ),
+        "multi_role": sorted(
+            pid for pid, d in docs_by_pid.items()
+            if ((d.get("complexity_features") or {}).get("F4_num_unique_roles") or 0) > 1
+        ),
+    }
+
     model_summaries: Dict[str, Any] = {}
-    for alias in sorted({r["model_alias"] for r in rows}):
+    for alias in aliases:
         sub = [r for r in rows if r["model_alias"] == alias]
         n = len(sub)
         good_ir_sens = {}
         for th in thresholds:
-            cnt = sum(
-                1
-                for r in sub
-                if r["q1"] and r["q2"] and (r["q3"] or 0) >= th and not r["has_ce"]
-            )
+            cnt = sum(1 for r in sub if is_good_ir(r, q3_min=th, q5_min=min(th, q5_min_default)))
             good_ir_sens[f"threshold_{th}"] = {"count": cnt, "rate": round(cnt / n, 4) if n else 0.0}
 
-        # Per-construct breakdown
+        good_default = [r for r in sub if is_good_ir(r, q3_min=q3_min_default, q5_min=q5_min_default)]
+        good_excl_unc = [r for r in good_default if not r["has_uncertain"]]
+
+        # Per-construct breakdown on fixed PET-gold paired document sets
         construct_stats: Dict[str, Any] = {}
-        for cname in ["sequential", "xor", "and", "loop", "multi_role"]:
-            cscores = [
-                r["constructs"][cname]["score"]
-                for r in sub
-                if isinstance(r["constructs"].get(cname), dict)
-                and r["constructs"][cname].get("present_in_text")
-                and isinstance(r["constructs"][cname].get("score"), (int, float))
+        for cname, gold_pids in pet_gold_construct_pids.items():
+            paired_pids = [
+                pid for pid in gold_pids
+                if all(
+                    (pid, a) in by_pm
+                    and isinstance((by_pm[(pid, a)]["constructs"].get(cname) or {}).get("score"), (int, float))
+                    for a in aliases
+                )
             ]
-            construct_stats[cname] = {"n_present": len(cscores), "mean_score": _mean(cscores)}
+            cscores = [
+                by_pm[(pid, alias)]["constructs"][cname]["score"]
+                for pid in paired_pids
+            ]
+            construct_stats[cname] = {
+                "n_pet_gold": len(gold_pids),
+                "n_paired": len(paired_pids),
+                "mean_score": _mean(cscores),
+            }
 
         ce_counter = Counter(code for r in sub for code in r["critical_errors"])
         model_summaries[alias] = {
@@ -198,9 +258,63 @@ def analyze_dataset(dataset_key: str) -> Path:
             "q5_mean": _mean([r["q5"] for r in sub if isinstance(r["q5"], (int, float))]),
             "uncertain_rate": round(sum(1 for r in sub if r["has_uncertain"]) / n, 4) if n else 0.0,
             "good_ir_sensitivity": good_ir_sens,
+            "good_ir_excluding_uncertain": {
+                "count": len(good_excl_unc),
+                "rate": round(len(good_excl_unc) / n, 4) if n else 0.0,
+            },
             "construct_profile": construct_stats,
             "critical_error_counts": {f"CE{i}": ce_counter.get(f"CE{i}", 0) for i in range(1, 9)},
         }
+
+    # --- Paired 2x2 comparison & exact McNemar test (9B vs 27B) ---
+    paired_2x2: Dict[str, Any] = {}
+    if "qwen3.5-9b" in aliases and "qwen3.5-27b" in aliases:
+        both_good = only_27b = only_9b = both_fail = 0
+        for pid in sorted(docs_by_pid.keys()):
+            if (pid, "qwen3.5-9b") not in by_pm or (pid, "qwen3.5-27b") not in by_pm:
+                continue
+            g9 = is_good_ir(by_pm[(pid, "qwen3.5-9b")], q3_min_default, q5_min_default)
+            g27 = is_good_ir(by_pm[(pid, "qwen3.5-27b")], q3_min_default, q5_min_default)
+            if g9 and g27:
+                both_good += 1
+            elif g27 and not g9:
+                only_27b += 1
+            elif g9 and not g27:
+                only_9b += 1
+            else:
+                both_fail += 1
+        paired_2x2 = {
+            "both_good": both_good,
+            "only_27b_good": only_27b,
+            "only_9b_good": only_9b,
+            "both_fail": both_fail,
+            "mcnemar_exact_two_sided_p": mcnemar_exact_pvalue(only_27b, only_9b),
+        }
+
+    # --- Exploratory complexity threshold slices (separate F3, separate F1, and combined OR union) ---
+    def _slice_stats(pids: List[str]) -> Dict[str, Any]:
+        out: Dict[str, Any] = {"n": len(pids)}
+        for a in aliases:
+            cnt = sum(
+                1 for pid in pids
+                if (pid, a) in by_pm and is_good_ir(by_pm[(pid, a)], q3_min_default, q5_min_default)
+            )
+            out[a] = {"count": cnt, "rate": round(cnt / len(pids), 4) if pids else 0.0}
+        return out
+
+    threshold_slices = {
+        "F3_le_1": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 1]),
+        "F3_2_to_3": _slice_stats([pid for pid, d in docs_by_pid.items() if 2 <= ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 3]),
+        "F3_ge_4": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) >= 4]),
+        "F1_le_80": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 80]),
+        "F1_81_to_140": _slice_stats([pid for pid, d in docs_by_pid.items() if 81 <= ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 140]),
+        "F1_gt_140": _slice_stats([pid for pid, d in docs_by_pid.items() if ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) > 140]),
+        "OR_F3_le_1_or_F1_le_80": _slice_stats([
+            pid for pid, d in docs_by_pid.items()
+            if ((d.get("complexity_features") or {}).get("F3_num_gateways_xor_and") or 0) <= 1
+            or ((d.get("complexity_features") or {}).get("F1_text_length_words") or 0) <= 80
+        ]),
+    }
 
     # --- RQ1.2: Spearman complexity-quality correlation (for primary 9B) & F1–F6 multicollinearity ---
     primary_rows = [r for r in rows if r["model_alias"] == "qwen3.5-9b"]
@@ -239,6 +353,8 @@ def analyze_dataset(dataset_key: str) -> Path:
     summary_payload = {
         "dataset": dataset_key,
         "rq1_1_capability": model_summaries,
+        "rq1_1_paired_2x2": paired_2x2,
+        "rq1_2_threshold_slices": threshold_slices,
         "rq1_2_complexity_vs_quality_9b": complexity_corr,
         "rq1_2_feature_multicollinearity": multicollinearity,
     }
