@@ -1,0 +1,134 @@
+{
+  "blind_sample_id": "BLIND_010_A_run1",
+  "repeat_index": 2,
+  "timestamp_utc": "2026-12-18T17:31:22.766144+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 43,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 11955.6,
+  "usage": {
+    "prompt_tokens": 4303,
+    "completion_tokens": 1866,
+    "total_tokens": 6169,
+    "cost": 0.01022475,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01022475,
+      "upstream_inference_prompt_cost": 0.00322725,
+      "upstream_inference_completions_cost": 0.0069975
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1279,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_010_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "All core activities and sequence flows are captured accurately. The candidate model efficiently merges the four identical 'examine bill' tasks into a single consolidated task following an XOR join. A minor imperfection is that activities A5, A6, and A7 are assigned strictly to 'GO' (R3) even though the text specifies 'The GO or the MPON'."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Labels are concise, clear, and follow standard imperative verb-noun phrasing. The process layout with split/join gateways makes the flow easy to read and understand."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution semantics strictly mirror the text: exactly one of four billing paths is chosen, followed by bill examination, and concludes with an XOR choice between invoice confirmation and rejection."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": [
+      {
+        "ir_location": "A5, A6, A7",
+        "text_evidence": "the MPON or the GO examines the bill / The GO or the MPON confirms... / or the GO or the MPON rejects...",
+        "reason": "The text designates disjunctive performers ('GO or MPON') for examination and invoice resolution. The IR schema only allows a single role_id per activity, leading the model to assign solely R3 (GO)."
+      }
+    ]
+  },
+  "judge_reasoning": "**Evaluating Candidate JSON**\n\nI'm currently processing the candidate JSON IR `BLIND_010_A_run1`. My focus is on parsing and analyzing the provided text fragments to determine their suitability and extract relevant information.\n\n**Analyzing Process Logic**\n\nI'm scrutinizing the workflow described in the text, identifying distinct roles and their associated actions. I'm mapping out how bills move between these roles, focusing on the examination, confirmation, and rejection steps.\n\n**Refining Activity Mapping**\n\nI'm reconciling the candidate IR's consolidated \"Examine bill\" activity against the source text's nuanced actor descriptions. I'm considering if this simplification is a valid abstraction or a potential flaw in capturing the full process logic.\n\n**Diverging Role Assignments**\n\nI'm re-evaluating the consolidation of \"examine bill\" activities. The candidate IR simplifies the \"GO or MPON\" examination to just the GO, potentially missing the MPON's role and creating a critical error.\n\n**Verifying Role Assignments**\n\nI'm analyzing the candidate IR's handling of \"GO or MPON\" roles. While assigning to \"GO\" is partially correct, it might be a minor imprecision rather than a CE8 error. The sequence flow itself appears sound.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_010_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"All core activities and sequence flows are captured accurately. The candidate model efficiently merges the four identical 'examine bill' tasks into a single consolidated task following an XOR join. A minor imperfection is that activities A5, A6, and A7 are assigned strictly to 'GO' (R3) even though the text specifies 'The GO or the MPON'.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Labels are concise, clear, and follow standard imperative verb-noun phrasing. The process layout with split/join gateways makes the flow easy to read and understand.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution semantics strictly mirror the text: exactly one of four billing paths is chosen, followed by bill examination, and concludes with an XOR choice between invoice confirmation and rejection.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"A5, A6, A7\",\n      \"text_evidence\": \"the MPON or the GO examines the bill / The GO or the MPON confirms... / or the GO or the MPON rejects...\",\n      \"reason\": \"The text designates disjunctive performers ('GO or MPON') for examination and invoice resolution. The IR schema only allows a single role_id per activity, leading the model to assign solely R3 (GO).\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 7,
+      "num_gateways": 3,
+      "num_xor_gateways": 3,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 15,
+      "num_end_events": 1,
+      "graph_density": 0.1136,
+      "avg_gateway_degree": 4.33,
+      "avg_activity_label_words": 5.0,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

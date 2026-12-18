@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_001_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-18T17:29:40.494054+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 15738.2,
+  "usage": {
+    "prompt_tokens": 5031,
+    "completion_tokens": 1872,
+    "total_tokens": 6903,
+    "cost": 0.01079325,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01079325,
+      "upstream_inference_prompt_cost": 0.00377325,
+      "upstream_inference_completions_cost": 0.00702
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1429,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_001_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "All essential activities, roles, conditions, and sequence dependencies are captured faithfully. Informing the departments is cleanly represented by the parallel gateway transition into both departments' tasks."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity and gateway labels follow standard verb-noun conventions, conditions are concise and intuitive, and the flow graph is easy to read."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution behavior matches the description perfectly: initial XOR branch for order acceptance/rejection, parallel execution of engineering preparation and storehouse part processing loop, AND synchronization prior to bicycle assembly, and sequential shipment to termination."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Candidate IR**\n\nI am currently evaluating the anonymized candidate JSON IR. My focus is on how it represents the initial stages of the bicycle manufacturing sales process, specifically the order reception and the possibility of rejection by a sales department member.\n\n**Refining Process Flow**\n\nI'm dissecting the candidate IR, mapping roles and activities to the sales cycle's initial phases. My latest effort centers on accurately modeling the order acceptance or rejection decision, and how that branching point dictates subsequent actions by the storehouse and engineering departments.\n\n**Defining Process Logic**\n\nI'm actively mapping out the process logic within the candidate IR, paying close attention to gateway configurations. My current focus is on G5, where I'm analyzing its dual incoming flows and reconciling its defined XOR split behavior with the observed branching and looping within the sales order fulfillment.\n\n**Validating Process Structure**\n\nI am now analyzing the candidate IR, specifically the gateway configurations G4 and G5, and their connection to G6. The automated syntactic checks confirm no gateway degree warnings, which is interesting given the potential for loops. I am currently investigating if this structure represents a pre-test or entry/exit loop. My findings suggest a very clean and well-structured process representation, with all key activities present and branching conditions clearly defined.\n\n**Confirming Process Logic**\n\nI'm confirming the established process logic based on the IR, particularly the behavior of gateways G2, G4, G5, and G6. The observed sequence and branching align perfectly with the textual description, indicating a strong behavioral fidelity. All construct types, including sequential flow, XOR and AND splits/joins, and loop mechanisms, are consistently and correctly represented.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_001_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"All essential activities, roles, conditions, and sequence dependencies are captured faithfully. Informing the departments is cleanly represented by the parallel gateway transition into both departments' tasks.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity and gateway labels follow standard verb-noun conventions, conditions are concise and intuitive, and the flow graph is easy to read.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution behavior matches the description perfectly: initial XOR branch for order acceptance/rejection, parallel execution of engineering preparation and storehouse part processing loop, AND synchronization prior to bicycle assembly, and sequential shipment to termination.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 9,
+      "num_gateways": 6,
+      "num_xor_gateways": 4,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 20,
+      "num_end_events": 2,
+      "graph_density": 0.0654,
+      "avg_gateway_degree": 3.17,
+      "avg_activity_label_words": 2.44,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

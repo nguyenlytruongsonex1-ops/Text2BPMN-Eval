@@ -1,0 +1,143 @@
+{
+  "blind_sample_id": "BLIND_006_B_run1",
+  "repeat_index": 2,
+  "timestamp_utc": "2026-12-18T17:30:49.365748+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 43,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 16684.9,
+  "usage": {
+    "prompt_tokens": 4002,
+    "completion_tokens": 1761,
+    "total_tokens": 5763,
+    "cost": 0.00960525,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00960525,
+      "upstream_inference_prompt_cost": 0.0030015,
+      "upstream_inference_completions_cost": 0.00660375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1117,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_006_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 3,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 3,
+      "rationale": "The candidate models the core resolution flow well, but completely misses the alternative entry branch ('MPO has a suspicion of their own fault') along with its initial XOR branching structure. Additionally, G2 is inserted as a redundant pass-through gateway for a simple sequential transition."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity names are concise and easy to understand. Evidence mappings are provided for all elements. The inclusion of a 1-in/1-out gateway G2 slightly detracts from diagram clarity."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "Behavioral fidelity is partially compromised because the process cannot be initiated via an internal suspicion by the MPO, forcing all executions through external reporting by the fault detector. The rest of the branching logic (rejection vs. confirmation) executes faithfully."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "MPO has a suspicion of their own fault",
+        "explanation": "The process completely omits the activity where MPO has a suspicion of their own fault as an alternative trigger for examining the failure."
+      },
+      {
+        "code": "CE3",
+        "ir_location": "MISSING",
+        "text_evidence": "The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault.",
+        "explanation": "The candidate fails to model the initial XOR split and join representing the two alternative starting paths leading to the failure examination."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating BPMN Candidate IR**\n\nI'm currently analyzing the provided BPMN candidate JSON IR (BLIND_006_B_run1). My focus is on comparing it against the source text to ensure it accurately reflects the fault detection and examination process described.\n\n**Identifying Sequence Gaps**\n\nI'm reviewing the candidate IR and found a crucial omission. The process explicitly mentions the MPO suspecting their own fault, but this step seems to be missing from the current IR flow, directly jumping from reporting failure to subsequent actions. I'm investigating how to integrate this.\n\n**Refining Fault Suspicion Logic**\n\nI'm refining the IR to include the \"MPO suspicion of own fault\" condition, which was previously omitted. I'm also re-evaluating gateway G2; it appears to be a redundant pass-through gateway without any join functionality, and I need to understand its purpose or eliminate it.\n\n**Revising Process Logic**\n\nI'm refining the IR, specifically addressing the omitted XOR branch for the MPO suspecting their own fault. I'm also evaluating the redundant gateway G2 to improve clarity and ensure behavioral fidelity. The roles and overall structure remain strong.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_006_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 3,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 3,\n    \"rationale\": \"The candidate models the core resolution flow well, but completely misses the alternative entry branch ('MPO has a suspicion of their own fault') along with its initial XOR branching structure. Additionally, G2 is inserted as a redundant pass-through gateway for a simple sequential transition.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity names are concise and easy to understand. Evidence mappings are provided for all elements. The inclusion of a 1-in/1-out gateway G2 slightly detracts from diagram clarity.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"Behavioral fidelity is partially compromised because the process cannot be initiated via an internal suspicion by the MPO, forcing all executions through external reporting by the fault detector. The rest of the branching logic (rejection vs. confirmation) executes faithfully.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"MPO has a suspicion of their own fault\",\n      \"explanation\": \"The process completely omits the activity where MPO has a suspicion of their own fault as an alternative trigger for examining the failure.\"\n    },\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"The fault detector reports a failure to the MPO or MPO has a suspicion of their own fault.\",\n      \"explanation\": \"The candidate fails to model the initial XOR split and join representing the two alternative starting paths leading to the failure examination.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)"
+      ],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 9,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 13,
+      "num_end_events": 2,
+      "graph_density": 0.0714,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 2.56,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

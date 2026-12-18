@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_009_A_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-18T17:31:11.492946+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 12816.9,
+  "usage": {
+    "prompt_tokens": 2762,
+    "completion_tokens": 1138,
+    "total_tokens": 3900,
+    "cost": 0.006339,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.006339,
+      "upstream_inference_prompt_cost": 0.0020715,
+      "upstream_inference_completions_cost": 0.0042675
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 731,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_009_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "All activities, roles, conditions, and execution flows precisely capture the source text. Expanding the answer activity into its two explicit alternatives (data transmission vs. rejection) is a faithful interpretation of 'depending on the outcome of the examination, i.e. Transmission of data or rejection'."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Labels are concise, standardized in imperative/verb-object phrasing, and the model structure is clean and easily readable."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution semantics perfectly mirror the text: sequential exchange followed by an XOR choice between transmission and rejection, merging to completion."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating BPMN Candidate**\n\nI'm currently assessing a BPMN JSON candidate against provided source text, reference annotations, and an evaluation rubric. My focus is on ensuring its accuracy and adherence to the established criteria.\n\n**Refining BPMN Logic**\n\nI'm continuing to refine the BPMN, specifically the XOR gateway representation. The text implies a conditional answer, which my current model captures by branching into \"transmit data\" and \"reject\" activities, mirroring the \"depending on the outcome\" clause. I'm verifying this interpretation against the reference annotations.\n\n**Validating BPMN Structure**\n\nI've confirmed that the explicit branching after \"i.e.\" aligns with standard BPMN practices, detailing two distinct paths. Roles have been assigned and the sequence flow, including the XOR gateway logic, is accurate. All CE checks are clear, and the scoring across semantic, pragmatic, and behavioral fidelity categories is high, reflecting excellent alignment with the source text.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_009_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"All activities, roles, conditions, and execution flows precisely capture the source text. Expanding the answer activity into its two explicit alternatives (data transmission vs. rejection) is a faithful interpretation of 'depending on the outcome of the examination, i.e. Transmission of data or rejection'.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Labels are concise, standardized in imperative/verb-object phrasing, and the model structure is clean and easily readable.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution semantics perfectly mirror the text: sequential exchange followed by an XOR choice between transmission and rejection, merging to completion.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\"present_in_text\": true, \"score\": 5},\n    \"xor\": {\"present_in_text\": true, \"score\": 5},\n    \"and\": {\"present_in_text\": false, \"score\": null},\n    \"loop\": {\"present_in_text\": false, \"score\": null},\n    \"multi_role\": {\"present_in_text\": true, \"score\": 5}\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 4,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 8,
+      "num_end_events": 1,
+      "graph_density": 0.1429,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 2.25,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

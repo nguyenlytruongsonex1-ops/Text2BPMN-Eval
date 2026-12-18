@@ -1,0 +1,145 @@
+{
+  "blind_sample_id": "BLIND_007_B_run1",
+  "repeat_index": 2,
+  "timestamp_utc": "2026-12-18T17:31:07.411117+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 43,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 18044.9,
+  "usage": {
+    "prompt_tokens": 4082,
+    "completion_tokens": 2230,
+    "total_tokens": 6312,
+    "cost": 0.0100227,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 2076,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0100227,
+      "upstream_inference_prompt_cost": 0.0016602,
+      "upstream_inference_completions_cost": 0.0083625
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1521,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_007_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 2,
+      "s3_conditions": 2,
+      "s4_roles": 4,
+      "s5_sequence_alignment": 2,
+      "overall": 2,
+      "rationale": "While all activities from the text are captured, the IR invents an XOR branching decision (G3/G4) with hallucinated conditions ('changed' vs 'unchanged') for actions that are purely sequential in the text ('The GO processes... The GO sends... The GO transmit...'). Furthermore, G2 improperly connects request denial (A3) to measurement transmission (A6)."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 3,
+      "rationale": "Activity and role labels are concise and standard. However, structural clarity is degraded by a mixed gateway (G2 having 2 inputs and 2 outputs) and a dead-end activity (A5) with no outgoing flow."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 2,
+      "rationale": "Execution behavior diverges significantly from the source text: A5 is a terminal dead-end without an end event, and the subsequent sequential tasks of the GO (sending changed values and transmitting readings) are modeled as mutually exclusive alternative paths."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 2
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 4
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE3",
+        "ir_location": "G3",
+        "text_evidence": "The GO processes the measured values. The GO sends the changed values to the MSP. The GO transmit the readings to the SP.",
+        "explanation": "The model introduces an XOR split (G3) with fabricated conditions ('changed' vs 'unchanged') forcing a mutual exclusion between sending changed values (A8) and transmitting readings (A9), whereas the text describes them as sequential steps."
+      },
+      {
+        "code": "CE7",
+        "ir_location": "A5",
+        "text_evidence": "The MSP informs the GO about the failure of the reading",
+        "explanation": "Activity A5 has no outgoing sequence flow to an end event or subsequent step, creating an unhandled dead-end branch that cannot terminate cleanly."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating IR Options**\n\nI'm currently processing the provided text, specifically looking at how the GO's request for measurements to the MSP can be represented in the JSON IR. My focus is on accurately capturing this interaction.\n\n**Refining Activity Sequence**\n\nI'm now detailing the specific pathways within the IR, prioritizing the sequential flow after a measurement is performed. I'm also clarifying the branching logic after the request check, ensuring both denial and execution paths are distinctly represented.\n\n**Identifying Gateway Inconsistencies**\n\nI'm analyzing the provided sequence, and I've found some discrepancies with gateway configurations. Specifically, G2 is marked as an XOR join but has two outgoing flows, which seems incorrect. Additionally, A5 appears to be a dead end with no outgoing sequence flow.\n\n**Detecting Critical Errors**\n\nI'm now identifying critical errors in the process flow. I've found a dead end at A5 (CE7). I'm also analyzing an incorrect XOR split at G3/G4 (CE3) and a confusing branching structure where A3 (Deny request) leads to G2, which then incorrectly splits after a denied path.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_007_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 2,\n    \"s3_conditions\": 2,\n    \"s4_roles\": 4,\n    \"s5_sequence_alignment\": 2,\n    \"overall\": 2,\n    \"rationale\": \"While all activities from the text are captured, the IR invents an XOR branching decision (G3/G4) with hallucinated conditions ('changed' vs 'unchanged') for actions that are purely sequential in the text ('The GO processes... The GO sends... The GO transmit...'). Furthermore, G2 improperly connects request denial (A3) to measurement transmission (A6).\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 3,\n    \"rationale\": \"Activity and role labels are concise and standard. However, structural clarity is degraded by a mixed gateway (G2 having 2 inputs and 2 outputs) and a dead-end activity (A5) with no outgoing flow.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 2,\n    \"rationale\": \"Execution behavior diverges significantly from the source text: A5 is a terminal dead-end without an end event, and the subsequent sequential tasks of the GO (sending changed values and transmitting readings) are modeled as mutually exclusive alternative paths.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 2\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE3\",\n      \"ir_location\": \"G3\",\n      \"text_evidence\": \"The GO processes the measured values. The GO sends the changed values to the MSP. The GO transmit the readings to the SP.\",\n      \"explanation\": \"The model introduces an XOR split (G3) with fabricated conditions ('changed' vs 'unchanged') forcing a mutual exclusion between sending changed values (A8) and transmitting readings (A9), whereas the text describes them as sequential steps.\"\n    },\n    {\n      \"code\": \"CE7\",\n      \"ir_location\": \"A5\",\n      \"text_evidence\": \"The MSP informs the GO about the failure of the reading\",\n      \"explanation\": \"Activity A5 has no outgoing sequence flow to an end event or subsequent step, creating an unhandled dead-end branch that cannot terminate cleanly.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": false,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [
+        "A5"
+      ],
+      "gateway_degree_warnings": [],
+      "errors": [
+        "Cannot reach any end_event: ['A5']"
+      ]
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 9,
+      "num_gateways": 4,
+      "num_xor_gateways": 4,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 16,
+      "num_end_events": 1,
+      "graph_density": 0.0762,
+      "avg_gateway_degree": 3.25,
+      "avg_activity_label_words": 2.11,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

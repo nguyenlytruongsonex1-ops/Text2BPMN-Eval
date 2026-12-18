@@ -1305,5 +1305,93 @@
       "F5": 0.4615,
       "F6": 1.0
     }
+  },
+  "judge_internal_stability": {
+    "n_blind_samples": 20,
+    "n_documents": 10,
+    "rep1_vs_rep2_same_session": {
+      "n_blind_samples": 20,
+      "good_ir": {
+        "exact_agreement": 1.0,
+        "cohen_kappa": 1.0
+      },
+      "confirmed_good_ir": {
+        "exact_agreement": 1.0,
+        "cohen_kappa": 1.0
+      },
+      "uncertain_flag": {
+        "exact_agreement": 0.85,
+        "cohen_kappa": 0.4828
+      },
+      "q3_semantic": {
+        "exact_agreement": 0.95,
+        "within_1_agreement": 1.0,
+        "mae": 0.05,
+        "quadratic_weighted_kappa": 0.9843
+      },
+      "q5_behavioral": {
+        "exact_agreement": 0.95,
+        "within_1_agreement": 1.0,
+        "mae": 0.05,
+        "quadratic_weighted_kappa": 0.9893
+      },
+      "ce_codes_micro_f1": 0.8936
+    },
+    "locked_vs_rep1_cross_session": {
+      "n_blind_samples": 20,
+      "good_ir": {
+        "exact_agreement": 0.95,
+        "cohen_kappa": 0.898
+      },
+      "confirmed_good_ir": {
+        "exact_agreement": 0.95,
+        "cohen_kappa": 0.8864
+      },
+      "uncertain_flag": {
+        "exact_agreement": 0.85,
+        "cohen_kappa": 0.5714
+      },
+      "q3_semantic": {
+        "exact_agreement": 0.9,
+        "within_1_agreement": 1.0,
+        "mae": 0.1,
+        "quadratic_weighted_kappa": 0.9675
+      },
+      "q5_behavioral": {
+        "exact_agreement": 0.9,
+        "within_1_agreement": 1.0,
+        "mae": 0.1,
+        "quadratic_weighted_kappa": 0.9785
+      },
+      "ce_codes_micro_f1": 0.8163
+    },
+    "locked_vs_rep2_cross_session": {
+      "n_blind_samples": 20,
+      "good_ir": {
+        "exact_agreement": 0.95,
+        "cohen_kappa": 0.898
+      },
+      "confirmed_good_ir": {
+        "exact_agreement": 0.95,
+        "cohen_kappa": 0.8864
+      },
+      "uncertain_flag": {
+        "exact_agreement": 0.9,
+        "cohen_kappa": 0.6923
+      },
+      "q3_semantic": {
+        "exact_agreement": 0.95,
+        "within_1_agreement": 1.0,
+        "mae": 0.05,
+        "quadratic_weighted_kappa": 0.9833
+      },
+      "q5_behavioral": {
+        "exact_agreement": 0.95,
+        "within_1_agreement": 1.0,
+        "mae": 0.05,
+        "quadratic_weighted_kappa": 0.9897
+      },
+      "ce_codes_micro_f1": 0.84
+    }
   }
 }

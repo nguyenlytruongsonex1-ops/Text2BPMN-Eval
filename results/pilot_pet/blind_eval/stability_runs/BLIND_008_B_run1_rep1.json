@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_008_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-18T17:31:10.809816+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 15477.3,
+  "usage": {
+    "prompt_tokens": 3186,
+    "completion_tokens": 1850,
+    "total_tokens": 5036,
+    "cost": 0.009327,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009327,
+      "upstream_inference_prompt_cost": 0.0023895,
+      "upstream_inference_completions_cost": 0.0069375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1389,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_008_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 4,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 4,
+      "rationale": "All 5 activities, 3 roles, and branching conditions are captured accurately. The only minor imperfection is the naming of activity A2 as 'Receive Notification' despite the source text explicitly stating that 'The INQ notifies the IP of the change'."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "The process structure is clean and well-formed with matching split/join gateways. However, labeling A2 as 'Receive Notification' when the assigned role (INQ) is actively performing an outbound notification to the IP causes slight pragmatic confusion."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "The sequence and XOR decision logic (split and join) faithfully mirror the business process execution flow described in the text."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating BLIND_008_B_run1**\n\nI'm currently examining BLIND_008_B_run1, specifically focusing on the information flow from the EC to the IP regarding master data changes. My analysis involves tracing the notification and confirmation steps to ensure accuracy.\n\n**Analyzing INQ Notifications**\n\nI'm re-evaluating the INQ's role in the notification process. It appears my previous interpretation of activity \"Receive Notification\" was incorrect, as the text clearly indicates the INQ is actively notifying the IP, not passively receiving.\n\n**Refining Activity Naming**\n\nI've identified a semantic inaccuracy in my previous interpretation of activity \"Receive Notification.\" The source text clearly states the INQ *notifies* the IP, implying an active role. I'm adjusting the naming to more accurately reflect this action, ensuring better fidelity in my process model.\n\n**Clarifying Action Verbs**\n\nI'm reassessing the \"Receive Notification\" activity designation. The evidence points to the INQ actively notifying the IP, not passively receiving. This semantic mismatch is critical for accurate process modeling and requires correction.\n\n**Correcting Notification Activity**\n\nI'm revising the \"Receive Notification\" activity. It's clear the INQ actively notifies the IP, not passively receives. This semantic correction is crucial for accurate process modeling, especially concerning critical errors and behavioral fidelity.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_008_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 4,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 4,\n    \"rationale\": \"All 5 activities, 3 roles, and branching conditions are captured accurately. The only minor imperfection is the naming of activity A2 as 'Receive Notification' despite the source text explicitly stating that 'The INQ notifies the IP of the change'.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"The process structure is clean and well-formed with matching split/join gateways. However, labeling A2 as 'Receive Notification' when the assigned role (INQ) is actively performing an outbound notification to the IP causes slight pragmatic confusion.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"The sequence and XOR decision logic (split and join) faithfully mirror the business process execution flow described in the text.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 5,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 9,
+      "num_end_events": 1,
+      "graph_density": 0.125,
+      "avg_gateway_degree": 3.0,
+      "avg_activity_label_words": 2.0,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

@@ -116,6 +116,150 @@ def wilson_ci_95(k: int, n: int) -> List[float]:
     return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
 
 
+def cohen_kappa(y1: List[int], y2: List[int]) -> Optional[float]:
+    """Unweighted Cohen's kappa for nominal/binary labels."""
+    n = len(y1)
+    if n == 0 or len(y2) != n:
+        return None
+    cats = sorted(set(y1) | set(y2))
+    po = sum(1 for a, b in zip(y1, y2) if a == b) / n
+    pe = sum((y1.count(c) / n) * (y2.count(c) / n) for c in cats)
+    if abs(1.0 - pe) < 1e-12:
+        return 1.0 if abs(1.0 - po) < 1e-12 else 0.0
+    return round((po - pe) / (1.0 - pe), 4)
+
+
+def quadratic_weighted_kappa(
+    y1: List[int], y2: List[int], min_val: int = 1, max_val: int = 5
+) -> Optional[float]:
+    """Quadratic weighted Cohen's kappa for ordinal scales (e.g., 1-5 rubric)."""
+    n = len(y1)
+    if n == 0 or len(y2) != n:
+        return None
+    k = max_val - min_val + 1
+    obs = [[0] * k for _ in range(k)]
+    for a, b in zip(y1, y2):
+        obs[int(a) - min_val][int(b) - min_val] += 1
+    row_s = [sum(r) for r in obs]
+    col_s = [sum(obs[i][j] for i in range(k)) for j in range(k)]
+    num = 0.0
+    den = 0.0
+    for i in range(k):
+        for j in range(k):
+            w = ((i - j) ** 2) / ((k - 1) ** 2)
+            exp = (row_s[i] * col_s[j]) / n
+            num += w * obs[i][j]
+            den += w * exp
+    if den < 1e-12:
+        return 1.0 if num < 1e-12 else 0.0
+    return round(1.0 - num / den, 4)
+
+
+def _extract_stability_view(rec: Dict[str, Any], q3_min: int = 4, q5_min: int = 4) -> Dict[str, Any]:
+    auto = rec.get("auto_checks") or {}
+    jo = rec.get("judge_output") or {}
+    q1 = bool((auto.get("q1_validity") or {}).get("passed"))
+    q2 = bool((auto.get("q2_syntactic") or {}).get("passed"))
+    q3 = int((jo.get("q3_semantic") or {}).get("overall") or 0)
+    q5 = int((jo.get("q5_behavioral_fidelity") or {}).get("overall") or 0)
+    ces = sorted({e.get("code") for e in (jo.get("critical_errors") or []) if isinstance(e, dict) and e.get("code")})
+    unc = len(jo.get("uncertain_cases") or []) > 0
+    good = q1 and q2 and q3 >= q3_min and q5 >= q5_min and len(ces) == 0
+    return {
+        "q3": q3,
+        "q5": q5,
+        "good": int(good),
+        "confirmed": int(good and not unc),
+        "uncertain": int(unc),
+        "ces": set(ces),
+    }
+
+
+def _compare_stability_pair(a_list: List[Dict[str, Any]], b_list: List[Dict[str, Any]]) -> Dict[str, Any]:
+    n = len(a_list)
+    q3_a, q3_b = [x["q3"] for x in a_list], [x["q3"] for x in b_list]
+    q5_a, q5_b = [x["q5"] for x in a_list], [x["q5"] for x in b_list]
+    g_a, g_b = [x["good"] for x in a_list], [x["good"] for x in b_list]
+    c_a, c_b = [x["confirmed"] for x in a_list], [x["confirmed"] for x in b_list]
+    u_a, u_b = [x["uncertain"] for x in a_list], [x["uncertain"] for x in b_list]
+
+    tp = fp = fn = 0
+    for x, y in zip(a_list, b_list):
+        for code in [f"CE{i}" for i in range(1, 9)]:
+            in_a, in_b = code in x["ces"], code in y["ces"]
+            if in_a and in_b:
+                tp += 1
+            elif in_b and not in_a:
+                fp += 1
+            elif in_a and not in_b:
+                fn += 1
+    ce_f1 = round(2 * tp / (2 * tp + fp + fn), 4) if (2 * tp + fp + fn) else 1.0
+    return {
+        "n_blind_samples": n,
+        "good_ir": {
+            "exact_agreement": round(sum(a == b for a, b in zip(g_a, g_b)) / n, 4) if n else 0.0,
+            "cohen_kappa": cohen_kappa(g_a, g_b),
+        },
+        "confirmed_good_ir": {
+            "exact_agreement": round(sum(a == b for a, b in zip(c_a, c_b)) / n, 4) if n else 0.0,
+            "cohen_kappa": cohen_kappa(c_a, c_b),
+        },
+        "uncertain_flag": {
+            "exact_agreement": round(sum(a == b for a, b in zip(u_a, u_b)) / n, 4) if n else 0.0,
+            "cohen_kappa": cohen_kappa(u_a, u_b),
+        },
+        "q3_semantic": {
+            "exact_agreement": round(sum(a == b for a, b in zip(q3_a, q3_b)) / n, 4) if n else 0.0,
+            "within_1_agreement": round(sum(abs(a - b) <= 1 for a, b in zip(q3_a, q3_b)) / n, 4) if n else 0.0,
+            "mae": round(sum(abs(a - b) for a, b in zip(q3_a, q3_b)) / n, 4) if n else 0.0,
+            "quadratic_weighted_kappa": quadratic_weighted_kappa(q3_a, q3_b),
+        },
+        "q5_behavioral": {
+            "exact_agreement": round(sum(a == b for a, b in zip(q5_a, q5_b)) / n, 4) if n else 0.0,
+            "within_1_agreement": round(sum(abs(a - b) <= 1 for a, b in zip(q5_a, q5_b)) / n, 4) if n else 0.0,
+            "mae": round(sum(abs(a - b) for a, b in zip(q5_a, q5_b)) / n, 4) if n else 0.0,
+            "quadratic_weighted_kappa": quadratic_weighted_kappa(q5_a, q5_b),
+        },
+        "ce_codes_micro_f1": ce_f1,
+    }
+
+
+def analyze_judge_stability(
+    eval_root: Path, locked_records: List[Dict[str, Any]], q3_min: int = 4, q5_min: int = 4
+) -> Optional[Dict[str, Any]]:
+    stab_dir = eval_root / "stability_runs"
+    if not stab_dir.exists():
+        return None
+    rep1_files = sorted(stab_dir.glob("BLIND_*_rep1.json"))
+    if not rep1_files:
+        return None
+
+    locked_by_bid = {r["blind_sample_id"]: r for r in locked_records}
+    v0, v1, v2 = [], [], []
+    for p1 in rep1_files:
+        bid = p1.name.rsplit("_rep1.json", 1)[0]
+        p2 = stab_dir / f"{bid}_rep2.json"
+        if not p2.exists() or bid not in locked_by_bid:
+            continue
+        r1 = json.loads(p1.read_text(encoding="utf-8"))
+        r2 = json.loads(p2.read_text(encoding="utf-8"))
+        if not (r1.get("api_ok") and r1.get("judge_output") and r2.get("api_ok") and r2.get("judge_output")):
+            continue
+        v0.append(_extract_stability_view(locked_by_bid[bid], q3_min, q5_min))
+        v1.append(_extract_stability_view(r1, q3_min, q5_min))
+        v2.append(_extract_stability_view(r2, q3_min, q5_min))
+
+    if not v1:
+        return None
+    return {
+        "n_blind_samples": len(v1),
+        "n_documents": len(v1) // 2,
+        "rep1_vs_rep2_same_session": _compare_stability_pair(v1, v2),
+        "locked_vs_rep1_cross_session": _compare_stability_pair(v0, v1),
+        "locked_vs_rep2_cross_session": _compare_stability_pair(v0, v2),
+    }
+
+
 def analyze_dataset(dataset_key: str) -> Path:
     config = load_experiment_config()
     locked_records = verify_lock_integrity(dataset_key)
@@ -414,6 +558,8 @@ def analyze_dataset(dataset_key: str) -> Path:
             rho, _ = spearman_corr([p[0] for p in pairs], [p[1] for p in pairs])
             multicollinearity[f1][f2] = rho
 
+    judge_stability = analyze_judge_stability(eval_root, locked_records, q3_min_default, q5_min_default)
+
     summary_payload = {
         "dataset": dataset_key,
         "rq1_1_capability": model_summaries,
@@ -423,6 +569,7 @@ def analyze_dataset(dataset_key: str) -> Path:
         "rq1_2_complexity_vs_quality_9b": complexity_corr,
         "rq1_2_complexity_vs_quality_27b": complexity_corr_27b,
         "rq1_2_feature_multicollinearity": multicollinearity,
+        "judge_internal_stability": judge_stability,
     }
     json_path = reports_dir / "rq1_summary.json"
     json_path.write_text(json.dumps(summary_payload, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -4,7 +4,14 @@ import json
 import unittest
 import xml.etree.ElementTree as ET
 
-from src.analyze_results import is_good_ir, mcnemar_exact_pvalue, spearman_corr, wilson_ci_95
+from src.analyze_results import (
+    cohen_kappa,
+    is_good_ir,
+    mcnemar_exact_pvalue,
+    quadratic_weighted_kappa,
+    spearman_corr,
+    wilson_ci_95,
+)
 from src.ir_to_bpmn import BPMN_NS, ir_to_bpmn_xml
 from src.ir_validator import evaluate_code_dimensions
 from src.prepare_pet import _count_merged_gateways
@@ -159,6 +166,13 @@ class TestStatistics(unittest.TestCase):
         lo0, hi0 = wilson_ci_95(0, 12)
         self.assertEqual(lo0, 0.0)
         self.assertGreater(hi0, 0.20)
+
+    def test_cohen_and_weighted_kappa(self) -> None:
+        self.assertEqual(cohen_kappa([1, 0, 1, 0, 1], [1, 0, 1, 0, 1]), 1.0)
+        self.assertEqual(quadratic_weighted_kappa([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]), 1.0)
+        qwk_close = quadratic_weighted_kappa([1, 2, 3, 4, 5], [1, 2, 3, 4, 4])
+        self.assertIsNotNone(qwk_close)
+        self.assertGreater(qwk_close, 0.90)
 
     def test_same_gateway_merging(self) -> None:
         spans = [

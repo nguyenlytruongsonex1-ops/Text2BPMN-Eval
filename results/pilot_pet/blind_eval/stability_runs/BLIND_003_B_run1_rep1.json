@@ -1,0 +1,134 @@
+{
+  "blind_sample_id": "BLIND_003_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-18T17:30:05.220240+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 19428.8,
+  "usage": {
+    "prompt_tokens": 4712,
+    "completion_tokens": 2362,
+    "total_tokens": 7074,
+    "cost": 0.0123915,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0123915,
+      "upstream_inference_prompt_cost": 0.003534,
+      "upstream_inference_completions_cost": 0.0088575
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1822,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_003_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 4,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 4,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 4,
+      "rationale": "All core process activities are well captured. Minor granularity omissions include separate activities for giving the order to the sommelier, assigning the order to the waiter, and returning to the room-service station, but the workflow logic remains coherent and faithful."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity names are concise, intuitive, and follow standard verb-noun naming conventions. Gateway splits and joins are structured cleanly."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 4,
+      "rationale": "The parallel execution across the kitchen, sommelier, and waiter is modeled cleanly using balanced AND split and join gateways. The decision regarding billing when another order is pending is functionally modeled via an XOR branch."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": [
+      {
+        "ir_location": "G4",
+        "text_evidence": "The waiter may wait to do the billing if he has another order to prepare or deliver.",
+        "reason": "It is ambiguous whether 'wait to do the billing' should be modeled as an explicit waiting task/event, or an XOR branch bypassing immediate debiting for the current instance."
+      }
+    ]
+  },
+  "judge_reasoning": "**Analyzing Room Service Process**\n\nI'm currently focused on understanding the Evanstonian room service process. My initial analysis identifies four key roles: the Room-service manager, Kitchen staff, Sommelier, and Waiter. I'm also beginning to map out the core activities, starting with taking down orders and submitting them to the kitchen.\n\n**Refining Process Flow**\n\nI'm drilling down into the gateway logic. It seems G1's AND split needs closer examination, particularly how tasks like fetching wine are integrated. I'm also questioning whether an XOR split is appropriately modeled for conditional wine orders, as the current structure might not fully capture that nuance.\n\n**Questioning Conditional Logic**\n\nI'm rethinking how optional wine orders and waiter task sequencing are represented. The provided details suggest the 80% wine inclusion isn't an XOR split, but rather an attribute. I'm also questioning if the waiter bypassing billing when waiting for another order is accurately modeled.\n\n**Rethinking Waiter Actions**\n\nI'm re-evaluating the waiter's decision to wait for billing. It seems the model might be overlooking the \"wait to do the billing\" activity itself, instead just skipping the debiting step. I'm also analyzing how the submission and assignment of orders to different staff are sequenced.\n\n**Clarifying Managerial Steps**\n\nI'm refining the manager's actions. The submission of the order ticket to the kitchen, giving it to the sommelier, and assigning it to the waiter are distinct sequential tasks, not concurrent. This impacts the parallel splits I was considering for fetching wine and preparing drinks.\n\n**Defining Wait Activities**\n\nI'm clarifying the concept of \"wait.\" It seems to function as an intermediate activity, representing a deferred action like billing. I'm also noting the omission of \"returning to the room-service station\" after delivery, which I'm evaluating for its criticality against the scoring rubric.\n\n**Evaluating Model Fidelity**\n\nI'm now assessing the model's adherence to the provided text, scoring it on completeness and accuracy. I'm particularly scrutinizing the representation of branching conditions and role assignments, and identifying areas where the model might be too condensed or overlook specific activities like \"wait to do billing.\"\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_003_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 4,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 4,\n    \"rationale\": \"All core process activities are well captured. Minor granularity omissions include separate activities for giving the order to the sommelier, assigning the order to the waiter, and returning to the room-service station, but the workflow logic remains coherent and faithful.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity names are concise, intuitive, and follow standard verb-noun naming conventions. Gateway splits and joins are structured cleanly.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 4,\n    \"rationale\": \"The parallel execution across the kitchen, sommelier, and waiter is modeled cleanly using balanced AND split and join gateways. The decision regarding billing when another order is pending is functionally modeled via an XOR branch.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": [\n    {\n      \"ir_location\": \"G4\",\n      \"text_evidence\": \"The waiter may wait to do the billing if he has another order to prepare or deliver.\",\n      \"reason\": \"It is ambiguous whether 'wait to do the billing' should be modeled as an explicit waiting task/event, or an XOR branch bypassing immediate debiting for the current instance.\"\n    }\n  ]\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 4,
+      "num_activities": 8,
+      "num_gateways": 5,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 3,
+      "num_loops": 0,
+      "num_sequence_flows": 18,
+      "num_end_events": 1,
+      "graph_density": 0.0857,
+      "avg_gateway_degree": 3.6,
+      "avg_activity_label_words": 3.75,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

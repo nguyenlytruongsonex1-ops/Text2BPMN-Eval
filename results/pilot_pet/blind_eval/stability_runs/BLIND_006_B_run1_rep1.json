@@ -1,0 +1,137 @@
+{
+  "blind_sample_id": "BLIND_006_B_run1",
+  "repeat_index": 1,
+  "timestamp_utc": "2026-12-18T17:30:52.548911+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 42,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 21461.1,
+  "usage": {
+    "prompt_tokens": 4002,
+    "completion_tokens": 1676,
+    "total_tokens": 5678,
+    "cost": 0.0092865,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0092865,
+      "upstream_inference_prompt_cost": 0.0030015,
+      "upstream_inference_completions_cost": 0.006285
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1121,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_006_B_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 3,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 4,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 4,
+      "overall": 3,
+      "rationale": "The candidate captures most of the core activities and roles accurately, but completely omits the alternative initial activity/branch ('MPO has a suspicion of their own fault')."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 4,
+      "rationale": "Activity and role labels are clean, concise, and well-grounded in textual evidence. However, gateway G2 is a redundant pass-through XOR join with in-degree 1 and out-degree 1."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 3,
+      "rationale": "The process logic correctly models the confirmation vs. rejection decision at G1 leading to termination or repair. However, it fails to provide the initial XOR branch allowing the process to start when the MPO has a suspicion of their own fault."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 4
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 3
+      },
+      "and": {
+        "present_in_text": false,
+        "score": null
+      },
+      "loop": {
+        "present_in_text": false,
+        "score": null
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [
+      {
+        "code": "CE1",
+        "ir_location": "MISSING",
+        "text_evidence": "or MPO has a suspicion of their own fault.",
+        "explanation": "The process description specifies an alternative trigger/activity where the MPO has a suspicion of their own fault instead of the fault detector reporting it, which is completely missing from the model."
+      }
+    ],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Analyzing Candidate Data**\n\nI'm currently assessing a candidate JSON IR derived from the provided text. My focus is on interpreting phrases like \"failure to the MPO\" and the MPO's potential self-suspicion of a fault.\n\n**Interpreting MPO Failure Paths**\n\nI'm continuing to dissect the MPO's response to a reported failure. Specifically, I'm tracing the logic branches where the MPO either rejects the fault detector's assessment or confirms it, which then triggers subsequent actions like informing the GO and MSP. I'm also noting the potential ambiguity around the MPO's self-suspicion as an alternative initiation path.\n\n**Refining MPO Logic Flows**\n\nI'm now focusing on a critical omission identified: the \"MPO has a suspicion of their own fault\" pathway was entirely missed. I'm also scrutinizing a redundant pass-through gateway identified in the IR, aiming to understand its impact on the overall logic.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_006_B_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 3,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 4,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 4,\n    \"overall\": 3,\n    \"rationale\": \"The candidate captures most of the core activities and roles accurately, but completely omits the alternative initial activity/branch ('MPO has a suspicion of their own fault').\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 4,\n    \"rationale\": \"Activity and role labels are clean, concise, and well-grounded in textual evidence. However, gateway G2 is a redundant pass-through XOR join with in-degree 1 and out-degree 1.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 3,\n    \"rationale\": \"The process logic correctly models the confirmation vs. rejection decision at G1 leading to termination or repair. However, it fails to provide the initial XOR branch allowing the process to start when the MPO has a suspicion of their own fault.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 4\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 3\n    },\n    \"and\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"loop\": {\n      \"present_in_text\": false,\n      \"score\": null\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [\n    {\n      \"code\": \"CE1\",\n      \"ir_location\": \"MISSING\",\n      \"text_evidence\": \"or MPO has a suspicion of their own fault.\",\n      \"explanation\": \"The process description specifies an alternative trigger/activity where the MPO has a suspicion of their own fault instead of the fault detector reporting it, which is completely missing from the model.\"\n    }\n  ],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [
+        "Join gateway G2 has in_degree=1 (<2)"
+      ],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 2,
+      "num_activities": 9,
+      "num_gateways": 2,
+      "num_xor_gateways": 2,
+      "num_and_gateways": 0,
+      "num_loops": 0,
+      "num_sequence_flows": 13,
+      "num_end_events": 2,
+      "graph_density": 0.0714,
+      "avg_gateway_degree": 2.5,
+      "avg_activity_label_words": 2.56,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}

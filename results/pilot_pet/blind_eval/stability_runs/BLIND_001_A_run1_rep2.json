@@ -1,0 +1,128 @@
+{
+  "blind_sample_id": "BLIND_001_A_run1",
+  "repeat_index": 2,
+  "timestamp_utc": "2026-12-18T17:29:40.476595+00:00",
+  "judge_model_id": "google/gemini-3.8-flash",
+  "judge_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 24000,
+    "seed": 43,
+    "reasoning": {
+      "effort": "medium"
+    },
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "api_ok": true,
+  "api_error": null,
+  "served_model": "google/gemini-3.8-flash",
+  "latency_ms": 15720.2,
+  "usage": {
+    "prompt_tokens": 5031,
+    "completion_tokens": 1678,
+    "total_tokens": 6709,
+    "cost": 0.01006575,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.01006575,
+      "upstream_inference_prompt_cost": 0.00377325,
+      "upstream_inference_completions_cost": 0.0062925
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1223,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "clean_json": true,
+  "parse_error": null,
+  "judge_output": {
+    "blind_sample_id": "BLIND_001_A_run1",
+    "q3_semantic": {
+      "s1_activity_completeness": 5,
+      "s2_no_hallucination": 5,
+      "s3_conditions": 5,
+      "s4_roles": 5,
+      "s5_sequence_alignment": 5,
+      "overall": 5,
+      "rationale": "All core business activities, decision conditions, and roles are accurately captured without hallucination. Passive notification ('storehouse and engineering are informed') is elegantly modeled as a parallel split triggering both departments."
+    },
+    "q4_pragmatic_clarity": {
+      "overall": 5,
+      "rationale": "Activity and gateway labels use concise, standard verb-noun phrasing ('Receive Order', 'Check Part Availability', 'Prepare Assembly'), making the process flow immediately clear and readable."
+    },
+    "q5_behavioral_fidelity": {
+      "overall": 5,
+      "rationale": "Execution semantics perfectly match the description: early exit on rejection, concurrent execution of part processing and assembly preparation, proper cyclic iteration over part list items, AND-join synchronization prior to assembly, and final shipping."
+    },
+    "construct_scores": {
+      "sequential": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "xor": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "and": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "loop": {
+        "present_in_text": true,
+        "score": 5
+      },
+      "multi_role": {
+        "present_in_text": true,
+        "score": 5
+      }
+    },
+    "critical_errors": [],
+    "uncertain_cases": []
+  },
+  "judge_reasoning": "**Evaluating BPMN Candidate**\n\nI'm currently focused on assessing the anonymized BPMN candidate (BLIND_001_A_run1) based on the provided source text, reference annotations, and the evaluation rubric. My analysis is progressing to determine its adherence and accuracy.\n\n**Analyzing Process Flow**\n\nI'm currently scrutinizing the candidate's representation of the workflow, particularly its handling of parallel activities and the integration of departmental responsibilities. My focus is on validating the completeness of mapped activities against the provided source, ensuring each step is accurately captured within the BPMN model.\n\n**Refining Gateway Logic**\n\nI'm currently evaluating the precise function of the \"informed\" element – is it an activity or a gateway trigger? The current gateway structure seems robust, with G1 handling the split for rejection or acceptance, and G2 initiating parallel branches. I'm particularly focused on the storehouse branch's loop mechanism at G5, confirming its role as both a join and a split.\n\n**Confirming Loop Logic**\n\nI've confirmed the loop structure is clean, with G5 correctly acting as the loop head, joining G2 and G4, and then splitting to A3 and G6. My critical error analysis shows no significant issues; the omission of an explicit \"Inform Departments\" activity is a minor granularity choice, not a critical error.\n\n",
+  "raw_content": "{\n  \"blind_sample_id\": \"BLIND_001_A_run1\",\n  \"q3_semantic\": {\n    \"s1_activity_completeness\": 5,\n    \"s2_no_hallucination\": 5,\n    \"s3_conditions\": 5,\n    \"s4_roles\": 5,\n    \"s5_sequence_alignment\": 5,\n    \"overall\": 5,\n    \"rationale\": \"All core business activities, decision conditions, and roles are accurately captured without hallucination. Passive notification ('storehouse and engineering are informed') is elegantly modeled as a parallel split triggering both departments.\"\n  },\n  \"q4_pragmatic_clarity\": {\n    \"overall\": 5,\n    \"rationale\": \"Activity and gateway labels use concise, standard verb-noun phrasing ('Receive Order', 'Check Part Availability', 'Prepare Assembly'), making the process flow immediately clear and readable.\"\n  },\n  \"q5_behavioral_fidelity\": {\n    \"overall\": 5,\n    \"rationale\": \"Execution semantics perfectly match the description: early exit on rejection, concurrent execution of part processing and assembly preparation, proper cyclic iteration over part list items, AND-join synchronization prior to assembly, and final shipping.\"\n  },\n  \"construct_scores\": {\n    \"sequential\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"xor\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"and\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"loop\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    },\n    \"multi_role\": {\n      \"present_in_text\": true,\n      \"score\": 5\n    }\n  },\n  \"critical_errors\": [],\n  \"uncertain_cases\": []\n}",
+  "auto_checks": {
+    "q1_validity": {
+      "passed": true,
+      "json_parse_ok": true,
+      "clean_json_no_fence": true,
+      "schema_ok": true,
+      "referential_integrity_ok": true,
+      "errors": []
+    },
+    "q2_syntactic": {
+      "passed": true,
+      "has_start_outgoing": true,
+      "has_end_incoming": true,
+      "isolated_nodes": [],
+      "unreachable_from_start": [],
+      "cannot_reach_end": [],
+      "gateway_degree_warnings": [],
+      "errors": []
+    },
+    "q4_pragmatic_proxies": {
+      "num_roles": 3,
+      "num_activities": 9,
+      "num_gateways": 6,
+      "num_xor_gateways": 4,
+      "num_and_gateways": 2,
+      "num_loops": 1,
+      "num_sequence_flows": 20,
+      "num_end_events": 2,
+      "graph_density": 0.0654,
+      "avg_gateway_degree": 3.17,
+      "avg_activity_label_words": 2.44,
+      "duplicate_activity_labels": 0,
+      "evidence_coverage": 1.0
+    }
+  }
+}
